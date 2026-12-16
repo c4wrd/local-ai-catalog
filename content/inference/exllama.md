@@ -15,6 +15,22 @@ Take two exports from one parent revision. At a nominal 8 billion weights, movin
 
 If the engine fails while building a kernel, isolate the software environment with a known compatible small checkpoint. If it fails during tensor loading, inspect missing shard names and architecture support. These failures call for different remedies.
 
+## Design a conversion acceptance sheet
+
+An EXL2 deployment depends on three artifacts that can drift independently: the original model revision, conversion settings and runtime build. Save the complete tokenizer directory with each variant even when the weights live in a separate store. For a paired comparison, render the prompt once and verify the same IDs reach both loaders.
+
+| Observation | Likely next check |
+| --- | --- |
+| File sizes match estimates but allocation is larger | Cache length, cache representation, temporary conversion buffers |
+| Short replies agree while long ones diverge | Rotary scaling and cache settings |
+| Only prompts with unusual punctuation diverge immediately | Tokenizer normalization and added tokens |
+| First run extremely slow, later runs stable | Extension compilation, cold reads and kernel initialization |
+| Prompt evaluation improves, generation does not | Different compute and bandwidth limits |
+
+## Budget several conversions
+
+For a family with a 12 GB higher-precision parent and two 4 GB conversions, preserving everything costs 20 GB plus support files. If the conversion process can be reproduced offline, one parent, one tested deployment variant and the conversion recipe may preserve more flexibility than two similar low-bit variants. Verify that the recipe actually recreates an acceptable output before deleting any unique artifact. A calibration corpus that has disappeared or cannot be retained may make a seemingly reproducible conversion irreplaceable.
+
 ## Try it locally
 
 Compare two EXL2 conversions at fixed context and batch size. Log actual file bytes, warm decode speed and held-out loss after conversion.

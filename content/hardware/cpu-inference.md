@@ -19,6 +19,23 @@ done
 
 This example uses a llama.cpp build with llama-bench. The prompt test covers 256 tokens and generation covers 64. Record the prompt and generation rows separately. If four and eight threads are nearly tied, prefer the lower thread count for an interactive desktop. Check for sustained speed after the processor warms up. Large drops under load can reflect thermal limits, swapping or other processes reading memory.
 
+## Distinguish mapping a file from keeping it resident
+
+A runtime can memory-map a large checkpoint and let the operating system read individual pages on demand. The virtual address range can appear immediately even though few pages are resident. The first generated response may trigger substantial disk reads. Subsequent runs can use the operating system's page cache. This is why timing only the second request can dramatically underestimate cold-start time.
+
+On Linux, record the process ID of a running local server and inspect its memory summary. Replace 1234 with the process you started. Values shown as kB in these proc files conventionally represent 1,024-byte units.
+
+```bash
+grep -E 'VmSize|VmRSS|RssAnon|RssFile|VmSwap' /proc/1234/status
+grep -E 'MemAvailable|SwapFree' /proc/meminfo
+```
+
+VmSize includes mapped address space. VmRSS measures currently resident pages and can include shared mappings also counted by other processes. RssFile includes resident file-backed pages such as mapped weights. RssAnon includes anonymous allocations, which can contain a cache or working buffers. Inspect several samples during loading and long generation. A single reading cannot establish a peak.
+
+## Choose a useful benchmark
+
+Run one short prompt producing 64 tokens and a long document producing the same number. If long prompts are disproportionately slow, focus on prompt throughput and chunk size. If both decode equally slowly, examine memory bandwidth, thread count and weight precision. If the first prompt stalls whenever another large application runs, check available memory and disk activity before purchasing more compute.
+
 ## Try it locally
 
 At 40 GB/s and four GB of weights, the ideal bandwidth ceiling is about ten tokens per second. Sweep thread count and compare warm results.

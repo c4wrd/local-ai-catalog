@@ -27,6 +27,32 @@ Inspect the response content and timing fields. A simple prompt tests transport 
 
 Increase offloaded layers only on a build with the appropriate accelerator backend. Record how many layers actually moved. Increase context separately. If memory jumps before the first prompt, inspect preallocated cache and scratch buffers. If the first request alone is slow, compare warm requests before changing quantization.
 
+## Compare a CLI run with an HTTP client
+
+Start with a completion endpoint and an exact UTF-8 prompt. A chat endpoint additionally renders roles and delimiters, so comparing chat to a bare prefix introduces another variable. The following standard-library client assumes the loopback server from the earlier example is running. It captures the first cold call and two repeats.
+
+```python
+import json, time
+from urllib.request import Request, urlopen
+body = json.dumps({"prompt":"The capital of Italy is",
+                   "n_predict":24, "temperature":0,
+                   "stream":False}).encode()
+for i in range(3):
+    req = Request("http://127.0.0.1:8080/completion", data=body,
+                  headers={"Content-Type":"application/json"})
+    start = time.perf_counter()
+    with urlopen(req, timeout=120) as r:
+        result = json.load(r)
+    print(i, round(time.perf_counter()-start, 3),
+          repr(result.get("content")), result.get("timings"))
+```
+
+The elapsed time includes serialization, transport and server scheduling. A non-streaming client cannot measure the actual arrival time of the first token. If the server reuses prompt state, later timings may understate fresh-prefix cost. Change the first few words between runs when testing uncached performance.
+
+## Record the executable environment
+
+Preserve the version output, backend, compilation options where available, detected device, buffer placement, prompt template and complete command line. A working CPU path provides a useful alternative when a rebuilt GPU backend cannot load. For multi-file distributions, verify the first file triggers loading of all expected parts before recording a successful startup.
+
 ## Try it locally
 
 Run llama-cli -m model.gguf -p Hello -n 32 with a small context. Increase GPU layers gradually and record prompt and generation rates from timings.

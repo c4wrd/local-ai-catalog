@@ -18,6 +18,39 @@ A price of 1,250 cents with 20% off becomes 1,000 cents. Adding 8% tax gives 1,0
 
 These illustrative runs gain six solutions at a cost of 8,400 additional tokens, or 1,400 per additional success. Whether that is worthwhile depends on the cost of failure. Record truncation separately and rerun only the truncated cases at a higher limit as a diagnostic. Do not substitute that selective rerun for a fresh paired comparison on the full set.
 
+## Use a verifier that cannot reward lucky formatting
+
+The following scorer accepts just one JSON object with the expected integer amount in cents. Python treats booleans as a subclass of integers, so compare the exact type. Reject duplicate keys to avoid accepting an ambiguous object whose last field silently overrides the first.
+
+```python
+import json
+def unique(pairs):
+    obj = dict(pairs)
+    if len(obj) != len(pairs):
+        raise ValueError("duplicate key")
+    return obj
+
+def grade(reply, expected):
+    try:
+        value = json.loads(reply, object_pairs_hook=unique)
+    except ValueError:
+        return "invalid JSON"
+    if type(value) is not dict or set(value) != {"cents"}:
+        return "invalid schema"
+    if type(value["cents"]) is not int:
+        return "wrong type"
+    return "correct" if value["cents"] == expected else "wrong amount"
+
+print(grade('{"cents":1080}', 1080))
+print(grade('{"cents":1000,"cents":1080}', 1080))
+```
+
+Before collecting responses, run the scorer on intentionally bad examples. Include prose surrounding correct JSON, repeated keys, an integer encoded as a string and a plausible wrong total. Some applications permit a normalization layer. If you add one, report the repair rate and score the original output separately. Otherwise a more permissive parser can masquerade as a better reasoning model.
+
+## Explore sampling controls
+
+{{< experiment "sample" >}}
+
 ## Try it locally
 
 Generate arithmetic questions with known answers. Compare exact final results at 128 and 512 output tokens. Count truncated replies and measure total generated tokens per correct answer.

@@ -1,0 +1,319 @@
+{
+  "base_steps": 80,
+  "seed": 51,
+  "vocab": [
+    "<start>",
+    "<end>",
+    "my",
+    "route",
+    "billing",
+    "access",
+    "delivery",
+    "inspect",
+    "check",
+    "review",
+    "locate",
+    "explain",
+    "fix",
+    "today",
+    "now",
+    "please",
+    "again",
+    "invoice",
+    "charge",
+    "payment",
+    "receipt",
+    "password",
+    "login",
+    "account",
+    "passcode",
+    "parcel",
+    "shipment",
+    "tracking",
+    "package"
+  ],
+  "torch": "2.7.1+cpu",
+  "splits": {
+    "train": 192,
+    "validation": 48,
+    "test": 48
+  },
+  "base_parameters": 22253,
+  "base": {
+    "selected_step": 80,
+    "validation": [
+      {
+        "step": 0,
+        "predictions": {
+          "my": 48
+        },
+        "cases": 48,
+        "label_correct": 0,
+        "label_and_stop": 0,
+        "answer_loss": 3.77918
+      },
+      {
+        "step": 10,
+        "predictions": {
+          "billing": 48
+        },
+        "cases": 48,
+        "label_correct": 16,
+        "label_and_stop": 16,
+        "answer_loss": 1.27765
+      },
+      {
+        "step": 20,
+        "predictions": {
+          "access": 1,
+          "delivery": 47
+        },
+        "cases": 48,
+        "label_correct": 17,
+        "label_and_stop": 17,
+        "answer_loss": 0.70641
+      },
+      {
+        "step": 30,
+        "predictions": {
+          "billing": 48
+        },
+        "cases": 48,
+        "label_correct": 16,
+        "label_and_stop": 16,
+        "answer_loss": 0.6069
+      },
+      {
+        "step": 40,
+        "predictions": {
+          "access": 48
+        },
+        "cases": 48,
+        "label_correct": 16,
+        "label_and_stop": 16,
+        "answer_loss": 0.54945
+      },
+      {
+        "step": 50,
+        "predictions": {
+          "billing": 16,
+          "access": 4,
+          "delivery": 28
+        },
+        "cases": 48,
+        "label_correct": 36,
+        "label_and_stop": 36,
+        "answer_loss": 0.4041
+      },
+      {
+        "step": 60,
+        "predictions": {
+          "billing": 16,
+          "access": 32
+        },
+        "cases": 48,
+        "label_correct": 32,
+        "label_and_stop": 32,
+        "answer_loss": 0.25455
+      },
+      {
+        "step": 70,
+        "predictions": {
+          "billing": 16,
+          "access": 12,
+          "delivery": 20
+        },
+        "cases": 48,
+        "label_correct": 44,
+        "label_and_stop": 44,
+        "answer_loss": 0.15247
+      },
+      {
+        "step": 80,
+        "predictions": {
+          "billing": 16,
+          "access": 12,
+          "delivery": 20
+        },
+        "cases": 48,
+        "label_correct": 44,
+        "label_and_stop": 44,
+        "answer_loss": 0.12188
+      }
+    ]
+  },
+  "base_sha256": "279c1bbefc82aa880fc8e1de6623ad5ad395a9cec118ed2e0c69cef770a21ca8",
+  "base_test": {
+    "predictions": {
+      "billing": 16,
+      "access": 12,
+      "delivery": 20
+    },
+    "cases": 48,
+    "label_correct": 44,
+    "label_and_stop": 44,
+    "answer_loss": 0.12238
+  },
+  "adapter_parameters": 768,
+  "adapter": {
+    "selected_step": 100,
+    "validation": [
+      {
+        "step": 0,
+        "predictions": {
+          "billing": 16,
+          "access": 12,
+          "delivery": 20
+        },
+        "cases": 48,
+        "label_correct": 44,
+        "label_and_stop": 44,
+        "answer_loss": 0.12188
+      },
+      {
+        "step": 10,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.04884
+      },
+      {
+        "step": 20,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.03832
+      },
+      {
+        "step": 30,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.03219
+      },
+      {
+        "step": 40,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.03055
+      },
+      {
+        "step": 50,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.02917
+      },
+      {
+        "step": 60,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.02839
+      },
+      {
+        "step": 70,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.02789
+      },
+      {
+        "step": 80,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.02739
+      },
+      {
+        "step": 90,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.02688
+      },
+      {
+        "step": 100,
+        "predictions": {
+          "billing": 16,
+          "access": 16,
+          "delivery": 16
+        },
+        "cases": 48,
+        "label_correct": 48,
+        "label_and_stop": 48,
+        "answer_loss": 0.02636
+      }
+    ]
+  },
+  "adapter_test": {
+    "predictions": {
+      "billing": 16,
+      "access": 16,
+      "delivery": 16
+    },
+    "cases": 48,
+    "label_correct": 48,
+    "label_and_stop": 48,
+    "answer_loss": 0.02636
+  },
+  "max_difference": 2.1457672119140625e-06,
+  "merged_test": {
+    "predictions": {
+      "billing": 16,
+      "access": 16,
+      "delivery": 16
+    },
+    "cases": 48,
+    "label_correct": 48,
+    "label_and_stop": 48,
+    "answer_loss": 0.02636
+  },
+  "merged_sha256": "499a8ffffde54cbc066dc78685504d771ab5c8a1c1a6b65a72a7ba5e9385fc54"
+}

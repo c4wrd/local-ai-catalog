@@ -20,6 +20,26 @@ A seven-billion parameter base has a theoretical four-bit payload of 3.5 GB. Add
 
 The [local trainer](../../files/examples/train.py) uses a supported CUDA installation, NF4 storage and FP16 compute. Start with its small fixture before moving to a large base. Save the exact quantization settings and compare the adapter on the training representation and on any higher-precision export. Rounding differences in the base can change the behavior learned by the adapter.
 
+## Compare a frozen four-bit base with a merged export
+
+Think of the compressed base as W plus a reconstruction error E. During training the adapter learns a correction D while operating on W + E. A high-precision merge into the original yields W + D. This differs from the training path by E. Requantizing the merged result introduces another error, potentially with different block scales. None of these paths guarantees identical logits.
+
+Evaluate the following configurations on a common small corpus.
+
+| Run | Purpose |
+| --- | --- |
+| Dense parent | Establish the uncompressed reference |
+| Quantized parent | Measure the base conversion cost |
+| Quantized parent with adapter | Measure the improvement in the training configuration |
+| Dense parent with adapter | Find out whether the learned correction transfers |
+| Final export under the target runner | Measure the actual deployed result |
+
+Save token-level loss, task success, repeated-output failures and peak memory. Use the same tokenizer and prompt serialization. If the training representation wins decisively, keeping the adapter separate with its original quantization recipe may be more valuable than one merged derivative.
+
+## Check memory at the right time
+
+A framework can allocate optimizer buffers only when a trainable parameter receives its first gradient. Measure before the forward pass, after backward and after at least one full optimizer step. For CUDA measurements synchronize before reading counters. Reserved memory includes reusable allocator blocks. Allocated memory measures live tensors tracked by that allocator. Other libraries and the driver can consume additional device memory.
+
 ## Try it locally
 
 Load a supported model with four-bit NF4, prepare it for k-bit training and attach LoRA. Measure memory after the first optimizer step at two sequence lengths.

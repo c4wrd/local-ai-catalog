@@ -20,6 +20,16 @@ First match the task and normalize output length and grading. Next compare two p
 
 Store the publisher, exact repository and revision, architecture class, parent revision if documented, format and template digest. A matching family name does not guarantee interchangeable adapters. Layer names, dimensions, vocabulary IDs and weight lineage all matter.
 
+## Compare dense and mixture-of-experts models
+
+A dense decoder applies its feed-forward sublayer to each token. A mixture-of-experts layer uses a router to select a few candidate sublayers. Suppose a layer has eight independent experts and selects two per token. The expert portion has the capacity of eight sets of weights, while an individual token uses two. Shared attention, embeddings, routing and any always-active experts still contribute computation. A statement such as “two active experts” cannot be used to divide the entire memory requirement by four.
+
+For a workstation, list total stored bytes, how many layers remain resident, per-token activation assumptions and observed throughput. If weights spill to slower memory, a nominally inexpensive routed model may be slower than a smaller dense one. For batches of unrelated prompts, the union of active experts can be much larger than the number used by one token.
+
+## Read a derivative name cautiously
+
+A publisher can include a base family, parameter estimate, specialization, training revision and conversion label in a single repository name. Treat each as a search hint. Verify architecture and tensor layout from configuration, lineage from the model card, and numerical representation from the actual files. A quantized derivative might retain the source family name while requiring a different loader. The [model records](../../models/) distinguish captured metadata from the editorial file selection and its assumptions.
+
 ## Try it locally
 
 Build a small matrix with GPT-2 for completion, Qwen for chat and Mistral for base adaptation. Use the same underlying question but render it with each native format. Save both inputs.

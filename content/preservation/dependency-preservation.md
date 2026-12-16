@@ -29,6 +29,18 @@ restored/bin/python -m pip check
 
 Run the actual model fixture from a fresh home directory with network disabled. A successful import cannot establish that a native kernel loads or a tokenizer finds its dictionary. Record the final runtime versions and observed output.
 
+## Preserve more than the Python package list
+
+For a GPU service, collect device model, driver version, system libraries, Python version, package versions and the actual compiled extension files permitted by their licenses. A wheel can bundle a user-space runtime while still requiring a compatible system driver. For a CPU service, record the required instruction set. An executable optimized for one desktop can fail on an older recovery machine before opening the first model file.
+
+Separate a **build kit** from a **run kit**. A build kit includes compiler versions, headers, source archives, patches and commands. A run kit includes the tested executable, its shared libraries, configuration and model files. If the run kit cannot be rebuilt from the preserved build kit, explicitly record the dependency on the original binary.
+
+## Look for implicit downloads
+
+Create a disposable user environment with an empty model cache and a separate package cache. Run each exercised capability with outbound networking disabled. Search for errors mentioning vocabularies, tokenizers, OCR language packs, fonts, voice dictionaries, model indexes, optional encoders and dynamic libraries. Check a second request too. Some applications load secondary components only when a particular input type appears.
+
+A common failure is an image reader that starts successfully for text and only then tries to fetch a vision projector. Another is speech software that needs a language-specific pronunciation resource. Keep one fixture per modality. Save the exact test commands and observed results next to the environment manifest. A single successful program startup cannot establish offline operation.
+
 ## Try it locally
 
 Record OS and architecture, run pip freeze and build a wheelhouse on each target platform. Restore in a fresh environment using pip install --no-index --find-links wheels -r requirements.txt.

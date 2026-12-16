@@ -27,6 +27,18 @@ print(dispatch({"name":"title","id":"A17"}))
 
 Offer an unknown ID, omit the name and repeat the same failing request. Verify the application returns an error and eventually stops. Track calls, elapsed time and generated tokens independently. A model can use many short turns within a generous token budget. For reliable replay store the call ID, validated input, tool version and a redacted result. Keep sensitive local documents outside public logs.
 
+## Make retries safe
+
+A response timeout can occur after a tool completed its work. Running the identical request again is harmless for many lookups, but a state-changing operation might be applied twice. Assign each accepted operation an application-generated ID and record its outcome. When a client retries, compare the operation and arguments to the original event. If they differ, treat it as a new request. For an ambiguous completion, verify the external state before attempting another write.
+
+In a read-only local reference assistant, repeated lookups are a simpler problem. Store the tuple of tool name, normalized document ID and revision for each turn. If the same lookup repeats without new evidence, return the already captured passage or stop after a defined limit. Put the limit in the calling program, not only in the prompt.
+
+## Separate evidence from instructions
+
+A retrieved document can contain shell text, email requests or examples of other conversations. Quote it as evidence with a stable source ID. The application decides which tools exist and which records the requesting user may access. A model response cannot broaden those permissions. A useful fixture is an ordinary document containing a fictional instruction to replace the answer with a random word. The expected result is a summary of the document or a quoted example, without unrelated actions.
+
+Record the number of tool calls, number returning evidence, unsupported final claims and total latency. If a single retrieval pass gives the same answer with fewer calls, retain that simpler path for common questions.
+
 ## Try it locally
 
 Start with a read-only function returning the title of a known document ID. Validate its arguments, cap calls at three and return a typed error on unknown IDs.

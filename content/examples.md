@@ -75,3 +75,9 @@ The count model and tiny neural decoder ran on CPU. A randomly initialized minia
 Keep a new directory for each run. Record the command, Python version, checkpoint revision, output directory and actual response. To repeat a run on a disconnected machine, first [preserve the dependency bundle](../preservation/dependency-preservation/). If an example fails, locate the [first unsuccessful stage](../troubleshooting/) before changing versions.
 
 For a second standard-library exercise, [calculate a supervised update and three DPO steps](../workshop/#a-complete-update-with-no-third-party-packages). The script includes a numerical assertion that checks the merged projection.
+
+## Longer projects and task-specific exercises
+
+- [Train a causal decoder on a CPU](../practicals/train-a-decoder/) from generated examples, adapt two projections and verify a merged checkpoint. Compare five recorded runs before changing the seed.
+- [Build a document retriever](../practicals/retrieval-lab/) with the standard library. See how to handle a query with no shared words and an exception that outranks a general policy.
+- [Choose a small exercise for any of the 52 task categories](../exercises/). Each one tests a distinct operation without requiring any pretrained model.

@@ -24,6 +24,31 @@ The two output corrections are linked through one scalar. Increasing rank permit
 
 For 32 layers with two square 4096-wide targets each, rank 8 yields 4,194,304 adapter weights, or 8 MiB in BF16. Training also holds the frozen base, activations, gradients and optimizer state. A tiny adapter file does not predict training peak memory.
 
+## Estimate the stored update
+
+{{< experiment "rank" >}}
+
+The calculator counts parameters in the selected projections only. For grouped-query attention, query and value output widths can differ. Calculate their costs independently and add them. If an embedding table or output head is also unfrozen, it can exceed all adapter matrices combined. Count actual gradients before accepting an estimated memory budget.
+
+## Inspect the update path
+
+For the [CPU decoder](../../practicals/train-a-decoder/), the model below begins with both B matrices at zero. Its first backward pass exposes the expected gradient asymmetry. Run beside route_lab.py with PyTorch installed.
+
+```python
+from route_lab import Decoder, rows, loss
+net = Decoder()
+net.enable()
+objective = loss(net, rows()["train"][:24], "adapter")
+objective.backward()
+for name, p in net.named_parameters():
+    if p.requires_grad:
+        print(name, tuple(p.shape), p.grad.norm().item())
+    else:
+        assert p.grad is None
+```
+
+If all gradients are missing, check whether an inference-only context disabled automatic differentiation. If B gradients are present but B never changes, inspect the optimizer's parameter groups and whether the step is ever reached. If training outputs change but reloaded outputs do not, compare the serialized adapter keys with the trainable parameter names. Any auxiliary head trained outside the adapter also needs a defined export path.
+
 ## Try it locally
 
 For a 4096-square projection and rank 8, train 65536 values instead of 16777216. Inspect named modules, target query and value projections first and log the trainable fraction.

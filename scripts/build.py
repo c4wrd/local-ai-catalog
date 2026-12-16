@@ -1,4 +1,5 @@
 from pathlib import Path
+from bundles import estimate, bundles, profiles
 from reference import artifact_reference, task_reference, labs
 import json, gzip, hashlib, csv, sqlite3, shutil, re
 
@@ -38,12 +39,11 @@ def save(name, obj):
 save("taxonomy.json", tags)
 save("tasks.json", tasks)
 shutil.copy(root / "manifest.json", out)
-shutil.copytree(
-    "examples",
-    out / "examples",
-    dirs_exist_ok=True,
-    ignore=shutil.ignore_patterns("__pycache__"),
-)
+for pattern in ("*.py", "requirements.txt", "cases/*.py", "runs/seed-*.json"):
+    for src in Path("examples").glob(pattern):
+        dest = out / src
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
 rows = {}
 files = {}
 
@@ -116,6 +116,7 @@ task: {t}
 
 {note}
 
+{estimate(id, fs)}
 {artifact_reference(m, fs, t, leader)}
 ## Test for a compatible pipeline
 
@@ -200,6 +201,8 @@ for l in Path("scripts/picks.tsv").read_text().splitlines():
 data = list(rows.values())
 save("models.json", data)
 save("inventory.json", files)
+assert bundles.keys() == files.keys() == profiles.keys()
+save("bundles.json", bundles)
 flat = [
     {k: (json.dumps(v) if isinstance(v, dict) else v) for k, v in r.items()}
     for r in data

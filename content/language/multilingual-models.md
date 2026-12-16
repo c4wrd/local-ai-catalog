@@ -15,6 +15,23 @@ Collect native examples of dates, currency, local place names, customer question
 
 Compare a shared multilingual prompt with one written natively in each language. If accuracy improves only with native instructions, retain localized templates. If numbers drift in both variants, inspect normalized input and token boundaries. Keep separate scores per language as well as the overall average so a high-volume language cannot hide a regression.
 
+## Identify where quality is lost
+
+A multilingual request can fail during text extraction, normalization, retrieval, model generation or display. Trace one short example through the complete application. Save the original Unicode code points, the normalized text, decoded token round-trip and final response. A terminal font missing a glyph can display a box for a perfectly valid character. An upstream unknown-token substitution actually discards information.
+
+```python
+import unicodedata as ud
+for word in ["café", "cafe\u0301"]:
+    print([f"U+{ord(ch):04X}" for ch in word])
+    print(ud.normalize("NFC", word))
+```
+
+Both examples display similarly but one uses a combining accent. Normalize only where the task permits. For a legal name or code identifier, store the untouched source along with any normalized comparison form. A display that visually reorders right-to-left text is another reason to compare stored characters rather than screenshots.
+
+## Test cross-language retrieval separately
+
+Use parallel questions with the same underlying answer. Search once in a corpus containing the user's language and once where only a different-language passage exists. Record the first relevant rank, then pass the correct passage directly to the generator. Successful answers with supplied evidence and failures in cross-language search point toward the embedding or lexical matching stage. Poor answers with the correct evidence call for a reader or instruction evaluation.
+
 ## Try it locally
 
 Prepare parallel questions with native speakers. Compare token counts, answer language, task score and latency per completed question. Include mixed scripts and proper names.

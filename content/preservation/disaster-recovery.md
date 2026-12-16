@@ -19,6 +19,20 @@ At a sustained 100 megabits per second, moving 100 decimal GB takes at least 8,0
 
 If a required file is missing, keep the failed restore intact for diagnosis and recover a prior verified version into a separate directory.
 
+## Estimate the slowest recovery step
+
+{{< experiment "recovery" >}}
+
+## Run a recovery drill with a missing dependency
+
+Prepare a disposable copy of a known working small model, its tokenizer and a test input. Have the person conducting the exercise select a file to omit from the **copy**. The operator receiving it should be able to identify the missing path from the manifest before attempting to load the model. Restore the file from an independent location and rerun the full verification procedure. Use the [local rehearsal](../../practicals/restore-lab/) to practice with generated files before handling real checkpoints.
+
+Next test the opposite case. Supply all listed files but omit an external dependency such as an OCR language pack from the clean runtime. The file verifier should pass and the workload should fail. This demonstrates why a manifest must describe both the repository and the larger application environment.
+
+## Keep a recovery log
+
+Record the start of retrieval, first object available, last object verified, environment ready, first successful model response and complete application recovery. Distinguish time spent waiting on a storage tier from time spent discovering credentials or adapting software. Fixing an undocumented installation step can improve recovery more than moving an entire collection to faster storage. Keep the last successful recovery manifest available independently of the primary account.
+
 ## Try it locally
 
 Quarterly, restore one small model and its runtime to a blank host. Verify hashes, disable network, run a fixed prompt and record elapsed time and generated tokens.

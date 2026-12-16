@@ -15,6 +15,32 @@ A classifier flags 30 of 100 tickets for review. Twenty-four are relevant. Six a
 
 A higher threshold can save reviewer time while missing more relevant tickets. Compare checkpoints at the same review capacity or the same recall target. Keep counts with percentages. With five examples, a single flip moves a category by twenty percentage points. A small difference at that scale deserves additional cases before release.
 
+## Compare thresholds under a fixed cost model
+
+{{< experiment "confusion" >}}
+
+## Put uncertainty beside the score
+
+An observed fraction is an estimate, especially on a small benchmark. The Wilson interval gives a useful range for a binomial proportion when examples behave approximately like independent trials from a target population. For a nominal 95% interval use a normal critical value near 1.96.
+
+```python
+from math import sqrt
+def wilson(success, n, z=1.96):
+    if not 0 <= success <= n or n == 0:
+        raise ValueError("invalid trial count")
+    p = success/n
+    d = 1 + z*z/n
+    center = (p + z*z/(2*n))/d
+    radius = z*sqrt(p*(1-p)/n + z*z/(4*n*n))/d
+    return round(center-radius, 3), round(center+radius, 3)
+
+print(wilson(9, 10), wilson(90, 100))
+```
+
+Nine out of ten and ninety out of one hundred both equal 90%. Their intervals are about [0.596, 0.982] and [0.826, 0.945]. The second estimate is tighter. Repeated paraphrases of one original question are correlated. Counting each as a new independent trial will understate uncertainty. When cases are grouped by document or speaker, resample whole groups or report group-level results.
+
+For a comparison on identical questions, inspect the paired wins and losses. Two independent score intervals throw away information about which examples changed. Preserve question IDs and use the [paired regression analysis](../regression-testing/).
+
 ## Try it locally
 
 Keep a versioned set of representative prompts and expected properties. Change one variable at a time and publish paired wins, ties and losses.

@@ -5,6 +5,12 @@ import json, sqlite3, ast
 
 root = Path("public").resolve()
 bad = set()
+import re
+
+targets = {
+    p.resolve(): set(re.findall('id="(.*?)"', p.read_text()))
+    for p in root.rglob("index.html")
+}
 
 
 class Links(HTMLParser):
@@ -19,8 +25,15 @@ class Links(HTMLParser):
             dest = (page.parent / unquote(url.path)).resolve()
             if dest.is_dir():
                 dest = dest / "index.html"
-            if not dest.is_relative_to(root) or not dest.is_file():
-                bad.add((page.name, v))
+            if (
+                not dest.is_relative_to(root)
+                or not dest.is_file()
+                or (
+                    url.fragment
+                    and unquote(url.fragment) not in targets.get(dest, set())
+                )
+            ):
+                bad.add((str(page.relative_to(root)), v))
 
 
 for page in root.rglob("index.html"):
@@ -55,7 +68,28 @@ for page in root.rglob("index.html"):
         if relative.parts[0] == "models":
             assert "Integrity coverage" in html and "paths and SHA-256" in html, page
         elif relative.parts[0] == "tasks":
-            assert "Worked scoring example" in html and "Troubleshooting" in html, page
+            assert (
+                "Offline lab" in html
+                and "Worked scoring example" in html
+                and "Troubleshooting" in html
+            ), page
         else:
             assert "Connections" in html, page
 print("Reference sections and contents links OK")
+
+bundles = json.loads((root / "files/bundles.json").read_text())
+assert set(bundles) == set(files)
+for repo, bundle in bundles.items():
+    mapping = {f["path"]: f["bytes"] for f in files[repo]}
+    paths = set(bundle["paths"])
+    assert paths and len(paths) == len(bundle["paths"])
+    assert sum(mapping[p] for p in paths) == bundle["bytes"]
+    for path in paths:
+        match = re.match(r"^(.*)-(\d{5})-of-(\d{5})(.*)$", path)
+        if match:
+            prefix, _, count, suffix = match.groups()
+            assert all(
+                f"{prefix}-{i:05d}-of-{count}{suffix}" in paths
+                for i in range(1, int(count) + 1)
+            ), path
+print("All file sets reconcile with the snapshot")

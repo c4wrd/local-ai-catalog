@@ -31,6 +31,21 @@ sha256sum -c ../local.sha256
 
 The first digest records what you actually received. It cannot prove the publisher's identity. Protect the baseline separately and verify its origin before each recovery exercise.
 
+## Separate four kinds of identity
+
+A repository commit identifies a versioned tree. A Git blob ID identifies an object encoded according to Git's object format. A Git LFS pointer can name a large object by its SHA-256 digest. A cloud object version identifies a particular stored version within its bucket and key. These values serve different purposes and should occupy different manifest fields. Comparing a Git commit string directly with the SHA-256 of a downloaded weight file cannot establish integrity.
+
+For a selected model, map repository path, byte size, upstream digest when available, locally computed digest and object version. Retain the object key because a version ID alone lacks its location. For paths where upstream SHA-256 is missing, compare independently obtained trusted copies when available. Record the distinction between verified against publisher data and first observed locally.
+
+## Handle a disagreement
+
+1. Stop loading the affected artifact. Record the observed size, digest, revision and path.
+2. Check whether a text pointer, a partial transfer, line-ending conversion or accidental decompression changed the bytes.
+3. Compare a second trusted copy or a prior verified version. Retain the suspect file separately for diagnosis.
+4. Recompute the affected manifest on the recovered tree, then run the application fixture. Avoid replacing the trusted reference with a digest generated from an unexplained failure.
+
+The [restore rehearsal](../../practicals/restore-lab/) includes an equal-size corruption. The example proves why checking only lengths or counting files cannot establish integrity.
+
 ## Try it locally
 
 Hash each file locally with sha256sum, compare available upstream LFS hashes and store a signed manifest separately. Download a sample into an empty directory and recompute.

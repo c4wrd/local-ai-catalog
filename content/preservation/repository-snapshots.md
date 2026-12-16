@@ -25,6 +25,18 @@ for index in root.rglob("*.index.json"):
 
 An empty result can also mean there was no index. Check the selected format first. Verify file hashes, then load the directory on a clean machine with the network unavailable. Confirm that files are real blobs rather than short Git LFS pointer text. Preserve a known prompt, expected token IDs and a small output fixture with the runtime.
 
+## Inspect the candidate set before acquisition
+
+The [file-set planner](../../practicals/storage-plan/) starts from the exact paths observed in a particular revision. It offers a provisional subset for each inventoried repository. A selection that looks sensible in aggregate can still contain a broken split or omit an external parent. Before acquisition, read the selected file list in the context of the runtime you plan to restore.
+
+For a numbered set, check the shared prefix, denominator and sequence. For an adapter, read the parent information in adapter_config.json and establish whether a full parent revision is actually pinned. If only a moving model name is supplied, record which commit you tested. For a pipeline index, inspect each named component and verify the corresponding folder or external reference. Preserve a supported configuration for the exact precision you chose.
+
+## Recognize a cache-only success
+
+A local directory can load on the original machine because the library silently finds missing files in a global cache. Move only the selected tree and runtime to a clean machine or environment, with a new cache location. Keep outbound networking disabled. Use a path rather than a hosted repository ID in the actual loader call. Run an input requiring every secondary component. Inspect the failure path before adding files. This preserves a clear explanation for why each dependency was needed.
+
+Once the clean test works, keep a manifest of the final paths, their hashes, the program version and the working request. The file budget can now be replaced with a measured recovery footprint.
+
 ## Try it locally
 
 Resolve the full commit before downloading. Collect configuration, generation defaults, tokenizer and every shard named in the chosen weight index. Verify local loading with networking disabled.

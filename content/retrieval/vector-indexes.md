@@ -29,6 +29,18 @@ An exhaustive scan is simple to validate and often sufficient for a small collec
 
 For each test query compare the approximate top ten against the exact top ten. Eight common IDs give 0.8 recall relative to the exact index. This measures search approximation. Human relevance judgments are still needed to evaluate the encoder.
 
+## Size an index before choosing a storage format
+
+For one million passages each represented by 768 float32 values, the raw matrix needs 3.072 decimal GB. Switching to 16-bit storage halves the payload. A separate array of one million 64-bit document IDs adds 8 MB. A graph with an average of 32 four-byte neighbor IDs per vector adds about 128 MB before higher layers, allocator overhead and implementation-specific structures. Stored source text and metadata need their own budget.
+
+A system retaining 128 patch vectors per page has a very different footprint. Ten thousand pages × 128 patches × 128 dimensions × two bytes is about 327.68 MB. A flattened index must still map each patch to its page and bounding region. Record whether similarity is computed per patch or per complete page when reporting query speed.
+
+## Make updates reversible
+
+Assign a content digest to each source and an index version to the embedding model, chunker and normalization recipe together. On a document change, create new passages and mark old IDs retired. Verify a sample of known queries against the new collection before switching readers. A deleted passage that survives in a retrieval cache can still appear in answers after the vector was removed. Invalidate result caches, local copies and stale page previews according to the data-retention policy.
+
+Use a small exhaustive reference on each new release. If approximate neighbors drift while exhaustive results stay stable, tune the index. If both drift, check embedding and chunking changes first.
+
 ## Try it locally
 
 For 100000 vectors of dimension 384, float32 data alone uses 153.6 MB. Measure top-ten overlap with a brute-force baseline before tuning graph search.

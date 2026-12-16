@@ -1,6 +1,6 @@
 # Local AI Atlas
 
-A frozen reference for running, training and preserving local models. Edition 01 covers December 16, 2026 UTC. The website contains 52 development articles, 52 task guides, a worked adaptation lab and 13 example exercises.
+A frozen reference for running, training and preserving local models. Edition 01 covers December 16, 2026 UTC. The site includes 52 development articles, 52 task guides with runnable exercises, eight practical chapters, seven interactive calculators and 62 model records with candidate file sets.
 
 ## Read offline
 
@@ -35,3 +35,9 @@ The five budgets are ceilings. Small curated collections may be identical at hig
 Start with the standalone bigram lab at /start/, then use /glossary/ or /troubleshooting/ for quick lookup. The 184 original routes are accounted for in [the editorial review](review/pages.md). The frozen dataset is unchanged. Source materials for the expanded task pages are in scripts/task-labs.tsv and scripts/reference.py. Section introductions and recommended sequences live in data/paths.json. Model file details and example scripts are embedded in the built pages.
 
 Use Python 3.11+ for validation. The browser test checks the rendered routes at mobile width with external network requests blocked. For a clean offline build after setup, keep the Hugo binary and installed Pagefind packages. The published deployment uses the root of the gh-pages branch. The original workflow's manual Pages job assumes a GitHub Actions publishing source, so publishing to the current branch-based configuration requires updating gh-pages with the contents of public/ and a .nojekyll marker.
+
+## Hands-on material
+
+Open /practicals/ for a first checkpoint transfer, decoder training, retrieval, signal processing, diffusion and storage drills. The CPU decoder uses PyTorch. Its five example runs are recorded in examples/runs. The 52 task cases in examples/cases run with standard Python. Use /exercises/ to browse them by modality. scripts/profiles.txt supplies model-specific acceptance tests and scripts/bundles.py defines candidate files. These are planning suggestions pending real installation tests.
+
+Run python3 scripts/browser.py against the built site served at http://127.0.0.1:8011/local-ai-catalog/ with Playwright and Chromium installed for optional browser checks.

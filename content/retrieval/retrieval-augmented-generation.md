@@ -20,6 +20,18 @@ At ingestion store a document ID, revision, page, heading and offsets for each c
 
 For 20 labeled questions, finding the relevant passage in the top five for 16 gives a hit rate of 80%. If only 12 of those produce supported answers, the conditional success rate is 75%. The overall supported rate is 60%. Track unanswerable questions separately so guessing cannot inflate the score.
 
+## Budget chunks by evidence coverage
+
+Suppose 1,200 token positions remain for evidence after instructions, question and output reserve. Each 300-token chunk has 50 tokens of citation and heading data. Three complete chunks fit, leaving 150 tokens. Taking the fourth and cutting it mid-sentence can lose an exception at the end. Consider retrieving a shorter parent summary or selecting fewer, more relevant chunks instead.
+
+Overlap changes the effective coverage. Three consecutive 300-token chunks with 80 tokens of overlap contain only 740 distinct source tokens. Similarity search can assign all three high scores because they contain the same query sentence. Track the union of source intervals by document ID and prefer a candidate that adds evidence when another choice is nearly identical.
+
+## Grade citations in two directions
+
+First enumerate the answer's factual claims. For each, determine whether the cited text actually supports it. This measures grounding of the answer. Next enumerate the source facts required by the question and ask whether each appears in the answer. This measures completeness. An extremely short answer can be perfectly grounded and still omit the decisive condition.
+
+The [manual search lab](../../practicals/retrieval-lab/) contains a renewal rule on one page and a reservation exception on another. Ask whether a reserved book can be renewed. A response stating only the general policy can cite a real passage and still give the wrong advice. Require the exception and its supporting page ID.
+
 ## Try it locally
 
 Split a manual at headings and attach page IDs. Retrieve three passages, require citations and compare answers against an oracle run supplied with the correct passage.

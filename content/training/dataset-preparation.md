@@ -25,6 +25,37 @@ Hash the stable group ID, never a changing row number. The proportions are expec
 
 Suppose 900 short notes contain 100 tokens each and 100 manuals contain 9,000 each. Manuals represent 10% of documents but about 91% of tokens. A uniform sweep over packed tokens will mostly train on manuals. Count tokens after template rendering, truncation and loss masking. Compare raw, retained and supervised counts by source. Inspect both random records and the longest retained examples before starting an expensive run.
 
+## Audit one row before scaling
+
+A helpful internal format is one JSON object per line. Keep stable, non-sensitive provenance IDs separate from user-visible text. A record for the [routing experiment](../../practicals/train-a-decoder/) might contain these fields.
+
+```json
+{"id":"ticket-017","group":"invoice-family-03","source":"synthetic-v1","split":"train","input":"Check my invoice today","target":"Billing"}
+```
+
+Before packing, validate required fields and detect cross-split leakage. This miniature checker makes intentionally strict assumptions about the accepted schema. Run it on data you generated or have permission to process.
+
+```python
+import json
+from pathlib import Path
+
+def inspect_rows(path):
+    seen, groups = set(), {}
+    for n, line in enumerate(Path(path).read_text().splitlines(), 1):
+        row = json.loads(line)
+        if row["split"] not in {"train", "valid", "test"}:
+            raise ValueError((n, "bad split"))
+        if row["id"] in seen or not row["target"].strip():
+            raise ValueError((n, "duplicate id or empty answer"))
+        seen.add(row["id"])
+        previous = groups.setdefault(row["group"], row["split"])
+        if previous != row["split"]:
+            raise ValueError((n, "group leaked across splits"))
+    return len(seen), len(groups)
+```
+
+Exact IDs cannot catch duplicates created by scraping several versions of the same article. Compare sets of short word sequences and review high-overlap pairs. Group likely copies before resplitting. Preserve exceptions such as standard legal phrases separately from duplicated substantive answers. A similarity threshold chosen on short English prose may remove distinct code snippets with similar boilerplate.
+
 ## Try it locally
 
 Hash normalized documents, group near duplicates by source and assign groups to train or validation. Inspect ten decoded samples after packing and compare source shares by tokens.

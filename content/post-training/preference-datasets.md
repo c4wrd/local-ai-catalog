@@ -15,6 +15,31 @@ Suppose reviewers choose the longer answer in 90 of 100 pairs. Examine pairs whe
 
 Have two reviewers independently grade a shared sample. If 16 of 20 decisions agree, report 80% raw agreement and the four disagreement types. This small set is a diagnostic, not a reliability guarantee. Preserve ties and both-bad judgments outside the strict pairwise training set. Split by prompt family before generating variants to prevent near-identical comparisons appearing in evaluation.
 
+## Preserve the randomized order
+
+A review tool may show system A on the left for one prompt and on the right for the next. Save both candidate IDs, their displayed order and the selected position. Convert to a chosen/rejected pair only after joining the exact version of the prompt shown to the reviewer.
+
+```python
+def orient(left, right, decision):
+    if left == right:
+        raise ValueError("identical candidates")
+    if decision == "left":
+        return left, right
+    if decision == "right":
+        return right, left
+    if decision in {"tie", "both_bad"}:
+        return None
+    raise ValueError("unknown review decision")
+
+assert orient("r2", "r1", "right") == ("r1", "r2")
+```
+
+## Check positional bias
+
+Place a small repeated batch in a second review round with its display order reversed. Match outcomes by candidate identity. A reviewer who selects the same side on most repeated pairs while changing the chosen content may be reacting to presentation. A genuine tie forced into a binary answer can create the same pattern. Give reviewers a way to mark uncertainty.
+
+Report pair count after excluding ties, counts by language and task, answer-length differences and disagreement rate. If disagreements cluster around ambiguous requests, revise the rubric or keep those prompts in a separate ambiguity set. Do not turn an unresolved conflict into two opposing training rows by accident.
+
 ## Try it locally
 
 Write a rubric before collecting answers. Blind the model identities, randomize display order and collect a second judgment on a subset. Preserve ties separately.

@@ -3,12 +3,35 @@
 from pathlib import Path
 from collections import defaultdict
 import re
+import ast
 
 labs = {}
 for line in Path("scripts/task-labs.tsv").read_text().splitlines():
     task, method, score, debug, caution, related = line.split("|")
     assert task not in labs
     labs[task] = (method, score, debug, caution, related)
+
+
+def exercise(task):
+    path = Path("examples/cases", task + ".py")
+    source = path.read_text()
+    tree = ast.parse(source)
+    title, setup, interpretation = ast.get_docstring(tree).split("\n\n")
+    code = "\n".join(source.splitlines()[tree.body[0].end_lineno :]).strip()
+    return f"""## Offline lab · {title}
+
+{setup}
+
+```python
+{code}
+```
+
+{interpretation}
+
+[Download this Python exercise](../../files/examples/cases/{task}.py) · [All task labs](../../exercises/)
+
+The exercise uses synthetic inputs and Python 3.11+ standard libraries. It checks a calculation or data transformation independently of any checkpoint.
+"""
 
 
 def task_reference(task, tasks, sample):
@@ -38,6 +61,7 @@ def task_reference(task, tasks, sample):
 
 **Compare with [{tasks[related]["label"]}](../{related}/).** Use the [benchmark worksheet](../../evaluation/benchmark-design/) to record the test split and grading rule.
 
+{exercise(task)}
 ## Candidate selection
 
 {caution}

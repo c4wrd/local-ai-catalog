@@ -3,12 +3,13 @@
 <title>{{ .Title }} · Local AI Atlas</title>
 <link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
 <link rel="stylesheet" href="{{ "atlas.css" | relURL }}">
+<script defer src="{{ "experiment.js" | relURL }}"></script>
 <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script></head>
 <body>
 <header><a class="brand" href="{{ "" | relURL }}"><b>✳</b> Local AI Atlas</a><nav>{{range slice "library" "tasks" "catalog" "examples"}}<a href="{{ printf "%s/" . | relURL }}">{{title .}}</a>{{end}}</nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="{{ "start/" | relURL }}">First offline lab</a><a href="{{ "glossary/" | relURL }}">Glossary</a><a href="{{ "troubleshooting/" | relURL }}">Troubleshooting</a></div>
+<div class="quick"><a href="{{ "practicals/calculators/" | relURL }}">Calculators</a><a href="{{ "practicals/" | relURL }}">Practical projects</a><a href="{{ "exercises/" | relURL }}">52 task exercises</a><a href="{{ "start/" | relURL }}">First offline lab</a><a href="{{ "glossary/" | relURL }}">Glossary</a><a href="{{ "troubleshooting/" | relURL }}">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 {{range .Site.Sections.ByTitle}}{{if ne .Section "models"}}
 <details {{if eq $.Section .Section}}open{{end}}><summary>{{.Title}} <small>{{len .Pages}}</small></summary>

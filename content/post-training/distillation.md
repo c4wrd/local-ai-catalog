@@ -15,6 +15,28 @@ For unmatched vocabularies, generate complete answers as text and train the stud
 
 Measure three systems on the same unseen questions: the original student, the distilled student and the teacher. If the student gets faster only because replies are shorter, compare quality at matched output budgets. Track agreement with verified answers separately from agreement with the teacher. A small student that copies a recurring teacher mistake has learned the imitation objective without improving that task.
 
+## Compute the divergence directly
+
+Take a teacher distribution (0.7, 0.2, 0.1) and a student distribution (0.5, 0.4, 0.1). Both choose the same most likely answer, yet the teacher expresses more confidence in it. A hard-label accuracy metric would report agreement. Distributional loss still provides a gradient on the second alternative.
+
+```python
+from math import log
+
+def kl(teacher, student):
+    return sum(p * log(p/q)
+               for p,q in zip(teacher, student, strict=True) if p > 0)
+
+p = [0.7, 0.2, 0.1]
+q = [0.5, 0.4, 0.1]
+print(round(kl(p,q), 4), round(kl(q,p), 4))
+```
+
+The function expects positive student mass wherever the teacher is positive. Production implementations usually use log-softmax for numerical stability. The two printed numbers differ because the distribution doing the weighting differs. Copying a teacher's top few scores alone leaves unknown probability mass in the tail. Renormalizing those scores to one changes the objective. Preserve the omitted mass or explicitly define a truncated loss.
+
+## Allocate the teacher budget
+
+Start with cases where the baseline student is uncertain or produces a known error. Include simple cases to protect common capabilities. Reserve a reviewed set the teacher never sees during prompt development. A student can appear to match a teacher by reproducing its formatting while failing on held-out reasoning steps. Verify final answers with task-specific checks whenever possible.
+
 ## Try it locally
 
 For matching vocabularies compare softened logits at temperature two and combine divergence with labeled loss. For different tokenizers train on reviewed decoded completions instead.

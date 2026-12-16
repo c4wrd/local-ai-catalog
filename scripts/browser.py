@@ -27,6 +27,15 @@ with sync_playwright() as p:
         page.locator("#export").click()
     records = json.loads(dl.value.path().read_text())["models"]
     assert 0 < sum(r["bytes"] for r in records) <= 100 * 10**9
+    page.locator("#variants").click()
+    assert "57.35 GB" in page.inner_text("#total")
+    page.locator("#core").click()
+    assert "9.308 GB" in page.inner_text("#total")
+    page.goto(base + "catalog/?bundle=openai-community/gpt2")
+    page.get_by_text("Restore full tree").click()
+    assert "5.632 GB" in page.inner_text("#total")
+    page.get_by_text("Use Native Safetensors").click()
+    assert "0.551 GB" in page.inner_text("#total")
     page.locator("#clear").click()
     page.locator("#query").fill("openai-community/gpt2")
     page.locator("tbody input").first.check()
@@ -36,7 +45,32 @@ with sync_playwright() as p:
     page.get_by_text("Inspect all 13 paths", exact=False).click()
     assert page.locator(".help details").count() == 13
     page.goto(base + "examples/")
-    assert page.locator("details.help pre").count() == 6
+    assert page.locator("details.help pre").count() == 11
+    page.goto(base + "exercises/")
+    assert page.locator("main a[download]").count() == 52
+    page.goto(base + "practicals/calculators/")
+    assert page.locator(".experiment dl").count() == 7
+    for key, expected in {
+        "memory": "1 GiB",
+        "sample": "64.39%",
+        "training": "32,768",
+        "rank": "4,194,304",
+        "preference": "0.6444",
+        "confusion": "80%",
+        "recovery": "2.222 h",
+    }.items():
+        box = page.locator('[data-experiment="' + key + '"]')
+        assert expected in box.inner_text(), (key, box.inner_text())
+        field = box.locator("input").first
+        field.fill("")
+        assert "needs a value" in box.inner_text()
+        box.get_by_role("button").click()
+        assert expected in box.inner_text()
+    page.get_by_label("Simultaneous requests").fill("4")
+    assert "Shortfall" in page.locator('[data-experiment="memory"]').inner_text()
+    page.get_by_label("Policy · chosen").fill("-9")
+    assert "0.69315" in page.locator('[data-experiment="preference"]').inner_text()
+    print("Calculator and exercise checks OK")
     page.set_viewport_size({"width": 390, "height": 820})
     for source in sorted(Path("public").rglob("index.html")):
         path = source.relative_to("public").as_posix().removesuffix("index.html")

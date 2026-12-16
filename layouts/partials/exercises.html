@@ -1,0 +1,11 @@
+{{ $tasks := .Site.GetPage "/tasks" }}
+{{range $tasks.Pages.GroupByParam "group"}}
+<h2>{{upper .Key}}</h2>
+{{range .Pages.ByTitle}}
+{{ $file := printf "examples/cases/%s.py" .File.BaseFileName }}
+{{ $lines := split (readFile $file) "\n" }}
+<div class="row">
+<div><a href="{{.RelPermalink}}"><strong>{{strings.TrimPrefix "\"\"\"" (index $lines 0)}}</strong></a><br>{{.Title}}</div>
+<a download href="{{printf "files/%s" $file | relURL}}">Python ↓</a>
+</div>
+{{end}}{{end}}

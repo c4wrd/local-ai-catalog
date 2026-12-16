@@ -2,7 +2,7 @@
 {{ $path := index .Site.Data.paths .Section }}
 <h1>{{index $path 0}}</h1>
 <article><p>{{index $path 1}}</p></article>
-{{if eq .Section "tasks"}}
+{{if eq .Section "tasks"}}<p><a href="../exercises/">Browse all 52 executable exercises by topic</a></p>
 {{ $names := dict "cv" "Computer vision" "nlp" "Natural language processing" "multimodal" "Multimodal" "audio" "Audio" "tabular" "Tabular and time series" "rl" "Reinforcement learning and robotics" "other" "Other tasks" }}
 {{range .Pages.GroupByParam "group"}}<h2>{{index $names .Key}}</h2>
 <div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}

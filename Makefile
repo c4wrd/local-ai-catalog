@@ -19,5 +19,5 @@ validate: build
 archive: validate
 	mkdir -p dist
 	cd public && zip -qr -FS ../dist/atlas.zip .
-	zip -qr -FS dist/source.zip data review content layouts static examples scripts snapshots .github .npmrc .gitignore hugo.toml Makefile package*.json README.md -x 'content/models/*' 'content/tasks/*' 'static/files/*' '*__pycache__*'
+	zip -qr -FS dist/source.zip data review content layouts static examples/*.py examples/requirements.txt examples/cases/*.py examples/runs/*.json scripts snapshots .github .npmrc .gitignore hugo.toml Makefile package*.json README.md -x 'content/models/*' 'content/tasks/*' 'static/files/*' '*__pycache__*'
 	cd dist && sha256sum *.zip > SHA256SUMS

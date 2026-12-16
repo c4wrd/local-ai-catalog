@@ -15,6 +15,25 @@ GPTQ uses approximate second-order information derived from calibration activati
 
 Save the bit width, group size, ordering, calibration data description, source revision and packing implementation. Compare held-out loss and downstream errors with a dense reference. A loader accepting a file extension alone is insufficient evidence of compatibility with its packing scheme.
 
+## Inspect the effect of correlated calibration inputs
+
+Return to weights (0.46, 0.46). A rounding choice that preserves output on (1, 1) can introduce a large error on (1, −1). Compute the discrepancy for several input distributions using simple squared error.
+
+```python
+def output(w, x):
+    return sum(a*b for a,b in zip(w,x))
+def error(rounded, samples):
+    original = (0.46, 0.46)
+    return sum((output(original,x)-output(rounded,x))**2
+               for x in samples)/len(samples)
+for inputs in [[(1,1)], [(1,-1)], [(1,1),(1,-1)]]:
+    print(error((0,0), inputs), error((0,1), inputs))
+```
+
+For the first input, (0,1) performs better. For the second, (0,0) preserves the cancellation exactly. For the mixed distribution, the average errors are approximately 0.4232 and 0.5032. The preferred rounding has changed with the sample distribution.
+
+A useful calibration report therefore includes the proportion of each data source, actual tokenizer revision, document truncation length and sampling seed. A model serving long code completions may encounter activation patterns absent from short chat snippets. Compare the two groups independently before attributing a quality gap to the headline bit width.
+
 ## Try it locally
 
 Use a representative calibration set. Compare group sizes 64 and 128 under the same kernel and record validation loss and tokens per second.

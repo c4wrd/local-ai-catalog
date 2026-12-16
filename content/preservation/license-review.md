@@ -19,6 +19,22 @@ Consider a public adapter with permissive terms and a gated base. A colleague ma
 
 Keep personal acceptance records and private contracts in a restricted system. The public inventory needs only a review status and an appropriate public reference. If the governing text is missing or conflicts with the card, mark the item unresolved before making a preservation recommendation.
 
+## Work through an archive review
+
+Imagine three components in one local application. The inference engine has its own software license. The language model carries a separate weight agreement. A community adapter lists another license and points to that model as its base. The application's dependency graph is the correct unit of review because each component can have distinct duties.
+
+Create one row per artifact and intended action. A team may have reviewed copying unmodified weights to private storage while leaving distribution of a merged model unresolved. A permitted internal archive does not by itself settle customer-facing deployment or sharing a recovery copy with a contractor.
+
+| Item | Question to resolve before relying on it |
+| --- | --- |
+| Runtime binary | May this build and bundled third-party libraries be copied to the recovery host? |
+| Base checkpoint | Which entity accepted the applicable terms and which uses were covered? |
+| Adapter | Is the named base revision available and are modifications addressed? |
+| Calibration or training examples | Can examples and derived outputs be retained for this purpose? |
+| Evaluation fixture | Can a non-sensitive substitute exercise the same path? |
+
+A license can be revised after a model release. Preserve the text or a permitted copy of the governing agreement from the time of acquisition with its source reference and review date. A public metadata snapshot cannot establish the terms accepted by a particular account. Have the appropriate reviewer resolve uncertain cases before moving them from research candidates into an operational collection.
+
 ## Try it locally
 
 Record the model card, license text, access conditions and date with each revision. Track the base license separately for adapters and conversions.

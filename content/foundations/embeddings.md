@@ -15,6 +15,21 @@ Suppose valid tokens produce (2, 0) and (0, 4) and a padding position produces (
 
 Save a short sentence, its token IDs, pooling rule, vector dimension and expected nearest neighbor as an index fixture. Compare cosine agreement within a tolerance after changing precision. Reject all-padding rows explicitly because dividing by zero can contaminate an entire batch. A zero vector has undefined cosine similarity.
 
+## Separate a change in direction from a change in length
+
+Suppose one encoder returns (3, 4) for a document and a new export returns (6, 8). Both normalized vectors are (0.6, 0.8). A cosine index sees no difference. An unnormalized dot-product index doubles the score of that document against every fixed query. If a model was trained to encode relevance partly through magnitude, normalizing at deployment can remove useful information.
+
+A text index needs a stricter compatibility check than comparing the number of dimensions. Keep a handful of query–document triples. Include a correct match, a similar but incorrect answer and an unrelated record. Record the score difference between the first two. After a conversion, inspect pairs whose margin changes sign. Tiny numerical differences matter most at near ties.
+
+## Test an indexing migration
+
+1. Freeze the old index. Re-embed a small sample using the new runtime. Compare norms, nonfinite values, pairwise scores and top neighbors.
+2. If both query and document vectors changed, compare old–old, new–new and new-query–old-document combinations. A good new–new result with poor mixed results calls for a complete index rebuild and an atomic switch.
+3. Preserve old and new query prefixes. A retrieval encoder may expect different task instructions for questions and passages. Accidentally exchanging these inputs can look like a precision regression.
+4. Retain the original documents, segment offsets and permissions. A vector-only backup is insufficient for rebuilding with a revised encoder.
+
+The [retrieval experiment](../../practicals/retrieval-lab/) gives a reproducible lexical control. If both lexical and learned search miss the same answer, inspect the corpus and chunking before tuning the encoder.
+
 ## Try it locally
 
 Compare the representation of bank in river bank and central bank. The lookup may match exactly while late hidden states differ. Match token offsets before comparing.

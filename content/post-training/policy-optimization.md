@@ -15,6 +15,18 @@ The old policy generated the current rollout. The frozen reference usually ancho
 
 Start with an automatically verifiable task. Grade answer correctness and syntax independently and manually inspect high-reward outliers. A rising reward with falling independent accuracy suggests the model is exploiting the scorer. If preference pairs are already available and no online feedback is needed, a direct preference experiment removes the rollout and value-model machinery.
 
+## Follow one short rollout
+
+Suppose a three-action episode receives rewards [0, 0, 1]. With discount 0.9 the Monte Carlo returns from the three positions are [0.81, 0.9, 1]. Let the value model have predicted [0.7, 0.8, 0.95]. Subtraction gives sample advantages [0.11, 0.10, 0.05]. The final action produced the explicit reward, but earlier decisions receive credit because they led to it.
+
+With a different task, the same final reward could follow a nearly guaranteed success. If the initial state already has an expected return of 0.95, receiving only 0.81 from that state yields a negative advantage. Positive final reward does not imply every sampled action should become more likely.
+
+## Monitor reward quality
+
+For each rollout preserve prompt ID, response length, task score, auxiliary bonuses, reference divergence and termination reason. Record the distribution of rewards rather than only the mean. A collapsed policy can emit one uniformly formatted answer and collect the same bonus on every example. Plot unique answer counts and independent correctness next to reward.
+
+Before increasing rollout volume, run the scorer on an empty response, repeated valid fragments, a correct result surrounded by contradictory text and a valid but unusually brief answer. Write expected outcomes for each. If the scorer cannot distinguish those cases, fix it first. A more efficient optimizer will otherwise find those unearned rewards faster.
+
 ## Try it locally
 
 Use a toy formatting reward with a separate correctness score. Record reward, reply length, divergence and held-out correctness after each rollout batch.

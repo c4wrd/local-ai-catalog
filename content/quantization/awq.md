@@ -15,6 +15,16 @@ Collect a short mix of prompt types that resembles deployment, including long do
 
 A quality drop isolated to code may justify different examples for the calibration pass. A general speed regression despite good accuracy points instead toward kernel dispatch, unsupported group size or unpacking overhead. Preserve the backend version and packing configuration with the artifact.
 
+## Work through a channel rescaling
+
+Take a two-input linear layer with x = (10, 1) and weights (0.14, 0.83). The exact output is 2.23. With an illustrative shared rounding grid of 0.1, rounding the weights to (0.1, 0.8) gives 1.8. The first channel's small error is multiplied by ten.
+
+Now scale the first weight by five to 0.70 and divide the corresponding input by five to 2. The exact result is unchanged. Rounding the new weights to (0.7, 0.8) gives 2.2. The error falls from 0.43 to 0.03 on this input. This toy calculation isolates the motivation for protecting salient channels. Actual AWQ selects scales using representative activations, grouped quantizer ranges and output comparisons. A fixed grid does not reproduce the complete method.
+
+## Watch the surrounding graph
+
+A scale introduced on one branch must be counterbalanced where that activation is produced or consumed. If a normalized hidden state feeds query, key and value projections, independently rescaling its channels for one consumer can disturb the others. A conversion implementation must preserve the unquantized function before assessing quantization loss. First test the transformed dense graph against the original, then enable packed weights. This separates a broken algebraic transformation from expected rounding differences.
+
 ## Try it locally
 
 Compare a four-bit checkpoint to its higher precision parent using deterministic prompts, peak memory and prefill timings.

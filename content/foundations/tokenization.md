@@ -22,6 +22,18 @@ for text in ["blue", " blue", "BLUE", "café", "cafe\u0301"]:
 
 If two strings collapse to identical IDs, the model cannot distinguish them from those IDs alone. For code, preserve indentation and line endings. For search highlights use a fast tokenizer with offset mappings and check offsets against the original string. Special tokens can have zero-length spans.
 
+## Understand three common vocabulary designs
+
+**Byte-level BPE** starts from byte representations and learns frequently useful adjacent combinations. A complete byte alphabet can encode unfamiliar input using many small pieces. Some individual token byte sequences are incomplete Unicode characters. A streaming client should decode a growing byte buffer rather than independently replacing incomplete characters on every step.
+
+**WordPiece** commonly segments a word by selecting long matching pieces under a continuation convention. In a BERT-style vocabulary, a token beginning with two hash marks is a continuation of a word. Those characters are metadata about segmentation, not literal text to show a reader. An out-of-vocabulary path may produce a single unknown token.
+
+**Unigram tokenization** assigns scores to vocabulary pieces. Several segmentations may spell the same text. A search over positions chooses a high-scoring sequence of pieces. SentencePiece is a toolkit that supports multiple algorithms, including unigram and BPE. A tokenizer.model filename alone does not tell you which algorithm produced it.
+
+## Preserve answer boundaries
+
+Suppose a completion prompt ends with “Answer:” and a target begins with a space followed by “Paris”. The tokenizer might store the space and city in one unit. A second implementation that strips the space and independently encodes the city can present a different learning target. For supervised data compare the IDs from the complete rendered text to the concatenation of separately processed parts. If they differ, derive labels from the full encoding using offsets or a model-specific assistant mask. Check one example containing non-ASCII text, since offsets in bytes and offsets in characters differ.
+
 ## Try it locally
 
 Encode a leading space, a tab, accented characters and a code block. Save IDs and decoded text as a regression fixture. Compare token counts across languages before budgeting context.

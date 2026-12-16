@@ -23,6 +23,18 @@ Render the prompt once and branch into the two replies. Mask the shared prefix. 
 
 The [example trainer](../../files/examples/train.py) disables an initially neutral adapter for its reference pass. After supervised tuning, disabling the adapter would recover the original base. If the reference should represent the supervised model, freeze a separate copy of that supervised state or cache its pair scores. Invalidate caches when the template, truncation, checkpoint or data changes.
 
+## Vary the reference and policy
+
+{{< experiment "preference" >}}
+
+The displayed slope is the derivative of the loss with respect to the policy margin. For a positive beta and a pair with identical relative odds to the reference, its value is −beta / 2. As the policy strongly favors the chosen response relative to the reference, the magnitude tends toward zero. A mislabeled pair with a large negative change can therefore remain influential even when many correct pairs are already easy.
+
+## Detect a preference shortcut
+
+Record four numbers for every pair before and after training: policy chosen score, policy rejected score and the corresponding frozen reference scores. Also keep completion lengths. Group pairs where the chosen answer is longer, shorter or the same length. If nearly all measured gains occur when the chosen reply is longer, construct a balanced subset with matched facts and different lengths.
+
+Preference accuracy can improve when both answers become less likely but the rejected response falls faster. Generate fresh replies to held-out prompts and score correctness, relevance, brevity and invalid format separately. When the reference is an SFT model, a repeated text-only training corpus or unrelated capability check helps determine whether new preferences came at the cost of previously useful behavior.
+
 ## Try it locally
 
 Use two replies to the same prompt. Sum completion log probabilities for each under policy and frozen reference. Subtract reference margin from policy margin and apply negative log sigmoid after scaling by beta.
