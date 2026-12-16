@@ -1,0 +1,11 @@
+.npm/
+node_modules/
+hugo
+public/
+resources/
+.hugo_build.lock
+dist/
+content/tasks/
+content/models/
+static/files/
+__pycache__/

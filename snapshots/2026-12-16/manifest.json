@@ -1,0 +1,582 @@
+{
+  "any-to-any": {
+    "sha256": "1b513ebd48b75363966d22bb0b200600efc4a925694c93ffc117cd73c6fa72b9",
+    "time": "2026-12-16T15:33:12.841548+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=any-to-any&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "audio-classification": {
+    "sha256": "82a35d425481de0f424f50dd2fd8c3774df42879204d0497cd0f4f96eea4e875",
+    "time": "2026-12-16T15:33:09.105941+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=audio-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "audio-text-to-text": {
+    "sha256": "b3a361bf0aa1a2c6e33dc88d9130d09f7e0fb8d197b92046eea36d6709e8dc53",
+    "time": "2026-12-16T15:33:09.361443+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=audio-text-to-text&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "audio-to-audio": {
+    "sha256": "cd883792d1b066039e70b70e067356903d9ae07ac687c414a0d5768fa562917a",
+    "time": "2026-12-16T15:33:09.093774+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=audio-to-audio&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "automatic-speech-recognition": {
+    "sha256": "bd3b9a3cb040103d8ecc2284114c554d5ff2c95b97aa33e0230b854f5a840ed3",
+    "time": "2026-12-16T15:33:09.086868+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "depth-estimation": {
+    "sha256": "0578ceee1a7b2baa008947384da8325aa260bda105aa1f1c56ead9b17818efa6",
+    "time": "2026-12-16T15:33:09.463497+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=depth-estimation&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "document-question-answering": {
+    "sha256": "bc076a347302d0930e60781cd3150a5efe959bcc1be6a3ac4faf09b44cbd6298",
+    "time": "2026-12-16T15:33:11.638735+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=document-question-answering&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "extra-HuggingFaceTB_SmolLM2-135M": {
+    "sha256": "868c150394d53d80a37b956182315afd08855948fa4542e8ac832cbd37fc37c8",
+    "time": "2026-12-16T15:33:45.441152+00:00",
+    "url": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M?blobs=true"
+  },
+  "extra-HuggingFaceTB_SmolVLM-256M-Instruct": {
+    "sha256": "908a847bfd8e6c0b10c6555a927b4d4d70cd0ad0c96c19fd93a7e36d7373c9ff",
+    "time": "2026-12-16T15:33:45.271809+00:00",
+    "url": "https://huggingface.co/api/models/HuggingFaceTB/SmolVLM-256M-Instruct?blobs=true"
+  },
+  "extra-Qwen_Qwen2.5-0.5B-Instruct": {
+    "sha256": "fcaf4fc32a6360d8c3ffb902bc900d04bf149973a14017c1b6575507182fe73e",
+    "time": "2026-12-16T15:33:43.574120+00:00",
+    "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct?blobs=true"
+  },
+  "extra-Qwen_Qwen2.5-Coder-7B-Instruct": {
+    "sha256": "70c788fc534bd32e78670ba6262c933ba866bc48afec267513b8e5db8840a5cc",
+    "time": "2026-12-16T15:33:43.780132+00:00",
+    "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-7B-Instruct?blobs=true"
+  },
+  "extra-Qwen_Qwen3-4B-Instruct-2507": {
+    "sha256": "66eb2841eb731d341db8fd80db21195f15c05ecfb8a456dc14ed3f5738dfaf27",
+    "time": "2026-12-16T15:33:43.962447+00:00",
+    "url": "https://huggingface.co/api/models/Qwen/Qwen3-4B-Instruct-2507?blobs=true"
+  },
+  "extra-google_ddpm-cat-256": {
+    "sha256": "a536fede0767e74c317184c5cf6d6f6e3f05067e7cb4cd6f138fa40dd5bfae60",
+    "time": "2026-12-16T15:33:44.883497+00:00",
+    "url": "https://huggingface.co/api/models/google/ddpm-cat-256?blobs=true"
+  },
+  "extra-meta-llama_Llama-3.2-3B-Instruct": {
+    "sha256": "53d235cb5433c5e2643e8f7bf4edb0667558fdd7425b01528fa9b54200850fe2",
+    "time": "2026-12-16T15:33:44.387472+00:00",
+    "url": "https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct?blobs=true"
+  },
+  "extra-mistralai_Mistral-7B-v0.1": {
+    "sha256": "a209de5d99836b3e44a8554d87e905717851aee782539a850fa917eda6958c83",
+    "time": "2026-12-16T15:33:44.171852+00:00",
+    "url": "https://huggingface.co/api/models/mistralai/Mistral-7B-v0.1?blobs=true"
+  },
+  "extra-openai_whisper-tiny": {
+    "sha256": "5de5d92f3a8720f9973793402b87f89d4c1a59f356ffc1def60835a30a790721",
+    "time": "2026-12-16T15:33:44.648497+00:00",
+    "url": "https://huggingface.co/api/models/openai/whisper-tiny?blobs=true"
+  },
+  "extra-stabilityai_stable-diffusion-xl-base-1.0": {
+    "sha256": "1ffaa031d0a83aca0fdd40bd4a4daaee05b45c5e955c38a996555f907e9142a8",
+    "time": "2026-12-16T15:33:45.086717+00:00",
+    "url": "https://huggingface.co/api/models/stabilityai/stable-diffusion-xl-base-1.0?blobs=true"
+  },
+  "feature-extraction": {
+    "sha256": "93db7b1626a756b284faf38300e4da960dfa417847c6d3c820a119c5d2795fb2",
+    "time": "2026-12-16T15:33:08.164974+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=feature-extraction&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "fill-mask": {
+    "sha256": "1d3e66ff514924e06f99d19563beae9381efe978bfd1baafb339e3dcd63407ca",
+    "time": "2026-12-16T15:33:08.676900+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=fill-mask&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "graph-ml": {
+    "sha256": "62f910420bd9f580672967752658ba9638cad5c8cfdd7bf3c7fc0a0651786995",
+    "time": "2026-12-16T15:33:11.846754+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=graph-ml&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-classification": {
+    "sha256": "5e32550de01dcb4a1e1948b91d5bf150c752b3df67592dde940724ca675ca06d",
+    "time": "2026-12-16T15:33:09.501622+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-feature-extraction": {
+    "sha256": "3514c1d47244e161a25d4b3fc4eb93a66cca564a265265604e883b4bf9c14fa7",
+    "time": "2026-12-16T15:33:12.262195+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-feature-extraction&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-segmentation": {
+    "sha256": "30400891e2a37a7b5611bbbdea89640d5fa6e92719799bb1b9617b3f2200387a",
+    "time": "2026-12-16T15:33:09.980013+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-segmentation&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-text-to-image": {
+    "sha256": "90b343079dacd1892ef03954804c36bda713829c275744e0999ae3086e3281bb",
+    "time": "2026-12-16T15:33:11.436539+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-text-to-image&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-text-to-text": {
+    "sha256": "b60218639f571dfc6d3a39b0187265a0964f5d746bfe25f88b723565184b874f",
+    "time": "2026-12-16T15:33:11.264964+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-text-to-text&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-text-to-video": {
+    "sha256": "7d087e9ae191c79c2c6ee32e35011aed75967ca76f825522fa8306eaa892c9c8",
+    "time": "2026-12-16T15:33:11.453241+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-text-to-video&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-to-3d": {
+    "sha256": "cc1a84866e4f27a35561c63c4322fa9c5c8db9af534179c020b7dd501fe9a412",
+    "time": "2026-12-16T15:33:12.242177+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-to-3d&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-to-image": {
+    "sha256": "016b9b74430f159b794e7ef9d735146ce57b1a955180846d031d2145fcf4f7f3",
+    "time": "2026-12-16T15:33:10.211450+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-to-image&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-to-text": {
+    "sha256": "4ad0ab1c62a0ef5e8c8a332b6e5b1f85ab39a0ce0c33911009f1bdc8c4b9155d",
+    "time": "2026-12-16T15:33:10.023555+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-to-text&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "image-to-video": {
+    "sha256": "8652a5a2493b2513765adb86a79b8ec0a8ccfa1144a46d6f3435b26591711514",
+    "time": "2026-12-16T15:33:10.358019+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=image-to-video&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "keypoint-detection": {
+    "sha256": "7cd767938d5d22967d48ef36585351fe75a8042297400d9ea0a498923e1b55b0",
+    "time": "2026-12-16T15:33:12.792887+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=keypoint-detection&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "mask-generation": {
+    "sha256": "5fa269828febc1e4e8ee1f326737975a242d6086859413faedbe2459efadd4dc",
+    "time": "2026-12-16T15:33:11.837937+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=mask-generation&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "object-detection": {
+    "sha256": "83e8679e917a84188d561dfaaa65f94ef93061eb17d308a4642901fb689f4307",
+    "time": "2026-12-16T15:33:09.787889+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=object-detection&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "pick-any-to-any": {
+    "sha256": "74b37bcceddf371cc5ffc2f76f1b433412ce2703aa81b14d5e98400905cac763",
+    "time": "2026-12-16T15:33:13.011696+00:00",
+    "url": "https://huggingface.co/api/models/google/gemma-4-E4B-it/revision/4ecc2ba63bcac23ba4a767fc87025b1450f84c9c?blobs=true"
+  },
+  "pick-audio-classification": {
+    "sha256": "112958122451b63e41d0c3c042e1b79c32f500ea157b358e3c1f8dc6f069aedc",
+    "time": "2026-12-16T15:33:09.282909+00:00",
+    "url": "https://huggingface.co/api/models/laion/clap-htsat-fused/revision/365dea6ef167def6676140ed93bbc43f84dabb28?blobs=true"
+  },
+  "pick-audio-text-to-text": {
+    "sha256": "c836d4f866b682edca1ba56b74318a648264017af93712bcafe7f8c68db9cdcb",
+    "time": "2026-12-16T15:33:09.535657+00:00",
+    "url": "https://huggingface.co/api/models/LiquidAI/d1-Omni-2B-GGUF/revision/36707287af55fc9ab03e34bda6a6cc82075499b1?blobs=true"
+  },
+  "pick-audio-to-audio": {
+    "sha256": "c831850291513e9782c6755e5469482ad59863172aaa72d4576c36f9a463ef0d",
+    "time": "2026-12-16T15:33:09.297460+00:00",
+    "url": "https://huggingface.co/api/models/ai-coustics/quail-voice-focus/revision/98f25dfa6e20b4cf5cb0e902170a85fba933e4ec?blobs=true"
+  },
+  "pick-automatic-speech-recognition": {
+    "sha256": "6b4ee1a13bd54eb45f656a923c186000d709c73bb12c97dcca9f8bb3f1164f34",
+    "time": "2026-12-16T15:33:09.287459+00:00",
+    "url": "https://huggingface.co/api/models/argmaxinc/whisperkit-coreml/revision/0f63a7800b00dd0226abd051b906c246e1907482?blobs=true"
+  },
+  "pick-depth-estimation": {
+    "sha256": "3c367c627041ad86c08d86bd68018e6c099e4de4a3bb43a2d584968d48e96de8",
+    "time": "2026-12-16T15:33:09.714516+00:00",
+    "url": "https://huggingface.co/api/models/depth-anything/Depth-Anything-V2-Small-hf/revision/5426e4f0f36572d16453bbda7a8389317b1bef99?blobs=true"
+  },
+  "pick-document-question-answering": {
+    "sha256": "7133c52c9e784f9e670129a074758a629804f9fec6276483fe0bb1f9f2f9c857",
+    "time": "2026-12-16T15:33:11.831509+00:00",
+    "url": "https://huggingface.co/api/models/impira/layoutlm-document-qa/revision/beed3c4d02d86017ebca5bd0fdf210046b907aa6?blobs=true"
+  },
+  "pick-feature-extraction": {
+    "sha256": "4e3f506c9675dafde44c9e34ec18076fd0e488c5e4224f01270a67916641dc5a",
+    "time": "2026-12-16T15:33:08.481795+00:00",
+    "url": "https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/revision/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a?blobs=true"
+  },
+  "pick-fill-mask": {
+    "sha256": "7c169695226b06a2f59cbdcf2708cb04ca836115af64857fbd730bf8a3630d2c",
+    "time": "2026-12-16T15:33:08.872280+00:00",
+    "url": "https://huggingface.co/api/models/google-bert/bert-base-uncased/revision/86b5e0934494bd15c9632b12f734a8a67f723594?blobs=true"
+  },
+  "pick-graph-ml": {
+    "sha256": "fcaf0e7b9718bf8352c77075742e9cf782929abf7b0fd54d35e8d54eb4ff6795",
+    "time": "2026-12-16T15:33:12.053796+00:00",
+    "url": "https://huggingface.co/api/models/eremeev-d/graphpfn-1.3/revision/e11da6e2692cc97764a2e97e5a2cb2ef70e37c3b?blobs=true"
+  },
+  "pick-image-classification": {
+    "sha256": "cb5f1d0e9f63264959cf9e3f962b3082ef639cc8a0e42e5f0bcc825d393640c1",
+    "time": "2026-12-16T15:33:09.716114+00:00",
+    "url": "https://huggingface.co/api/models/google/vit-base-patch16-224/revision/3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3?blobs=true"
+  },
+  "pick-image-feature-extraction": {
+    "sha256": "bd3fe35409f5aa81f9bffd5767ddad41b5acc56d65276a036a8f720a918be143",
+    "time": "2026-12-16T15:33:12.593007+00:00",
+    "url": "https://huggingface.co/api/models/facebook/dinov2-base/revision/f9e44c814b77203eaa57a6bdbbd535f21ede1415?blobs=true"
+  },
+  "pick-image-segmentation": {
+    "sha256": "fbf2a4a2ae779e2a427fc8fdefaa591573eac36f946ce4348f37926a8bedc0c1",
+    "time": "2026-12-16T15:33:10.170348+00:00",
+    "url": "https://huggingface.co/api/models/mattmdjaga/segformer_b2_clothes/revision/584abc1e1d260e23c0fc627c5217a09b2b461046?blobs=true"
+  },
+  "pick-image-text-to-image": {
+    "sha256": "dfd84e7d97bd975a910e4abac930b829a8aea7a50c50d9ef779a0ebaa00cb2d3",
+    "time": "2026-12-16T15:33:11.626027+00:00",
+    "url": "https://huggingface.co/api/models/Novice25/Qwen-Image-Edit-Rapid-AIO-GGUF/revision/4b9da2a6a8274398839821c8bad52ce70e974085?blobs=true"
+  },
+  "pick-image-text-to-text": {
+    "sha256": "9a7e672f4f99f1feb0b782c7b3c59539d68627bb8c80c50c802009124cc8deb7",
+    "time": "2026-12-16T15:33:11.431969+00:00",
+    "url": "https://huggingface.co/api/models/unsloth/Qwen4-35B-A3B-GGUF/revision/3260a77d6f04ad2a5b227b1915b6a1d148140fad?blobs=true"
+  },
+  "pick-image-text-to-video": {
+    "sha256": "e11674a265579409c5f1fd0c668225ab735bc5cbc6ce853c2d3294f1faa9bc9c",
+    "time": "2026-12-16T15:33:11.645865+00:00",
+    "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-H3/revision/12253298adb81e36757eabebb81d2ba1c0cc70cc?blobs=true"
+  },
+  "pick-image-to-3d": {
+    "sha256": "e10d6244c5c21c811eb10f6014eb9f310ec360a026f48d158139516ef008fec9",
+    "time": "2026-12-16T15:33:12.591257+00:00",
+    "url": "https://huggingface.co/api/models/microsoft/TRELLIS.2-4B/revision/af44b45f2e35a493886929c6d786e563ec68364d?blobs=true"
+  },
+  "pick-image-to-image": {
+    "sha256": "13e2aac21af7869cec3c223765e84823dd123145f964eac2450c693c6c8d652f",
+    "time": "2026-12-16T15:33:10.447164+00:00",
+    "url": "https://huggingface.co/api/models/unsloth/Qwen-Image-Edit-2511-GGUF/revision/52838251db242ddd8e8d0118de36c71006d7c397?blobs=true"
+  },
+  "pick-image-to-text": {
+    "sha256": "28deef8c21d969b8fafa7047469016048f3483a1d42f6afa01052c32e683ccf3",
+    "time": "2026-12-16T15:33:10.209568+00:00",
+    "url": "https://huggingface.co/api/models/zai-org/GLM-OCR/revision/2e85a62840ccac27daa451df36c736c4636b8628?blobs=true"
+  },
+  "pick-image-to-video": {
+    "sha256": "2976f4c931c464ef73f5c011114538fa8a10b0fabe3432d2b3d041794e6cc449",
+    "time": "2026-12-16T15:33:10.521272+00:00",
+    "url": "https://huggingface.co/api/models/Comfy-Org/Wan-2.2/revision/5df3a4a3ed0628002308022198249dbbbd045d09?blobs=true"
+  },
+  "pick-keypoint-detection": {
+    "sha256": "634e40d9e70d8cae067043edc16eb920d32247f3aab29fc1a0b8dc35f09235f5",
+    "time": "2026-12-16T15:33:12.973112+00:00",
+    "url": "https://huggingface.co/api/models/usyd-community/vitpose-base-simple/revision/a93ac0c67e0b7e2c55287d21d4c460c8f3c54d45?blobs=true"
+  },
+  "pick-mask-generation": {
+    "sha256": "0a0ef2eef06646d4e3125e94f1f1f1ad4062106188e6ddf7ace442da191dbbcc",
+    "time": "2026-12-16T15:33:12.045580+00:00",
+    "url": "https://huggingface.co/api/models/facebook/sam3/revision/3c879f39826c281e95690f02c7821c4de09afae7?blobs=true"
+  },
+  "pick-object-detection": {
+    "sha256": "49ced5bc78419a259ae4528545919698c80f322b8c23e7715aaa350e33738a93",
+    "time": "2026-12-16T15:33:10.019310+00:00",
+    "url": "https://huggingface.co/api/models/microsoft/table-transformer-structure-recognition/revision/f4d4bdc85c3fe4b1fa49658882a5d38bbdd0f343?blobs=true"
+  },
+  "pick-question-answering": {
+    "sha256": "37659e77266ca1a730f92e9a3eb945b0c4ab620376e2d02b3826b54bad497931",
+    "time": "2026-12-16T15:33:07.891507+00:00",
+    "url": "https://huggingface.co/api/models/deepset/roberta-base-squad2/revision/adc3b06f79f797d1c575d5479d6f5efe54a9e3b4?blobs=true"
+  },
+  "pick-reinforcement-learning": {
+    "sha256": "ba81d8b810006246e025abe991432dfd6030fb71dc39c8ede1d9468a87e1e969",
+    "time": "2026-12-16T15:33:10.805713+00:00",
+    "url": "https://huggingface.co/api/models/AtomicChat/Qwen4-35B-A3B-Pi-LoRA/revision/583dc980699a3b981e9e07844b97bc9cf90e97c2?blobs=true"
+  },
+  "pick-robotics": {
+    "sha256": "ac851b303a339b609d93045340aad0b37bf376dd4e03828acd58720b8ac259de",
+    "time": "2026-12-16T15:33:10.888481+00:00",
+    "url": "https://huggingface.co/api/models/bageldotcom/worlddit/revision/59909e4ace28431db8b6ad72bdcaf81d7ba1b32e?blobs=true"
+  },
+  "pick-sentence-similarity": {
+    "sha256": "1ebe3817f3468861f11bc6cf15653ba441288bd5e31739b5ffc15c082b2f9cb9",
+    "time": "2026-12-16T15:33:08.884745+00:00",
+    "url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/revision/1110a243fdf4706b3f48f1d95db1a4f5529b4d41?blobs=true"
+  },
+  "pick-summarization": {
+    "sha256": "13b9c2cd9eefae6fb86a68b7287067a2e3829660de5b941a69fc8ff46b23a6cc",
+    "time": "2026-12-16T15:33:08.426820+00:00",
+    "url": "https://huggingface.co/api/models/facebook/bart-large-cnn/revision/37f520fa929c961707657b28798b30c003dd100b?blobs=true"
+  },
+  "pick-table-question-answering": {
+    "sha256": "a3ca88c7196ea9a08af83e6877d7ca0dfb435edb9dd791de98b15094d6011e8a",
+    "time": "2026-12-16T15:33:07.872303+00:00",
+    "url": "https://huggingface.co/api/models/google/tapas-base-finetuned-wtq/revision/e3dde1905dea877b0df1a5c057533e48327dee77?blobs=true"
+  },
+  "pick-tabular-classification": {
+    "sha256": "41116f7e9dd1d12ca6cd054b13d85e0685ddce4612dbdc90c3caf165008a7c79",
+    "time": "2026-12-16T15:33:10.919004+00:00",
+    "url": "https://huggingface.co/api/models/autogluon/mitra-classifier-2/revision/edada0d20759c58ada8c8605c25f22f6e98ea5f0?blobs=true"
+  },
+  "pick-tabular-regression": {
+    "sha256": "4e36d9e08138cbadb3f9380291707900fd7a68a3e25d6845b4eb13c1c8496554",
+    "time": "2026-12-16T15:33:10.991615+00:00",
+    "url": "https://huggingface.co/api/models/autogluon/mitra-regressor/revision/5f277aa8f69042d39d6ac3612aed18bb9279bd95?blobs=true"
+  },
+  "pick-text-classification": {
+    "sha256": "d1c50a3e061d595eb8eb9870e308bff08f2d45a725fa3cc71de5f51da99875a6",
+    "time": "2026-12-16T15:33:07.883022+00:00",
+    "url": "https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3/revision/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e?blobs=true"
+  },
+  "pick-text-generation": {
+    "sha256": "0ae17c489de538ed16ffb5df4ab8753ecd1c317ce14e6199192a241f5b014b1f",
+    "time": "2026-12-16T15:33:08.821455+00:00",
+    "url": "https://huggingface.co/api/models/openai-community/gpt2/revision/607a30d783dfa663caf39e06633721c8d4cfcd7e?blobs=true"
+  },
+  "pick-text-ranking": {
+    "sha256": "dbb8b4c074a3e4a241cd377590bc0b4fffd8de430cefb7a451faca5c796f70ab",
+    "time": "2026-12-16T15:33:11.201920+00:00",
+    "url": "https://huggingface.co/api/models/cross-encoder/ms-marco-MiniLM-L6-v2/revision/233902d25c440f23af6f7d6e94d2946bac0bee0a?blobs=true"
+  },
+  "pick-text-to-3d": {
+    "sha256": "72f3f4bed9d2e9f9ac5764c634ffe256d24e2ffc5341e12368a8f2506aac0a81",
+    "time": "2026-12-16T15:33:12.598978+00:00",
+    "url": "https://huggingface.co/api/models/microsoft/TRELLIS-text-xlarge/revision/e0b00432b8e3a8ecee0df806ab1df9f7281f2be4?blobs=true"
+  },
+  "pick-text-to-audio": {
+    "sha256": "7c64177cf101784bf2376b661ccda7597f36e49858c384b77970e9eb0b9dc765",
+    "time": "2026-12-16T15:33:09.187612+00:00",
+    "url": "https://huggingface.co/api/models/facebook/musicgen-medium/revision/d3bd7b00761b78ad7a8a05145ee31e7832e9916c?blobs=true"
+  },
+  "pick-text-to-image": {
+    "sha256": "1555b95d89116bcb9e883321cfb26f8968973a432b3eaa06f6d12fbe1eefb976",
+    "time": "2026-12-16T15:33:10.180483+00:00",
+    "url": "https://huggingface.co/api/models/Comfy-Org/Qwen-Image-2.1/revision/aacf31a6d48e707f352ecba714cee0680da3479b?blobs=true"
+  },
+  "pick-text-to-speech": {
+    "sha256": "093de001d961c74f0fac838e521788e9e0fd83f70417b01dd295fd8c6e3f7de7",
+    "time": "2026-12-16T15:33:08.878609+00:00",
+    "url": "https://huggingface.co/api/models/hexgrad/Kokoro-82M/revision/f3ff3571791e39611d31c381e3a41a3af07b4987?blobs=true"
+  },
+  "pick-text-to-video": {
+    "sha256": "47ea2dec24b9d61bbd4f027ece1681eb1572d2667c144a3b3d9a63f748d3a08b",
+    "time": "2026-12-16T15:33:11.280784+00:00",
+    "url": "https://huggingface.co/api/models/QuantStack/Wan2.2-TI2V-5B-GGUF/revision/57437632ddd08bdcbd1508c866aa22e126ed51d2?blobs=true"
+  },
+  "pick-time-series-forecasting": {
+    "sha256": "829b76b1117ef646ddf82b891a5e77aadc738432d3e90524ab1f9c9147d672d1",
+    "time": "2026-12-16T15:33:11.260804+00:00",
+    "url": "https://huggingface.co/api/models/autogluon/chronos-2/revision/60088152a34e242427b44c3100014473a0157d53?blobs=true"
+  },
+  "pick-token-classification": {
+    "sha256": "219d5fe87aa391d402bbbe364e9591dd9605e686ebc14cfabc2bb4a66c000201",
+    "time": "2026-12-16T15:33:07.889777+00:00",
+    "url": "https://huggingface.co/api/models/w11wo/indonesian-roberta-base-posp-tagger/revision/5067796360930a7b9c5e1d76e1ab2b8c6b4cd103?blobs=true"
+  },
+  "pick-translation": {
+    "sha256": "5c8c31b0b93ffcee0d08c12118c843ed002acd40d1d1fd7807e3e44d0b0c8f2d",
+    "time": "2026-12-16T15:33:08.425358+00:00",
+    "url": "https://huggingface.co/api/models/google-t5/t5-small/revision/df1b051c49625cf57a3d0d8d3863ed4d13564fe4?blobs=true"
+  },
+  "pick-unconditional-image-generation": {
+    "sha256": "017d01ec10cc5f6dcb5e61c946b49efb5ff72d5bc6a78f9981fef54f34af2105",
+    "time": "2026-12-16T15:33:10.553996+00:00",
+    "url": "https://huggingface.co/api/models/Comfy-Org/RelayVSR/revision/202c35eb0a5bb64b7017d5a09ea9acea87b7a081?blobs=true"
+  },
+  "pick-video-classification": {
+    "sha256": "5c3e59e1bf0cf9ff6e4286d74f84ae3bc94fa517093e5667a94a61b0d74f2f95",
+    "time": "2026-12-16T15:33:10.637538+00:00",
+    "url": "https://huggingface.co/api/models/facebook/vjepa2-vitl-fpc64-256/revision/b3c1679b7c34d3255ef3547f27c7b226aefab26f?blobs=true"
+  },
+  "pick-video-text-to-text": {
+    "sha256": "7faf9f645ecbf020d2b7f8bf31951d2d99d9ff997df5dc5df14d339c38c88ea8",
+    "time": "2026-12-16T15:33:12.710268+00:00",
+    "url": "https://huggingface.co/api/models/tencent/WeMM-Video-35BA3B-GGUF/revision/1291e077045cb30f64b3ec77c63789ec60113f4a?blobs=true"
+  },
+  "pick-video-to-video": {
+    "sha256": "bf5bd5af13d7f2acbea78a836147b9b20768f1b1abac1a558b54d27fd0f31861",
+    "time": "2026-12-16T15:33:13.046121+00:00",
+    "url": "https://huggingface.co/api/models/Efficient-Large-Model/Open-H3-Regenerate-2K/revision/50c09cf1df5f9262b9279868c1c666bd5fe3476b?blobs=true"
+  },
+  "pick-visual-document-retrieval": {
+    "sha256": "ff606e241678842f042eb5db8193df3055823a986dc5dedf6973eaad7cea7dc3",
+    "time": "2026-12-16T15:33:12.994843+00:00",
+    "url": "https://huggingface.co/api/models/jinaai/jina-embeddings-v4/revision/853c867b65b749f3c3c72a06868140d842e04f06?blobs=true"
+  },
+  "pick-visual-question-answering": {
+    "sha256": "01b4e364e558d8db349aa65cb4129930b348fd132fffc8fd18fb51ae9f68dde9",
+    "time": "2026-12-16T15:33:11.653293+00:00",
+    "url": "https://huggingface.co/api/models/Salesforce/blip-vqa-base/revision/787b3d35d57e49572baabd22884b3d5a05acf072?blobs=true"
+  },
+  "pick-voice-activity-detection": {
+    "sha256": "fab64ebc1386ec4b1230286b405344c72c9622a4a4e351659b8ed7248ac4fea6",
+    "time": "2026-12-16T15:33:09.715494+00:00",
+    "url": "https://huggingface.co/api/models/pyannote/segmentation-3.0/revision/e66f3d3b9eb0873085418a7b813d3b369bf160bb?blobs=true"
+  },
+  "pick-zero-shot-classification": {
+    "sha256": "3c9d5fbfceb9a3bb5a44ee75c739a63d51eaf19fd351fc123f8be73a2b2f4584",
+    "time": "2026-12-16T15:33:08.433821+00:00",
+    "url": "https://huggingface.co/api/models/facebook/bart-large-mnli/revision/d7645e127eaf1aefc7862fd59a17a5aa8558b8ce?blobs=true"
+  },
+  "pick-zero-shot-image-classification": {
+    "sha256": "64999f9d32495e7390616d9f479d18f0c0341312bfbc621ccf74fb465aee581b",
+    "time": "2026-12-16T15:33:12.041706+00:00",
+    "url": "https://huggingface.co/api/models/openai/clip-vit-base-patch32/revision/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268?blobs=true"
+  },
+  "pick-zero-shot-object-detection": {
+    "sha256": "97787b6a0b9db7f407494a993e1c6f0e8c9bf28609f334f2b2623d4d23928430",
+    "time": "2026-12-16T15:33:12.193798+00:00",
+    "url": "https://huggingface.co/api/models/IDEA-Research/grounding-dino-base/revision/12bdfa3120f3e7ec7b434d90674b3396eccf88eb?blobs=true"
+  },
+  "question-answering": {
+    "sha256": "8c22254b77d6b9b1adc0ec010a67dd4a0f62d6fa4cee8442be62004dc7116635",
+    "time": "2026-12-16T15:33:07.645331+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=question-answering&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "reinforcement-learning": {
+    "sha256": "bee436a33016917380628a1a5a945717f83dab2f64535663b9622bb0c3fbf175",
+    "time": "2026-12-16T15:33:10.634175+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=reinforcement-learning&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "robotics": {
+    "sha256": "61edf082053fe6001785ca258e97b2e21f3ad3fbf7a08f1ed9fc3bc63154dc30",
+    "time": "2026-12-16T15:33:10.705478+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=robotics&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "sentence-similarity": {
+    "sha256": "4c9db4b3908f79e39478f9194b1278574be2139acd3957b5ced5eb883d75f4a8",
+    "time": "2026-12-16T15:33:08.706113+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=sentence-similarity&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "summarization": {
+    "sha256": "d86b337efc32ba5fdd86fd14e8d586c747f27dff8eda3cf5c474c974fc820d6f",
+    "time": "2026-12-16T15:33:08.148639+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=summarization&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "table-question-answering": {
+    "sha256": "ea2194f7335a48218d69bb079b1b3c130bbbc1732555db7842174108e8812927",
+    "time": "2026-12-16T15:33:07.636130+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=table-question-answering&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "tabular-classification": {
+    "sha256": "0844f709f860a727ab50dc117283164c33731489a2cdbdda02d1d47c2634b50d",
+    "time": "2026-12-16T15:33:10.730784+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=tabular-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "tabular-regression": {
+    "sha256": "95832dc60954f68ecfc7cf107c642b4f91f7ae22025af95bef0316a7f30d8665",
+    "time": "2026-12-16T15:33:10.813035+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=tabular-regression&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "tags": {
+    "sha256": "889c7acdc65061c1fec39b6712083dc09d192835fdeca5d4ebba9d00b2a774f2",
+    "time": "2026-12-16T15:33:07.159935+00:00",
+    "url": "https://huggingface.co/api/models-tags-by-type"
+  },
+  "tasks": {
+    "sha256": "eb5110279d0122817b2cab980fac51b861ac7ad26c18acbc0cdf0d5bfabbf0b2",
+    "time": "2026-12-16T15:33:07.352935+00:00",
+    "url": "https://huggingface.co/api/tasks"
+  },
+  "text-classification": {
+    "sha256": "129bc22012c7ab1a78b063a1593a7133028b03faa33ab171f26eea2a400d7200",
+    "time": "2026-12-16T15:33:07.656178+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "text-generation": {
+    "sha256": "8f880638b169f31f21e67d8826957959bb2c8514c834b39cae0ca49b3997c58a",
+    "time": "2026-12-16T15:33:08.662030+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-generation&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "text-ranking": {
+    "sha256": "f18cfaf16ba04caba4b8ee4999fda3cc8b1b503543d941ed7b3cd273615e2d90",
+    "time": "2026-12-16T15:33:11.011414+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-ranking&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "text-to-3d": {
+    "sha256": "0e3d56362e282efc8b6579d27a95cd5b5462da67c482fb71f25f4a6ba456de41",
+    "time": "2026-12-16T15:33:12.238120+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-to-3d&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "text-to-audio": {
+    "sha256": "37dfcfd1d602fe7c7ef279215c07669f26ba3e4ed62a02427a611c2c7e05826b",
+    "time": "2026-12-16T15:33:08.999454+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-to-audio&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "text-to-image": {
+    "sha256": "a7ffeafe331ae75967536ff0113eae3ca4a81c42849227c65e3f5653015d08f3",
+    "time": "2026-12-16T15:33:09.994892+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-to-image&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "text-to-speech": {
+    "sha256": "4367a5ed71fe5001d60e699cad5429bdd194533e6949cb9c341726ce16f9c4c4",
+    "time": "2026-12-16T15:33:08.701643+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-to-speech&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "text-to-video": {
+    "sha256": "f2073a4b11918e6335357084e10e84c52909418899f91c8a79e9f04eea06f720",
+    "time": "2026-12-16T15:33:11.111832+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=text-to-video&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "time-series-forecasting": {
+    "sha256": "44036fb873b146a463c653eefc99ad57021e1d52f2e59370ec95eb4a5f100c82",
+    "time": "2026-12-16T15:33:11.070940+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=time-series-forecasting&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "token-classification": {
+    "sha256": "3370719349e6546a78bd8e4ff043a4a259f98ddd7e12896bd0dacea232d387e7",
+    "time": "2026-12-16T15:33:07.648180+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=token-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "translation": {
+    "sha256": "0b746020da506c5710206a9fcc30299abfb8959df1d4c8d42d8699c512759824",
+    "time": "2026-12-16T15:33:08.155202+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=translation&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "unconditional-image-generation": {
+    "sha256": "90cb4a398f9ab6f167ce47505b3d033ce70507d9fb21d7550efb244e85778247",
+    "time": "2026-12-16T15:33:10.390323+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=unconditional-image-generation&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "video-classification": {
+    "sha256": "179e11b89980d8bdcc640400dc5fc43a8c01544031d64781ae93382ae57819f1",
+    "time": "2026-12-16T15:33:10.482809+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=video-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "video-text-to-text": {
+    "sha256": "707ef65888b0de06f8deb3ec00fb4c49d239dd21dcb15ae89109dd9345278317",
+    "time": "2026-12-16T15:33:12.381101+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=video-text-to-text&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "video-to-video": {
+    "sha256": "7e1f2036dbb435472241a3438b14b5f1075016120b89bde15d8260f1a8b9b910",
+    "time": "2026-12-16T15:33:12.879555+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=video-to-video&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "visual-document-retrieval": {
+    "sha256": "c3cfd11172d63e885688f14320b10c037d2d87dcb31d0db46b32ce53c998dbfc",
+    "time": "2026-12-16T15:33:12.803519+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=visual-document-retrieval&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "visual-question-answering": {
+    "sha256": "fa9820f90d77909eaccb2941a252de444cc957d8bbbfe20238915a8b01da0ba2",
+    "time": "2026-12-16T15:33:11.477172+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=visual-question-answering&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "voice-activity-detection": {
+    "sha256": "06b98a37eb24a5f020846fdf990ad9f0c51f1084c2b7647bf3b75d4af99d8084",
+    "time": "2026-12-16T15:33:09.458261+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=voice-activity-detection&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "zero-shot-classification": {
+    "sha256": "baa6e91d1f8cc294198be54c5a04bce556a445150bc3799b802ea594c97662c5",
+    "time": "2026-12-16T15:33:08.147952+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=zero-shot-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "zero-shot-image-classification": {
+    "sha256": "e795ea11e185b0c82b4b9befd30b01a1349fbe05595a4c2298cd7d7bd323e470",
+    "time": "2026-12-16T15:33:11.834616+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=zero-shot-image-classification&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  },
+  "zero-shot-object-detection": {
+    "sha256": "2eeba619b8ef037b1e9b376324d436106ba5e9590e51dfd1ba2e11a892f5fd06",
+    "time": "2026-12-16T15:33:12.022724+00:00",
+    "url": "https://huggingface.co/api/models?pipeline_tag=zero-shot-object-detection&sort=downloads&limit=100&expand[]=sha&expand[]=downloads&expand[]=likes&expand[]=tags&expand[]=library_name&expand[]=pipeline_tag&expand[]=gated&expand[]=createdAt&expand[]=safetensors"
+  }
+}

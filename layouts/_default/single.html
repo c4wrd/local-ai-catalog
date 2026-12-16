@@ -1,0 +1,5 @@
+{{define "main"}}<h1>{{.Title}}</h1>
+{{if eq .Layout "explorer"}}{{partial "explorer.html" .}}
+{{else if eq .Layout "library"}}{{range .Site.Sections.ByTitle}}{{if ne .Section "models"}}<h2>{{.Title}}</h2><div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}{{end}}
+{{else}}<article>{{.TableOfContents}}{{.Content}}
+{{if .Section}}<h3>Read next</h3>{{with .PrevInSection}}<a href="{{.RelPermalink}}">{{.Title}}</a> · {{end}}{{with .CurrentSection}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}{{with .NextInSection}} · <a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}{{end}}</article>{{end}}{{end}}

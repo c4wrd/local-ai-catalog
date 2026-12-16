@@ -1,0 +1,10 @@
+{{define "main"}}
+<div class="hero"><svg viewBox="0 0 260 230" aria-hidden="true">{{range seq 0 17}}<ellipse cx="130" cy="115" rx="105" ry="43" transform="rotate({{mul . 10}} 130 115)" fill="none" stroke="currentColor"/>{{end}}</svg>
+<h1>Local AI<br>Atlas</h1>
+<p>A field guide to building, running and preserving models on your own hardware.</p>
+<a class="btn" href="catalog/">Explore models →</a></div>
+<div class="stats">{{range slice (slice "104" "Guides" "library") (slice "52" "Hub tasks" "tasks") (slice "5,203" "Repositories" "catalog") (slice "62" "File inventories" "models")}}<a href="{{index . 2}}/"><strong>{{index . 0}}</strong>{{index . 1}}</a>{{end}}</div>
+<h2>Reading paths</h2>
+{{range slice (slice "01" "Run a first model" "Start with a small chat checkpoint and inspect the tokens." "examples") (slice "02" "Adapt a language model" "Train and check a small support ticket classifier." "workshop") (slice "03" "Build a private archive" "Plan revisions, shards and a working offline restore." "preservation/repository-snapshots")}}
+<a class="row" href="{{index . 3}}/"><small>{{index . 0}}</small><div><strong>{{index . 1}}</strong><br>{{index . 2}}</div>↗</a>{{end}}
+{{end}}

@@ -1,0 +1,10 @@
+Qwen/Qwen2.5-0.5B-Instruct|text-generation|P0|Small chat baseline for CPU smoke tests. Preserve its template and test stop tokens before scaling to larger Qwen checkpoints.
+Qwen/Qwen2.5-Coder-7B-Instruct|text-generation|P1|Specialist for local code completion and repair. Evaluate generated patches against isolated unit tests, including a no-change case.
+Qwen/Qwen3-4B-Instruct-2507|text-generation|P0|Mid-size instruction model for structured responses. Compare schema validity and latency with the half-billion baseline on identical prompts.
+mistralai/Mistral-7B-v0.1|text-generation|P1|Base checkpoint for continued pretraining experiments. Use completion prompts and measure held-out perplexity before instruction tuning.
+meta-llama/Llama-3.2-3B-Instruct|text-generation|Review|Compact chat alternative with custom access terms. Keep the exact tokenizer and license alongside any authorized copy.
+openai/whisper-tiny|automatic-speech-recognition|P0|Compact multilingual transcription baseline. Save the feature extractor and test language selection on a recorded phrase.
+google/ddpm-cat-256|unconditional-image-generation|P3|A narrow cat generator for studying the reverse diffusion loop. Cache the scheduler and compare fixed seeds across step counts.
+stabilityai/stable-diffusion-xl-base-1.0|text-to-image|P1|Established image generation pipeline. Preserve both text encoders and the VAE, then verify a fixed prompt without the optional refiner.
+HuggingFaceTB/SmolVLM-256M-Instruct|image-text-to-text|P1|Low-memory visual chat baseline. Test image ordering and small print separately before relying on document answers.
+HuggingFaceTB/SmolLM2-135M|text-generation|P1|Small base for inexpensive training exercises. Compare a short adapter run with full tuning on the same examples.

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} · Local AI Atlas</title>
+<link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
+<link rel="stylesheet" href="{{ "atlas.css" | relURL }}">
+<script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script></head>
+<body>
+<header><a class="brand" href="{{ "" | relURL }}"><b>✳</b> Local AI Atlas</a><nav>{{range slice "library" "tasks" "catalog" "examples"}}<a href="{{ printf "%s/" . | relURL }}">{{title .}}</a>{{end}}</nav><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="shell">
+<aside><div id="search"></div>
+<details class="tree" open><summary>Reference library</summary>
+{{range .Site.Sections.ByTitle}}{{if ne .Section "models"}}
+<details {{if eq $.Section .Section}}open{{end}}><summary>{{.Title}} <small>{{len .Pages}}</small></summary>
+{{range .Pages.ByTitle}}<a {{if eq $.RelPermalink .RelPermalink}}class="active"{{end}} href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</details>{{end}}{{end}}</details>
+<a href="{{ "models/" | relURL }}">Model records ↗</a>
+<a href="{{ "archive/" | relURL }}">Snapshot downloads ↓</a></aside>
+<main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
+{{block "main" .}}{{end}}
+<footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
+<script>
+const root=document.querySelector(".brand").href;
+document.documentElement.dataset.theme=localStorage.theme||'light';
+theme.onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark';
+if(matchMedia('(max-width:800px)').matches)document.querySelector('.tree').open=false;
+new PagefindUI({element:'#search',bundlePath:root+'pagefind/',showImages:false,showSubResults:true});
+document.onkeydown=e=>{if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();document.querySelector('#search input').focus()}}
+</script></body></html>

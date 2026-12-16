@@ -1,0 +1,29 @@
+<p>Compare Hub metadata and plan a private copy. <a href="../archive/">Selection key & downloads</a></p>
+<div class="filters">
+<label>Search model or publisher<input id="query" type="search" placeholder="e.g. Qwen"></label>
+<label>Task<select id="task"><option value="">All tasks</option></select></label>
+<label>Modality<select id="group"><option value="">All groups</option></select></label>
+<label>Priority<select id="priority"><option value="">All priorities</option></select></label>
+<label>License<select id="license"><option value="">All licenses</option></select></label>
+<label>Access<select id="access"><option value="">Any</option></select></label>
+<label>Format<select id="format"><option value="">Any</option></select></label>
+<label>Quantization hint<select id="quant"><option value="">Any</option></select></label>
+<label>Family hint<input id="family"></label>
+<label>Max parameters (B)<input type="number" id="params" min="0" step=".1"></label>
+<label>Max repository GB<input type="number" id="size" min="0"></label>
+<label>Weight budget (GiB)<input type="number" id="memory" min="0" placeholder="e.g. 24"></label>
+<label>Assumed bits / parameter<select id="bits"><option>16</option><option>8</option><option>4</option><option>32</option></select></label>
+<label>Order<select id="sort"><option value="priority">Editorial priority</option><option value="downloads">Most downloads</option><option value="likes">Most likes</option><option value="created">Newest repository</option><option value="bytes">Smallest inventory</option><option value="parameters">Fewest parameters</option></select></label>
+</div>
+<small>Weight estimate excludes cache, runtime, quantization overhead and hardware support. Numeric limits exclude unknowns.</small>
+<div class="panel">
+<strong>Archive planner</strong>
+<div class="bar"><select id="budget" aria-label="Storage budget">{{range slice 100 500 1000 5000 10000}}<option>{{.}}</option>{{end}}</select> GB <button id="suggest">Suggest collection</button><button id="clear">Clear</button><button id="export">Export JSON</button></div>
+<small>Suggestions replace the selection with full P0, P1 and P3 repositories in priority and size order, up to budget. Check terms before use.</small>
+<label>Optional monthly price per GiB in USD, from your regional S3 quote<input id="price" type="number" min="0" step="0.001" placeholder="Enter rate"></label>
+<p id="total"></p><details id="comparison"><summary>Compare selection & choose files</summary><div id="chosen"></div></details>
+</div>
+<div class="bar"><button id="reset">Reset filters</button><span id="status" role="status">Loading…</span></div>
+<div class="scroll"><table><thead><tr><th>Include</th><th>Repository</th><th>Priority</th><th>Downloads</th><th>Params</th><th>Weights</th><th>Full tree</th><th>License</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="bar"><button id="back">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<script type="module" src="../explorer.js"></script>

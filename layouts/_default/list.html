@@ -1,0 +1,3 @@
+{{define "main"}}<h1>{{.Title}}</h1>
+{{if eq .Section "tasks"}}{{range .Pages.GroupByParam "group"}}<h2>{{upper .Key}}</h2><div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}
+{{else}}<div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}{{end}}
