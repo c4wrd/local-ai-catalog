@@ -8,47 +8,447 @@
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
+<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
-<a  href="../../evaluation/benchmark-design/">Benchmark design</a><a  href="../../evaluation/regression-testing/">Regression testing</a></details>
+<a href="../../evaluation/">Section overview</a><a  href="../../evaluation/benchmark-design/">Benchmark design</a><a  href="../../evaluation/regression-testing/">Regression testing</a></details>
 <details ><summary>Foundations <small>4</small></summary>
-<a  href="../../foundations/attention/">Attention</a><a  href="../../foundations/embeddings/">Embeddings</a><a  href="../../foundations/tokenization/">Tokenization</a><a  href="../../foundations/transformers/">Transformers</a></details>
+<a href="../../foundations/">Section overview</a><a  href="../../foundations/attention/">Attention</a><a  href="../../foundations/embeddings/">Embeddings</a><a  href="../../foundations/tokenization/">Tokenization</a><a  href="../../foundations/transformers/">Transformers</a></details>
 <details ><summary>Hardwares <small>4</small></summary>
-<a  href="../../hardware/cpu-inference/">CPU inference</a><a  href="../../hardware/gpu-selection/">GPU selection</a><a  href="../../hardware/kv-cache/">KV cache</a><a  href="../../hardware/multiple-gpus/">Multiple GPUs</a></details>
+<a href="../../hardware/">Section overview</a><a  href="../../hardware/cpu-inference/">CPU inference</a><a  href="../../hardware/gpu-selection/">GPU selection</a><a  href="../../hardware/kv-cache/">KV cache</a><a  href="../../hardware/multiple-gpus/">Multiple GPUs</a></details>
 <details ><summary>Inferences <small>7</small></summary>
-<a  href="../../inference/exllama/">ExLlama</a><a  href="../../inference/gguf/">GGUF</a><a  href="../../inference/llama.cpp/">llama.cpp</a><a  href="../../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../../inference/ollama/">Ollama</a><a  href="../../inference/transformers/">Transformers</a><a  href="../../inference/vllm/">vLLM</a></details>
+<a href="../../inference/">Section overview</a><a  href="../../inference/exllama/">ExLlama</a><a  href="../../inference/gguf/">GGUF</a><a  href="../../inference/llama.cpp/">llama.cpp</a><a  href="../../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../../inference/ollama/">Ollama</a><a  href="../../inference/transformers/">Transformers</a><a  href="../../inference/vllm/">vLLM</a></details>
 <details ><summary>Languages <small>6</small></summary>
-<a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
-<a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
 <details ><summary>Preservations <small>7</small></summary>
-<a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
+<a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
-<a  href="../../quantization/awq/">AWQ</a><a  href="../../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../../quantization/gptq/">GPTQ</a><a  href="../../quantization/precision-budgets/">Precision budgets</a></details>
+<a href="../../quantization/">Section overview</a><a  href="../../quantization/awq/">AWQ</a><a  href="../../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../../quantization/gptq/">GPTQ</a><a  href="../../quantization/precision-budgets/">Precision budgets</a></details>
 <details ><summary>Retrievals <small>3</small></summary>
-<a  href="../../retrieval/local-agents/">Local agents</a><a  href="../../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../../retrieval/vector-indexes/">Vector indexes</a></details>
+<a href="../../retrieval/">Section overview</a><a  href="../../retrieval/local-agents/">Local agents</a><a  href="../../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../../retrieval/vector-indexes/">Vector indexes</a></details>
 <details ><summary>Tasks <small>52</small></summary>
-<a  href="../../tasks/any-to-any/">Any-to-Any</a><a  href="../../tasks/audio-classification/">Audio Classification</a><a  href="../../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../../tasks/depth-estimation/">Depth Estimation</a><a  href="../../tasks/document-question-answering/">Document Question Answering</a><a  href="../../tasks/feature-extraction/">Feature Extraction</a><a  href="../../tasks/fill-mask/">Fill-Mask</a><a  href="../../tasks/graph-ml/">Graph Machine Learning</a><a  href="../../tasks/image-classification/">Image Classification</a><a  href="../../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../../tasks/image-segmentation/">Image Segmentation</a><a  href="../../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../../tasks/image-to-3d/">Image-to-3D</a><a  href="../../tasks/image-to-image/">Image-to-Image</a><a  href="../../tasks/image-to-text/">Image-to-Text</a><a  href="../../tasks/image-to-video/">Image-to-Video</a><a  href="../../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../../tasks/mask-generation/">Mask Generation</a><a  href="../../tasks/object-detection/">Object Detection</a><a  href="../../tasks/question-answering/">Question Answering</a><a  href="../../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../../tasks/robotics/">Robotics</a><a  href="../../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../../tasks/summarization/">Summarization</a><a  href="../../tasks/table-question-answering/">Table Question Answering</a><a  href="../../tasks/tabular-classification/">Tabular Classification</a><a  href="../../tasks/tabular-regression/">Tabular Regression</a><a  href="../../tasks/text-classification/">Text Classification</a><a  href="../../tasks/text-generation/">Text Generation</a><a  href="../../tasks/text-ranking/">Text Ranking</a><a  href="../../tasks/text-to-3d/">Text-to-3D</a><a  href="../../tasks/text-to-audio/">Text-to-Audio</a><a  href="../../tasks/text-to-image/">Text-to-Image</a><a  href="../../tasks/text-to-speech/">Text-to-Speech</a><a  href="../../tasks/text-to-video/">Text-to-Video</a><a  href="../../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../../tasks/token-classification/">Token Classification</a><a  href="../../tasks/translation/">Translation</a><a  href="../../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../../tasks/video-classification/">Video Classification</a><a  href="../../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../../tasks/video-to-video/">Video-to-Video</a><a  href="../../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
+<a href="../../tasks/">Section overview</a><a  href="../../tasks/any-to-any/">Any-to-Any</a><a  href="../../tasks/audio-classification/">Audio Classification</a><a  href="../../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../../tasks/depth-estimation/">Depth Estimation</a><a  href="../../tasks/document-question-answering/">Document Question Answering</a><a  href="../../tasks/feature-extraction/">Feature Extraction</a><a  href="../../tasks/fill-mask/">Fill-Mask</a><a  href="../../tasks/graph-ml/">Graph Machine Learning</a><a  href="../../tasks/image-classification/">Image Classification</a><a  href="../../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../../tasks/image-segmentation/">Image Segmentation</a><a  href="../../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../../tasks/image-to-3d/">Image-to-3D</a><a  href="../../tasks/image-to-image/">Image-to-Image</a><a  href="../../tasks/image-to-text/">Image-to-Text</a><a  href="../../tasks/image-to-video/">Image-to-Video</a><a  href="../../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../../tasks/mask-generation/">Mask Generation</a><a  href="../../tasks/object-detection/">Object Detection</a><a  href="../../tasks/question-answering/">Question Answering</a><a  href="../../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../../tasks/robotics/">Robotics</a><a  href="../../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../../tasks/summarization/">Summarization</a><a  href="../../tasks/table-question-answering/">Table Question Answering</a><a  href="../../tasks/tabular-classification/">Tabular Classification</a><a  href="../../tasks/tabular-regression/">Tabular Regression</a><a  href="../../tasks/text-classification/">Text Classification</a><a  href="../../tasks/text-generation/">Text Generation</a><a  href="../../tasks/text-ranking/">Text Ranking</a><a  href="../../tasks/text-to-3d/">Text-to-3D</a><a  href="../../tasks/text-to-audio/">Text-to-Audio</a><a  href="../../tasks/text-to-image/">Text-to-Image</a><a  href="../../tasks/text-to-speech/">Text-to-Speech</a><a  href="../../tasks/text-to-video/">Text-to-Video</a><a  href="../../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../../tasks/token-classification/">Token Classification</a><a  href="../../tasks/translation/">Translation</a><a  href="../../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../../tasks/video-classification/">Video Classification</a><a  href="../../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../../tasks/video-to-video/">Video-to-Video</a><a  href="../../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
 <details ><summary>Trainings <small>6</small></summary>
-<a  href="../../training/architecture-selection/">Architecture selection</a><a  href="../../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../../training/dataset-preparation/">Dataset preparation</a><a  href="../../training/distributed-training/">Distributed training</a><a  href="../../training/gradient-accumulation/">Gradient accumulation</a><a  href="../../training/pretraining/">Pretraining</a></details></details>
+<a href="../../training/">Section overview</a><a  href="../../training/architecture-selection/">Architecture selection</a><a  href="../../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../../training/dataset-preparation/">Dataset preparation</a><a  href="../../training/distributed-training/">Distributed training</a><a  href="../../training/gradient-accumulation/">Gradient accumulation</a><a  href="../../training/pretraining/">Pretraining</a></details></details>
 <a href="../../models/">Model records ↗</a>
 <a href="../../archive/">Snapshot downloads ↓</a></aside>
 <main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
 <h1>Novice25/Qwen-Image-Edit-Rapid-AIO-GGUF</h1>
 <article><nav id="TableOfContents">
   <ul>
-    <li><a href="#local-check">Local check</a></li>
+    <li><a href="#runtime-and-dependencies">Runtime and dependencies</a></li>
+    <li><a href="#what-occupies-the-space">What occupies the space?</a>
+      <ul>
+        <li><a href="#largest-files">Largest files</a></li>
+        <li><a href="#acquisition-checks">Acquisition checks</a></li>
+      </ul>
+    </li>
+    <li><a href="#integrity-coverage">Integrity coverage</a></li>
+    <li><a href="#scoring-the-hub-task">Scoring the Hub task</a></li>
+    <li><a href="#test-for-a-compatible-pipeline">Test for a compatible pipeline</a></li>
     <li><a href="#preservation">Preservation</a></li>
   </ul>
 </nav><p><strong>Review</strong> · unknown · unknown · public</p>
 <p>Download leader, pending review. The Hub label may describe a derivative or a different use. Instruction editing conditions generation on a source image and a requested change. Preservation outside the edit is a separate objective.</p>
-<h2 id="local-check">Local check</h2>
+<h2 id="runtime-and-dependencies">Runtime and dependencies</h2>
+<p>This repository contains many Rapid AIO variants. Keep one tested version and precision with its compatible workflow. Confirm whether it includes each encoder and decoder before excluding external components.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Captured field</th>
+          <th>Value</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Architecture</td>
+          <td>not specified by the snapshot</td>
+      </tr>
+      <tr>
+          <td>Parent reported on card</td>
+          <td>Phr00t/Qwen-Image-Edit-Rapid-AIO</td>
+      </tr>
+      <tr>
+          <td>Created on the Hub</td>
+          <td>2025-11-22</td>
+      </tr>
+      <tr>
+          <td>Full repository</td>
+          <td>1,373.301 GiB across 103 paths</td>
+      </tr>
+  </tbody>
+</table>
+<p>A reported parent describes lineage. A merged export may contain all weights, while an adapter needs a compatible base. Confirm this distinction with a disconnected load test.</p>
+<h2 id="what-occupies-the-space">What occupies the space?</h2>
+<p>The following groups use filenames as hints. The full tree includes all variants and is not a GPU memory estimate.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Group</th>
+          <th style="text-align: right">Paths</th>
+          <th style="text-align: right">Stored size</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Other assets</td>
+          <td style="text-align: right">2</td>
+          <td style="text-align: right">9,129 B</td>
+      </tr>
+      <tr>
+          <td>Tensor or runtime files</td>
+          <td style="text-align: right">101</td>
+          <td style="text-align: right">1,373.301 GiB</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="largest-files">Largest files</h3>
+<ul>
+<li><code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_F16.gguf</code> · 38.055 GiB</li>
+<li><code>v11/Qwen-Rapid-AIO-SFW-v11-FP16.gguf</code> · 38.055 GiB</li>
+<li><code>v16/Qwen-Rapid-NSFW-v16_Q8_0.gguf</code> · 20.257 GiB</li>
+<li><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q8_0.gguf</code> · 20.257 GiB</li>
+<li><code>v18/Qwen-Rapid-NSFW-v18_Q8_0.gguf</code> · 20.257 GiB</li>
+</ul>
+<h3 id="acquisition-checks">Acquisition checks</h3>
+<ul>
+<li>Found .GGUF, .gguf. Check which files are parallel exports and which components must be loaded together. Keep the configuration for the exact backend you test.</li>
+<li>No obvious tokenizer or processor filename was detected. Check for embedded metadata or an external preprocessing package before copying the weights.</li>
+</ul>
+<h2 id="integrity-coverage">Integrity coverage</h2>
+<p>The inventory has upstream SHA-256 values for <strong>101 of 103 paths</strong>, covering 1,373.301 GiB. Establish a separate local baseline for the remaining 2. <a href="../../files/inventory.json">All file paths and hashes</a> · <a href="../../preservation/integrity-checks/">Offline verifier instructions</a>.</p>
+<p>Captured SHA-256 for <code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_F16.gguf</code></p>
+<p><code>0c4db5094a0c8b9b9d323358509eac3ed4a16985f38f4dc1eb183211cb9ec92b</code></p>
+<h2 id="scoring-the-hub-task">Scoring the Hub task</h2>
+<p>For a cup occupying 500 of 10,000 pixels, evaluate whether the requested color changed within those 500. If 190 other pixels change more than a fixed tolerance, outside-mask leakage is 190/9,500 = 2%.</p>
+<p>If an edit affects the entire frame, compare lower denoising strength and inspect whether mask values are inverted. Distinguish geometric shifts from color leakage by aligning images first.</p>
+<p>These examples explain the Hub category. Use them only if the checkpoint supports the required inputs and outputs. They are not benchmark results for this repository.</p>
+<h2 id="test-for-a-compatible-pipeline">Test for a compatible pipeline</h2>
 <p>Change a cup color with a fixed seed. Measure differences outside the cup mask as well as success inside it.</p>
 <p>Use the <a href="../../tasks/image-text-to-image/">task guide</a> and compare alternatives in the <a href="../../catalog/?task=image-text-to-image">catalog</a>. Confirm the architecture is supported in the named library before acquisition. The inventory covers <strong>all</strong> repository files, including alternate formats. It may exclude external dependencies.</p>
 <h2 id="preservation">Preservation</h2>
 <p><a href="https://huggingface.co/Novice25/Qwen-Image-Edit-Rapid-AIO-GGUF/tree/4b9da2a6a8274398839821c8bad52ce70e974085">Inspect pinned repository</a> · <a href="../../catalog/?model=Novice25/Qwen-Image-Edit-Rapid-AIO-GGUF">Plan files</a></p>
 <p>Revision <code>4b9da2a6a8274398839821c8bad52ce70e974085</code> · 103 files · 1474570417257 bytes. Check the license text and any base or processor dependency before archiving.</p>
+
+
+
+<details class="help" data-pagefind-ignore>
+<summary>Inspect all 103 paths and SHA-256 values</summary>
+<p>Sizes are bytes. Files with no recorded LFS digest need a separate integrity check. Expand a path to read its hash.</p>
+
+<details><summary><code>.gitattributes</code> · 8,825 B</summary>
+<code>No upstream SHA-256 in this snapshot</code></details>
+
+<details><summary><code>README.md</code> · 304 B</summary>
+<code>No upstream SHA-256 in this snapshot</code></details>
+
+<details><summary><code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_F16.gguf</code> · 40,860,949,920 B</summary>
+<code>0c4db5094a0c8b9b9d323358509eac3ed4a16985f38f4dc1eb183211cb9ec92b</code></details>
+
+<details><summary><code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_Q3_K_M.gguf</code> · 9,668,402,592 B</summary>
+<code>59e08ab0bc5f0681ee1721ba15287345b191e5befe37a56d1f8a4034a4c16b91</code></details>
+
+<details><summary><code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_Q4_K_M.gguf</code> · 13,054,582,176 B</summary>
+<code>c6cddb42f3e5a0227b767fd3d608a89acc113eee3aa97a4bcf2d41d28d2f5c65</code></details>
+
+<details><summary><code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_Q5_K_M.gguf</code> · 14,923,734,432 B</summary>
+<code>b9be36fb012c84964cc7c29a8dab2a96e47394588278dc810ab98c954681f01c</code></details>
+
+<details><summary><code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_Q6_K.gguf</code> · 16,813,825,440 B</summary>
+<code>1b9eb5f23c0090d7832f629f298084d637bedd5bfd1e62b51b727cdbe92c58a3</code></details>
+
+<details><summary><code>v11.1/Qwen-Rapid-AIO-NSFW-v11.1_Q8_0.gguf</code> · 21,750,652,320 B</summary>
+<code>392eaefced907c4971ea347134dc4c071560fa7b7f5a858bc9a24968e7a173a3</code></details>
+
+<details><summary><code>v11.4/Qwen-Rapid-AIO-NSFW-v11.4_Q2_K.gguf</code> · 7,439,605,152 B</summary>
+<code>c79353f76ab0a1ff0806ec23f320f86e786e95c9e64db900e522e98023f55086</code></details>
+
+<details><summary><code>v11.4/Qwen-Rapid-AIO-NSFW-v11.4_Q3_K.gguf</code> · 10,049,944,992 B</summary>
+<code>4b3df012819f3e9f21f815441f628890980a2ebfcf95d3d80f84d0c8942785f0</code></details>
+
+<details><summary><code>v11.4/Qwen-Rapid-AIO-NSFW-v11.4_Q4_K.gguf</code> · 13,342,416,288 B</summary>
+<code>20e3a58c580ea515c7983c8735a8f97a174ce183d8d8d1e308295cce198017b7</code></details>
+
+<details><summary><code>v11.4/Qwen-Rapid-AIO-NSFW-v11.4_Q5_K.gguf</code> · 15,113,067,936 B</summary>
+<code>c626791a0982bb6f69b6eff133e72a04ace4af021eac0ed02c1fbfbbc74dcf13</code></details>
+
+<details><summary><code>v11.4/Qwen-Rapid-AIO-NSFW-v11.4_Q6_K.gguf</code> · 16,994,385,312 B</summary>
+<code>a37204052d7ed180ad709a888d495d318a665cdd7a7d2a625b19bb4923debe70</code></details>
+
+<details><summary><code>v11.4/Qwen-Rapid-AIO-NSFW-v11.4_Q8_0.gguf</code> · 21,750,652,320 B</summary>
+<code>328f2befaed3466bdbee62b587a0c38091cc458093a80a3d53a17090f5cf8482</code></details>
+
+<details><summary><code>v11/Qwen-Rapid-AIO-SFW-v11-FP16.gguf</code> · 40,860,949,920 B</summary>
+<code>6bdb29d57f13c1c2e6065026f0c46920ca12bdd8309b8fa3f6a7ea837a68c80b</code></details>
+
+<details><summary><code>v11/Qwen-Rapid-AIO-SFW-v11_Q4_K_M.gguf</code> · 13,054,582,176 B</summary>
+<code>b2a20b9270f48f31dc3750c8ee84f75237aaabe9801930a0ef3f9b41c05803e3</code></details>
+
+<details><summary><code>v11/Qwen-Rapid-AIO-SFW-v11_Q5_K_M.gguf</code> · 14,923,734,432 B</summary>
+<code>04834ec76aed9829155e3d73ec0174bd5af7936f5f63ad19b01445750dd27e58</code></details>
+
+<details><summary><code>v11/Qwen-Rapid-AIO-SFW-v11_Q6_K.gguf</code> · 16,813,825,440 B</summary>
+<code>8a096a59e0e4063b65669913ccef1a64f64917a84003a5b88c8d4c6a2f276604</code></details>
+
+<details><summary><code>v11/Qwen-Rapid-AIO-SFW-v11_Q8_0.gguf</code> · 21,750,652,320 B</summary>
+<code>5d2283d60c114694f62f1ff3e42e777b791489dfd8e5315d1d07ddfca52fb817</code></details>
+
+<details><summary><code>v12/Qwen-Rapid-AIO-SFW-v12_Q2_K.gguf</code> · 7,439,605,152 B</summary>
+<code>1c3b15c9a2a56a15b0f31d63adb1cc2126d9a4c8f8f9e1b885d9450f75e289c4</code></details>
+
+<details><summary><code>v12/Qwen-Rapid-AIO-SFW-v12_Q3_K.gguf</code> · 10,049,944,992 B</summary>
+<code>4f436afdc0f96f387aff55e8aff6339de05f920058fa5a225e89ce43d1588e4c</code></details>
+
+<details><summary><code>v12/Qwen-Rapid-AIO-SFW-v12_Q4_K.gguf</code> · 13,342,416,288 B</summary>
+<code>4639b5e52302323f4ffc1d2772b3cd9c832624d3ef74e690e1461f36a6d3bcdd</code></details>
+
+<details><summary><code>v12/Qwen-Rapid-AIO-SFW-v12_Q5_K.gguf</code> · 15,113,067,936 B</summary>
+<code>698a6074b54a21f6306403c9b3cd767c6048e7ae234c31ed804e400a774c53ea</code></details>
+
+<details><summary><code>v12/Qwen-Rapid-AIO-SFW-v12_Q6_K.gguf</code> · 16,994,385,312 B</summary>
+<code>d90ccc1134fe93e7a51e5315c53ffa1008f9d460dfb43b698932adf75851df3f</code></details>
+
+<details><summary><code>v13/Qwen-Rapid-AIO-NSFW-v13_Q2_K.gguf</code> · 7,439,605,152 B</summary>
+<code>5f2d5b1755ac85b8271f460b585b27dd0ef5dcb0938613c6532045a8cb19ea60</code></details>
+
+<details><summary><code>v13/Qwen-Rapid-AIO-NSFW-v13_Q3_K.gguf</code> · 10,049,944,992 B</summary>
+<code>787f5fc57bfef7de3bbfc79f16ee1aefde2867b9e43e806569432d2bcf072d7d</code></details>
+
+<details><summary><code>v13/Qwen-Rapid-AIO-NSFW-v13_Q4_K.gguf</code> · 13,342,416,288 B</summary>
+<code>dca8d7fdd8fd4c5272e99c092b6769ef46f06b5dbed3465b55c08bdb59c6ac07</code></details>
+
+<details><summary><code>v13/Qwen-Rapid-AIO-NSFW-v13_Q5_K.gguf</code> · 15,113,067,936 B</summary>
+<code>5ed23644f7de268167219638b8e80da1bb3efe3a23a2f98ce3e5e833f399848d</code></details>
+
+<details><summary><code>v13/Qwen-Rapid-AIO-NSFW-v13_Q6_K.gguf</code> · 16,994,385,312 B</summary>
+<code>cfb7b3c5f32daa74a4eaf6f5b31dffebd3321978a890cb7c8e58b5b68c758737</code></details>
+
+<details><summary><code>v13/Qwen-Rapid-AIO-NSFW-v13_Q8_0.gguf</code> · 21,750,652,320 B</summary>
+<code>96b45e06a82dc199fc06adb8cf72015a8157410a5585649fe38a5ce63728e18b</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-AIO-NSFW-v14_Q2_K.gguf</code> · 7,439,605,152 B</summary>
+<code>3238876458c61c21507a52b20896ef75fe7f04e6f377349575ab15d68a0f9371</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-AIO-NSFW-v14_Q3_K.gguf</code> · 10,049,944,992 B</summary>
+<code>caac0b115b3d9e3fd4d1f9a30f53020696d2bb7fe218e27d872722ac82bfc949</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-AIO-NSFW-v14_Q4_K.gguf</code> · 13,342,416,288 B</summary>
+<code>e1938312d359b41790ffb031486fa9496064ad82a282ab64ef2d039f845b2e11</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-AIO-NSFW-v14_Q5_K.gguf</code> · 15,113,067,936 B</summary>
+<code>cae7bc46ad9fd97d16c897017484b8481a03a06b49da4bc12de4a9438d86b90f</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-AIO-NSFW-v14_Q6_K.gguf</code> · 16,994,385,312 B</summary>
+<code>44c9787b5c2ecfd3b14a3eb6032c3f685e656bb8d55f4d65cdb2d4d2b40fe0fb</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-AIO-NSFW-v14_Q8_0.gguf</code> · 21,750,652,320 B</summary>
+<code>ded67f5442fca6974a1e17e8c1e9d9a1d31d457c7038fcca80e15c5ecf709299</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-AIO-v14_Q5_K.gguf</code> · 15,113,067,936 B</summary>
+<code>6f8e2e14f4c42f5aab7627250510f0abc7800b63904b3b8a848b141d349ab5fc</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-SFW-v14_Q2_K.gguf</code> · 7,439,605,152 B</summary>
+<code>924b2c173f28778c879571530ac2bfc308e019cfbbaf947e43fbdce652d1b0bd</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-SFW-v14_Q3_K.gguf</code> · 8,395,247,616 B</summary>
+<code>a9861adf5f633d04d063f97173e54c0d25341a3b2efb670bcbe1ad53e5f27877</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-SFW-v14_Q4_K.gguf</code> · 13,342,416,288 B</summary>
+<code>1d8c8fb3d82d6a6c925efaab2f171b5d3fdd12a0645a151914f99e29b7dfc3ec</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-SFW-v14_Q6_K.gguf</code> · 16,994,385,312 B</summary>
+<code>cf13549881709649ce540b79ab2c228ad10bdb9c443eb07db8410d46dd84bfe4</code></details>
+
+<details><summary><code>v14/Qwen-Rapid-SFW-v14_Q8_0.gguf</code> · 21,750,652,320 B</summary>
+<code>d6859f391cf5bcf471a34d83763b1c1ff1b462f27ee1d6ef2fe7cc70662c0b61</code></details>
+
+<details><summary><code>v16/Qwen-Rapid-NSFW-v16_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>9d523029ba0dcc377203fb65a5809a8dce3e05c0b138a6927f488e2c746c753a</code></details>
+
+<details><summary><code>v16/Qwen-Rapid-NSFW-v16_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>d0c324cd5d5cbcaa8f245bf0425d2821ced01cca04eff0a7fc7a263baf29468f</code></details>
+
+<details><summary><code>v16/Qwen-Rapid-NSFW-v16_Q4_0.gguf</code> · 12,204,940,768 B</summary>
+<code>2deb23468a261fa7f5d8f6072218d37026eaa232a1ee95280427a678b4c84d8d</code></details>
+
+<details><summary><code>v16/Qwen-Rapid-NSFW-v16_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>a5b1e4b98a32b86da8ed340f672997081fd29a65ae4610ef85f3b2a8347c9549</code></details>
+
+<details><summary><code>v16/Qwen-Rapid-NSFW-v16_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>14147b6714ed9a13026a4659cd333647c8514218995d7c7f44dd46a1a92a74a0</code></details>
+
+<details><summary><code>v16/Qwen-Rapid-NSFW-v16_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>a095ccce4b3146b9f88c54a9ab78a17a1154fdce6a9ff06471e185df8427195d</code></details>
+
+<details><summary><code>v16/Qwen-Rapid-NSFW-v16_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>cd36b67fcae057c60079a2b7dbdfb4c4a62f62b7deb83507e17c380b557fc12c</code></details>
+
+<details><summary><code>v17/Qwen-Rapid-NSFW-v17_Q3_K.gguf</code> · 10,049,944,992 B</summary>
+<code>147e4296d3e3f160254d1c04c38dfd3de6cb0afd1318acc17f8b598847187031</code></details>
+
+<details><summary><code>v17/Qwen-Rapid-NSFW-v17_Q4_K.gguf</code> · 13,342,416,288 B</summary>
+<code>41c8900f82cccd39db63316f47624771752b2f999bba99d9caa5831090bc3d32</code></details>
+
+<details><summary><code>v17/Qwen-Rapid-NSFW-v17_Q6_K.gguf</code> · 16,994,385,312 B</summary>
+<code>b55cfee1400139c48e5af4d1fd1a16668360956e938c3f901e6365dd5e342adb</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>a7483ffee1650b3f8c244f60ed034392e3660f17899cf0cd4d1e6e9904c272b6</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>847916bd31f96610a1e4b6157d317f26d8cc86e167fbf3c6651f098980455ab7</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q4_0.gguf</code> · 12,204,940,768 B</summary>
+<code>609edd3083d852c17017cbbbad82a905cb7f4a5910c2f5f54824a8c7547a6366</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>897f6e9632f9b2bbac2e96fdff8b9344a6d9b59631b4978590180a25589ee15f</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q5_0.gguf</code> · 14,659,788,256 B</summary>
+<code>bfc43ccd2975f8ac6f1930d9b1fe9079b91433afc80700b32d4495894c3a75a0</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>154edc8710e4dab99e97e9b23849912884b8fa4d857dabe5ec5e782fdd96f2ed</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>574f41ab90a86f3d44522efc2d7966d1b9afdea8719e971a9bb1680cc185b158</code></details>
+
+<details><summary><code>v18.1/Qwen-Rapid-NSFW-v18.1_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>ab89e7dd807192d340097a03bee4ace9b782c37efdb464f1bdfaa03ed0ad5082</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>4f16bc458bb253948b8b585f509d656a8a9e6ea7d42b376bd4f00e45f98bd1d0</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>829ef097a9fc56abcff370a1bc704e796d0874649a79f233f2be8c7541e27e25</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q4_0.gguf</code> · 12,204,940,768 B</summary>
+<code>9c7249d4d2909b3a62a8cd55a2b0de79847edb1615b426c8e9203a21bcef256a</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>24958e7e3608840288500e5b9631aad6b43d7ebc1fabea5303cec49ba1aa642c</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q5_0.gguf</code> · 14,659,788,256 B</summary>
+<code>3b202dde0321bca10adbeb5ab96866b71fe71c372673e4f0111b1e19147526b9</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>26e9ca215311c15439ad1f8dfe101f2c9f945a10a8f8318c1572e4ec7e27bf89</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>3c91e7da5d07ac741d4033de467b7822ecf81e910703fec45b2164a0f6e20be6</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-NSFW-v18_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>4b2955faeb01f7d54f08d4002c980a39d3520870b2c7ed33e885b3dd0398c33f</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-SFW-v18_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>c9ce92ccbb8e74fcfa84d6371fbf2256fd9b7a8fb4d76bf38e4a4fca8272a8e1</code></details>
+
+<details><summary><code>v18/Qwen-Rapid-SFW-v18_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>c9d182b386ad2b0e881d7080b8879cc5d6827f9782c5b7db1e9c9461cc39a6a8</code></details>
+
+<details><summary><code>v19/Qwen-Rapid-AIO-NSFW-v19_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>c9fcfee408089b1a564d372f554f29a8b777a2f341effadc1c4abcdb019a4c77</code></details>
+
+<details><summary><code>v19/Qwen-Rapid-AIO-NSFW-v19_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>2f872a977fe414c6af529f7900b1e6be0bd7de29980d5fd9c25b3fd2f19ebfca</code></details>
+
+<details><summary><code>v19/Qwen-Rapid-AIO-NSFW-v19_Q4_0.gguf</code> · 12,204,940,768 B</summary>
+<code>b3d8b95978a0a9a58e3d5b010b9f7f5f95a6bbe8c965ddae56437385f7a89936</code></details>
+
+<details><summary><code>v19/Qwen-Rapid-AIO-NSFW-v19_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>791940d5da230adb2d399f7c615e76bc3244a37d0e94af12931fae2026d2f936</code></details>
+
+<details><summary><code>v19/Qwen-Rapid-AIO-NSFW-v19_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>3144fe05917a995d83d805814667dcd260ea5d1e4c71e71c8f6214d3d426c684</code></details>
+
+<details><summary><code>v19/Qwen-Rapid-AIO-NSFW-v19_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>1d1721b9efe083109c0512f018c3c1c69ee522b1d62beb88467b9c99807834f4</code></details>
+
+<details><summary><code>v19/Qwen-Rapid-AIO-NSFW-v19_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>1634ba2cc2487d3eca239189f5ef011a9131fd6c58515c30642287181463c7d5</code></details>
+
+<details><summary><code>v20/Qwen-Rapid-NSFW-v20_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>7783f0cdafde1aa515e6016bf2ac937a1fa581afa69654128334f09bc1b159be</code></details>
+
+<details><summary><code>v20/Qwen-Rapid-NSFW-v20_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>f867c8f3e5e1255094e5007272dda7cc84dd8a788cfef6999d604b585b7a1aee</code></details>
+
+<details><summary><code>v20/Qwen-Rapid-NSFW-v20_Q4_0.gguf</code> · 12,204,940,768 B</summary>
+<code>72cbc199dc140712a681555557e058be754abe7cbd22b1fc6d812e1943313907</code></details>
+
+<details><summary><code>v20/Qwen-Rapid-NSFW-v20_Q4_k.gguf</code> · 13,342,416,352 B</summary>
+<code>6b8d107e208a49e9844f99996a4a0884069586c35d4a1046e0425a0abba9a2e2</code></details>
+
+<details><summary><code>v20/Qwen-Rapid-NSFW-v20_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>282db2cddd5053afcb41d28cd65ea7ffd0bcd3e2f11dfb43c8f4d4c89a49d9f2</code></details>
+
+<details><summary><code>v20/Qwen-Rapid-NSFW-v20_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>aa57f51d49264e2a9811d43ed27acc0ec93384752a59aa6aafd735c8e1fea28c</code></details>
+
+<details><summary><code>v20/Qwen-Rapid-NSFW-v20_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>a15092f8aab6947bafc09427c67634d2b02142b94411ab4143d18e89de3d9b8c</code></details>
+
+<details><summary><code>v21/Qwen-Rapid-NSFW-v21_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>be3c8af3bc691e9d3e717fb84c35c72ac40fd3de937e0e15e136638098454743</code></details>
+
+<details><summary><code>v21/Qwen-Rapid-NSFW-v21_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>9daab1f23fd6e672b997fc6af092d723877adee504139a732177f0a4526e3a45</code></details>
+
+<details><summary><code>v21/Qwen-Rapid-NSFW-v21_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>29fb9a233d396f8c4e3dd5bc539789e1fe2608c422a7b6d06683caa4b02b7e82</code></details>
+
+<details><summary><code>v21/Qwen-Rapid-NSFW-v21_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>59592534398c5edc4978d08f6678e9120e528b48c198d977f1b922fdd605a247</code></details>
+
+<details><summary><code>v21/Qwen-Rapid-NSFW-v21_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>635ca6e48ae7b93ef823864345511d49abd6f5d6b924c1a2893517a37c2ec06d</code></details>
+
+<details><summary><code>v21/Qwen-Rapid-NSFW-v21_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>b45c75939a4e4f95fdeb379e843bf0a8b2f7b0ac1c8910b2fbda8e88126f63ca</code></details>
+
+<details><summary><code>v22/Qwen-Rapid-NSFW-v22_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>c998503b2d5886ee9193b7e45bb8d34a6bd13d08f9755a3ed645b59443c0f590</code></details>
+
+<details><summary><code>v22/Qwen-Rapid-NSFW-v22_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>9e25b93ee107787267b535952751c2333323d1bd27ad0e24223077de842e7c7a</code></details>
+
+<details><summary><code>v22/Qwen-Rapid-NSFW-v22_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>9c97711e11d0349851ec17adad977c630b772fd8e731606ae2eb613040659410</code></details>
+
+<details><summary><code>v22/Qwen-Rapid-NSFW-v22_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>56943734ad531b893a7a8ea5bb0bd768c12cd36a578f771fbbd8cc5fff3d3ce5</code></details>
+
+<details><summary><code>v22/Qwen-Rapid-NSFW-v22_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>d81f05a4c940e5f5277b643e5dd8a427d1f1593519f3fd5abeb35031737170c5</code></details>
+
+<details><summary><code>v22/Qwen-Rapid-NSFW-v22_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>01b7e48f842298b0f0c2200f398683e76a210a4fdf467f77fa29c17d36aefa9f</code></details>
+
+<details><summary><code>v23/Qwen-Rapid-NSFW-v23_Q2_K.gguf</code> · 7,439,605,216 B</summary>
+<code>2018205ea03e3dc68447fd5a0cfa9f021b1c686b88459549dbeaefd122692e1a</code></details>
+
+<details><summary><code>v23/Qwen-Rapid-NSFW-v23_Q3_K.gguf</code> · 10,049,945,056 B</summary>
+<code>245170354f0853fecee2370f607ac47ed793e37cdf5b157ec09d5236ff6020ff</code></details>
+
+<details><summary><code>v23/Qwen-Rapid-NSFW-v23_Q4_K.gguf</code> · 13,342,416,352 B</summary>
+<code>8ac17e920a411ac19c9406f51f165c7f626235a15e3d4b10fee10c8f47f26b9c</code></details>
+
+<details><summary><code>v23/Qwen-Rapid-NSFW-v23_Q5_K.gguf</code> · 15,113,068,000 B</summary>
+<code>64b46104b706ff0d34aac3633c4794fae01f1eae354276dd79d9b8def79120f5</code></details>
+
+<details><summary><code>v23/Qwen-Rapid-NSFW-v23_Q6_K.gguf</code> · 16,994,385,376 B</summary>
+<code>8dede8bb7b7e5614adaf5f80e31e244dc248995c48de3782dbfb293006bb9ad4</code></details>
+
+<details><summary><code>v23/Qwen-Rapid-NSFW-v23_Q8_0.gguf</code> · 21,750,652,384 B</summary>
+<code>92e71133dbfb817c6673b02aa88892c653d0a3b1218f5dd228fcba84518f7cb2</code></details>
+
+<details><summary><code>v5/Qwen-Rapid-AIO-SFW-v5_Q4_K.GGUF</code> · 13,342,416,288 B</summary>
+<code>4329af55df6832882714dab1b1f7db331726ca25e7ec9d0bc8f227cf2d01b8e5</code></details>
+
+</details>
 
 <h3>Read next</h3><a href="../../models/record-9/">openai-community/gpt2</a> · <a href="../../models/">Models</a> · <a href="../../models/record-56/">mistralai/Mistral-7B-v0.1</a></article>
 <footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
