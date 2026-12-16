@@ -3,12 +3,13 @@
 <title>Any-to-Any · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -43,6 +46,7 @@
     <li><a href="#input-and-output">Input and output</a></li>
     <li><a href="#worked-scoring-example">Worked scoring example</a></li>
     <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#offline-lab--find-the-first-broken-handoff">Offline lab · Find the first broken handoff</a></li>
     <li><a href="#candidate-selection">Candidate selection</a></li>
     <li><a href="#implementation-references">Implementation references</a></li>
     <li><a href="#snapshot">Snapshot</a></li>
@@ -57,6 +61,21 @@
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p>If the transcript is right but speech fails, feed the known transcript directly to the audio decoder. If switching images has no effect, inspect media markers and processor ordering.</p>
 <p><strong>Compare with <a href="../image-text-to-text/">Image-Text-to-Text</a>.</strong> Use the <a href="../../evaluation/benchmark-design/">benchmark worksheet</a> to record the test split and grading rule.</p>
+<h2 id="offline-lab--find-the-first-broken-handoff">Offline lab · Find the first broken handoff</h2>
+<p>An end-to-end success rate conceals which component needs work. The rows below are four independent requests. Each flag says whether a reviewer accepted the captured input, the semantic answer and the final rendered output, in order. Count a failure against the earliest broken stage so a bad microphone cannot also count as a synthesis error.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> collections <span style="color:#f92672">import</span> Counter
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>stages <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#34;input&#34;</span>, <span style="color:#e6db74">&#34;reasoning&#34;</span>, <span style="color:#e6db74">&#34;render&#34;</span>]
+</span></span><span style="display:flex;"><span>runs <span style="color:#f92672">=</span> [(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">1</span>), (<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>), (<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">0</span>), (<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">0</span>)]
+</span></span><span style="display:flex;"><span>counts <span style="color:#f92672">=</span> Counter()
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> row <span style="color:#f92672">in</span> runs:
+</span></span><span style="display:flex;"><span>    first <span style="color:#f92672">=</span> next((s <span style="color:#66d9ef">for</span> s, ok <span style="color:#f92672">in</span> zip(stages, row) <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> ok), <span style="color:#e6db74">&#34;pass&#34;</span>)
+</span></span><span style="display:flex;"><span>    counts[first] <span style="color:#f92672">+=</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>print(dict(counts))
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> counts[<span style="color:#e6db74">&#34;pass&#34;</span>] <span style="color:#f92672">==</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">and</span> counts[<span style="color:#e6db74">&#34;render&#34;</span>] <span style="color:#f92672">==</span> <span style="color:#ae81ff">1</span>
+</span></span></code></pre></div><p>The result assigns one case to each stage and one to success. The output system saw only two valid answers, so its conditional success is one half. Replace the flags with observations from saved intermediate results. If your runtime exposes only the final output, mark the cause unresolved instead of inferring hidden stage failures.</p>
+<p><a href="../../files/examples/cases/any-to-any.py">Download this Python exercise</a> · <a href="../../exercises/">All task labs</a></p>
+<p>The exercise uses synthetic inputs and Python 3.11+ standard libraries. It checks a calculation or data transformation independently of any checkpoint.</p>
 <h2 id="candidate-selection">Candidate selection</h2>
 <p>Gemma&rsquo;s conditional generation configuration does not establish every input/output pairing. Confirm the processor and runtime support the intended streams. Test a text turn before adding sound or pictures.</p>
 <p>Most frequent library labels in the 100 sampled records, with counts — transformers (63), unspecified (22), diffusers (6), duo-world-model (4). Missing metadata does not rule out a working runtime. The scores above are illustrative calculations. The table below reports Hub activity, not measured performance.</p>

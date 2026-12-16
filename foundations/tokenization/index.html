@@ -3,12 +3,13 @@
 <title>Tokenization · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#follow-text-through-the-pipeline">Follow text through the pipeline</a></li>
     <li><a href="#inspect-a-saved-tokenizer">Inspect a saved tokenizer</a></li>
+    <li><a href="#understand-three-common-vocabulary-designs">Understand three common vocabulary designs</a></li>
+    <li><a href="#preserve-answer-boundaries">Preserve answer boundaries</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -57,6 +62,12 @@
 </span></span><span style="display:flex;"><span>    print(repr(text), ids, tok<span style="color:#f92672">.</span>convert_ids_to_tokens(ids))
 </span></span><span style="display:flex;"><span>    print(repr(tok<span style="color:#f92672">.</span>decode(ids, clean_up_tokenization_spaces<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>)))
 </span></span></code></pre></div><p>If two strings collapse to identical IDs, the model cannot distinguish them from those IDs alone. For code, preserve indentation and line endings. For search highlights use a fast tokenizer with offset mappings and check offsets against the original string. Special tokens can have zero-length spans.</p>
+<h2 id="understand-three-common-vocabulary-designs">Understand three common vocabulary designs</h2>
+<p><strong>Byte-level BPE</strong> starts from byte representations and learns frequently useful adjacent combinations. A complete byte alphabet can encode unfamiliar input using many small pieces. Some individual token byte sequences are incomplete Unicode characters. A streaming client should decode a growing byte buffer rather than independently replacing incomplete characters on every step.</p>
+<p><strong>WordPiece</strong> commonly segments a word by selecting long matching pieces under a continuation convention. In a BERT-style vocabulary, a token beginning with two hash marks is a continuation of a word. Those characters are metadata about segmentation, not literal text to show a reader. An out-of-vocabulary path may produce a single unknown token.</p>
+<p><strong>Unigram tokenization</strong> assigns scores to vocabulary pieces. Several segmentations may spell the same text. A search over positions chooses a high-scoring sequence of pieces. SentencePiece is a toolkit that supports multiple algorithms, including unigram and BPE. A tokenizer.model filename alone does not tell you which algorithm produced it.</p>
+<h2 id="preserve-answer-boundaries">Preserve answer boundaries</h2>
+<p>Suppose a completion prompt ends with “Answer:” and a target begins with a space followed by “Paris”. The tokenizer might store the space and city in one unit. A second implementation that strips the space and independently encodes the city can present a different learning target. For supervised data compare the IDs from the complete rendered text to the concatenation of separately processed parts. If they differ, derive labels from the full encoding using offsets or a model-specific assistant mask. Check one example containing non-ASCII text, since offsets in bytes and offsets in characters differ.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Encode a leading space, a tab, accented characters and a code block. Save IDs and decoded text as a regression fixture. Compare token counts across languages before budgeting context.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

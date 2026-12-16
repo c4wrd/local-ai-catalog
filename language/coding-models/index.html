@@ -3,12 +3,13 @@
 <title>Coding models · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a class="active" href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#construct-a-reproducible-repair-problem">Construct a reproducible repair problem</a></li>
     <li><a href="#interpret-attempts">Interpret attempts</a></li>
+    <li><a href="#separate-repository-context-from-model-capability">Separate repository context from model capability</a></li>
+    <li><a href="#count-outcomes-without-cherry-picking">Count outcomes without cherry-picking</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -57,6 +62,11 @@
 </span></span></code></pre></div><p>The third case distinguishes grouping runs from counting occurrences globally. The fourth exposes bugs that treat a valid value as a missing marker. Record syntax errors, timeouts and incorrect results separately. Keep generated code in an isolated environment with resource limits.</p>
 <h2 id="interpret-attempts">Interpret attempts</h2>
 <p>If one of five samples succeeds, the sample hit rate is 20%. A user allowed five attempts with a reliable test oracle may still solve that task. Report the attempt budget and the selection rule. A model whose first answer passes consistently may better suit interactive completion than one whose best result requires extensive sampling.</p>
+<h2 id="separate-repository-context-from-model-capability">Separate repository context from model capability</h2>
+<p>For a repair task, start from a failing test on a known project revision. Collect the implementation, its public contract and a small set of representative call sites. Exclude generated files, unrelated dependencies and the expected patch. Use the same context order for every model under comparison. If the code uses an internal helper, supply its signature or a short implementation. Guessing how that helper works is a different task from repairing the target function.</p>
+<p>Run three conditions. Give the model only the function, then the function with callers, and finally an intentionally irrelevant file of the same length. An improvement with callers but not filler suggests the added evidence matters. A decline with both long inputs suggests context management or truncation. Track how much of the proposed patch is outside the expected area.</p>
+<h2 id="count-outcomes-without-cherry-picking">Count outcomes without cherry-picking</h2>
+<p>Suppose five independent completions include two test-passing solutions. The probability that a uniformly chosen pair contains at least one success is one minus the chance of drawing two failures without replacement. With three failures among five candidates, that is 1 − (3/5 × 2/4) = 0.7. This finite-sample pass-at-two estimator assumes a test can identify a success among the proposed candidates. It does not guarantee that a user reading two patches will choose the correct one. Report the count of attempts, sampling settings, selection rule and test coverage alongside the rate.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Remove a function body from a small package. Offer its signature and callers as context. Run proposed completions in an isolated temporary environment with fixed tests and no credentials.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

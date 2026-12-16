@@ -3,12 +3,13 @@
 <title>Local experiments · Local AI Atlas</title>
 <link rel="stylesheet" href="../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../atlas.css">
+<script defer src="../experiment.js"></script>
 <script src="../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../"><b>✳</b> Local AI Atlas</a><nav><a href="../library/">Library</a><a href="../tasks/">Tasks</a><a href="../catalog/">Catalog</a><a href="../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../start/">First offline lab</a><a href="../glossary/">Glossary</a><a href="../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../practicals/calculators/">Calculators</a><a href="../practicals/">Practical projects</a><a href="../exercises/">52 task exercises</a><a href="../start/">First offline lab</a><a href="../glossary/">Glossary</a><a href="../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../language/">Section overview</a><a  href="../language/base-and-chat-models/">Base and chat models</a><a  href="../language/coding-models/">Coding models</a><a  href="../language/context-windows/">Context windows</a><a  href="../language/model-families/">Model families</a><a  href="../language/multilingual-models/">Multilingual models</a><a  href="../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../post-training/">Section overview</a><a  href="../post-training/adapter-merging/">Adapter merging</a><a  href="../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../post-training/distillation/">Distillation</a><a  href="../post-training/lora/">LoRA</a><a  href="../post-training/policy-optimization/">Policy optimization</a><a  href="../post-training/preference-datasets/">Preference datasets</a><a  href="../post-training/qlora/">QLoRA</a><a  href="../post-training/sample-packing/">Sample packing</a><a  href="../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../practicals/">Section overview</a><a  href="../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../preservation/">Section overview</a><a  href="../preservation/dependency-preservation/">Dependency preservation</a><a  href="../preservation/disaster-recovery/">Disaster recovery</a><a  href="../preservation/integrity-checks/">Integrity checks</a><a  href="../preservation/license-review/">License review</a><a  href="../preservation/private-buckets/">Private buckets</a><a  href="../preservation/repository-snapshots/">Repository snapshots</a><a  href="../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -48,6 +51,7 @@
     <li><a href="#13--visual-question-answering">13 · Visual question answering</a></li>
     <li><a href="#start-without-external-packages">Start without external packages</a></li>
     <li><a href="#which-results-have-been-checked">Which results have been checked?</a></li>
+    <li><a href="#longer-projects-and-task-specific-exercises">Longer projects and task-specific exercises</a></li>
   </ul>
 </nav><p>Use a fresh Linux x86-64 Python 3.11 or 3.12 environment. Download <a href="../files/examples/requirements.txt">requirements</a>, <a href="../files/examples/tiny.py">tiny.py</a>, <a href="../files/examples/train.py">train.py</a> and <a href="../files/examples/run.py">run.py</a> into an empty working directory. The scripts also live in the repository under examples.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m venv .venv
@@ -91,6 +95,12 @@
 <p>The count model and tiny neural decoder ran on CPU. A randomly initialized miniature local checkpoint exercised the SFT, LoRA, DPO, chat, API, evaluation, CPU quantization and retrieval code paths. This verifies execution mechanics only. The toy checkpoint does not answer real questions. QLoRA and the image, audio and vision exercises require separate validation with their intended runtimes and assets.</p>
 <p>Keep a new directory for each run. Record the command, Python version, checkpoint revision, output directory and actual response. To repeat a run on a disconnected machine, first <a href="../preservation/dependency-preservation/">preserve the dependency bundle</a>. If an example fails, locate the <a href="../troubleshooting/">first unsuccessful stage</a> before changing versions.</p>
 <p>For a second standard-library exercise, <a href="../workshop/#a-complete-update-with-no-third-party-packages">calculate a supervised update and three DPO steps</a>. The script includes a numerical assertion that checks the merged projection.</p>
+<h2 id="longer-projects-and-task-specific-exercises">Longer projects and task-specific exercises</h2>
+<ul>
+<li><a href="../practicals/train-a-decoder/">Train a causal decoder on a CPU</a> from generated examples, adapt two projections and verify a merged checkpoint. Compare five recorded runs before changing the seed.</li>
+<li><a href="../practicals/retrieval-lab/">Build a document retriever</a> with the standard library. See how to handle a query with no shared words and an exception that outranks a general policy.</li>
+<li><a href="../exercises/">Choose a small exercise for any of the 52 task categories</a>. Each one tests a distinct operation without requiring any pretrained model.</li>
+</ul>
 
 <h2>Source code</h2>
 <p>Expand any file to read the exact source included in this edition. The download links work from a locally served copy.</p>
@@ -609,6 +619,531 @@ if __name__ == &#34;__main__&#34;:
         parser.error(&#34;Choose one repository ID present exactly once in the export&#34;)
     print(matches[0][&#34;id&#34;], matches[0][&#34;revision&#34;])
     raise SystemExit(verify(matches[0], args.directory))
+</code></pre>
+</details>
+
+<details class="help" data-pagefind-ignore>
+<summary>route_lab.py</summary>
+<a download href="../files/examples/route_lab.py">Download route_lab.py</a>
+<pre><code>&#34;&#34;&#34;Train, adapt and restore a small causal decoder on CPU. Only PyTorch is needed.&#34;&#34;&#34;
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+# Disjoint combinations, shared vocabulary. Each request has exactly six tokens.
+LABELS = [&#34;billing&#34;, &#34;access&#34;, &#34;delivery&#34;]
+NOUNS = [
+    [&#34;invoice&#34;, &#34;charge&#34;, &#34;payment&#34;, &#34;receipt&#34;],
+    [&#34;password&#34;, &#34;login&#34;, &#34;account&#34;, &#34;passcode&#34;],
+    [&#34;parcel&#34;, &#34;shipment&#34;, &#34;tracking&#34;, &#34;package&#34;],
+]
+LEADS = [&#34;inspect&#34;, &#34;check&#34;, &#34;review&#34;, &#34;locate&#34;, &#34;explain&#34;, &#34;fix&#34;]
+TIMES = [&#34;today&#34;, &#34;now&#34;, &#34;please&#34;, &#34;again&#34;]
+VOCAB = [&#34;&lt;start&gt;&#34;, &#34;&lt;end&gt;&#34;, &#34;my&#34;, &#34;route&#34;, *LABELS, *LEADS, *TIMES, *sum(NOUNS, [])]
+IDS = {w: i for i, w in enumerate(VOCAB)}
+WIDTH = 48
+RANK = 4
+SCALE = 8 / RANK
+
+
+def rows():
+    splits = {&#34;train&#34;: [], &#34;validation&#34;: [], &#34;test&#34;: []}
+    for category, words in enumerate(NOUNS):
+        for i, noun in enumerate(words):
+            for j, verb in enumerate(LEADS):
+                for k, when in enumerate(TIMES):
+                    split = {0: &#34;test&#34;, 1: &#34;validation&#34;}.get((i &#43; j &#43; k) % 6, &#34;train&#34;)
+                    prompt = [&#34;&lt;start&gt;&#34;, verb, &#34;my&#34;, noun, when, &#34;route&#34;]
+                    splits[split].append(
+                        [IDS[w] for w in prompt &#43; [LABELS[category], &#34;&lt;end&gt;&#34;]]
+                    )
+    return {name: torch.tensor(items) for name, items in splits.items()}
+
+
+class Projection(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.base = nn.Linear(WIDTH, WIDTH)
+        self.a = nn.Parameter(
+            torch.randn(RANK, WIDTH) / math.sqrt(WIDTH), requires_grad=False
+        )
+        self.b = nn.Parameter(torch.zeros(WIDTH, RANK), requires_grad=False)
+        self.active = False
+
+    def forward(self, x):
+        result = self.base(x)
+        if self.active:
+            result = result &#43; SCALE * F.linear(F.linear(x, self.a), self.b)
+        return result
+
+    def merge(self):
+        with torch.no_grad():
+            self.base.weight.add_(SCALE * (self.b @ self.a))
+            self.b.zero_()
+            self.active = False
+
+
+class Decoder(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.word = nn.Embedding(len(VOCAB), WIDTH)
+        self.position = nn.Embedding(8, WIDTH)
+        self.norm1 = nn.LayerNorm(WIDTH)
+        self.q, self.k, self.v = Projection(), nn.Linear(WIDTH, WIDTH), Projection()
+        self.out = nn.Linear(WIDTH, WIDTH)
+        self.norm2 = nn.LayerNorm(WIDTH)
+        self.ff = nn.Sequential(nn.Linear(WIDTH, 96), nn.GELU(), nn.Linear(96, WIDTH))
+        self.head = nn.Sequential(nn.LayerNorm(WIDTH), nn.Linear(WIDTH, len(VOCAB)))
+
+    def forward(self, ids):
+        x = self.word(ids) &#43; self.position(torch.arange(ids.size(1)))
+        z = self.norm1(x)
+        q, k, v = self.q(z), self.k(z), self.v(z)
+        h = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+        x = x &#43; self.out(h)
+        return self.head(x &#43; self.ff(self.norm2(x)))
+
+    def enable(self):
+        self.requires_grad_(False)
+        for layer in [self.q, self.v]:
+            layer.active = True
+            layer.a.requires_grad_(True)
+            layer.b.requires_grad_(True)
+
+
+def loss(model, batch, stage):
+    # Base learns the whole sequence. Adaptation scores just label and stop.
+    first = 0 if stage == &#34;base&#34; else 5
+    logits = model(batch[:, :-1])[:, first:]
+    targets = batch[:, 1 &#43; first :]
+    return F.cross_entropy(logits.reshape(-1, len(VOCAB)), targets.reshape(-1))
+
+
+@torch.no_grad()
+def evaluate(model, batch):
+    logits = model(batch[:, :6])[:, -1]
+    prediction = logits.argmax(-1)
+    extended = torch.cat([batch[:, :6], prediction[:, None]], 1)
+    end = model(extended)[:, -1].argmax(-1)
+    right = prediction.eq(batch[:, 6])
+    counts = {
+        VOCAB[i]: int(prediction.eq(i).sum()) for i in sorted(set(prediction.tolist()))
+    }
+    return {
+        &#34;predictions&#34;: counts,
+        &#34;cases&#34;: len(batch),
+        &#34;label_correct&#34;: int(right.sum()),
+        &#34;label_and_stop&#34;: int((right &amp; end.eq(IDS[&#34;&lt;end&gt;&#34;])).sum()),
+        &#34;answer_loss&#34;: round(loss(model, batch, &#34;answer&#34;).item(), 5),
+    }
+
+
+def train(model, data, stage, steps, rate):
+    optimizer = torch.optim.AdamW(
+        [p for p in model.parameters() if p.requires_grad], lr=rate
+    )
+    best = float(&#34;inf&#34;)
+    history = []
+    for step in range(steps &#43; 1):
+        if step % 10 == 0:
+            score = evaluate(model, data[&#34;validation&#34;])
+            history.append({&#34;step&#34;: step, **score})
+            if score[&#34;answer_loss&#34;] &lt; best:
+                best = score[&#34;answer_loss&#34;]
+                state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+                best_step = step
+        if step == steps:
+            break
+        batch = data[&#34;train&#34;][torch.randint(len(data[&#34;train&#34;]), (24,))]
+        optimizer.zero_grad(set_to_none=True)
+        objective = loss(model, batch, stage)
+        objective.backward()
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        optimizer.step()
+    model.load_state_dict(state)
+    return {&#34;selected_step&#34;: best_step, &#34;validation&#34;: history}
+
+
+def save(directory, name, model):
+    path = directory / (name &#43; &#34;.pt&#34;)
+    torch.save(model.state_dict(), path)
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def restore(directory):
+    report = json.loads((directory / &#34;report.json&#34;).read_text())
+    if report[&#34;vocab&#34;] != VOCAB:
+        raise ValueError(&#34;Vocabulary mismatch&#34;)
+    path = directory / &#34;merged.pt&#34;
+    if hashlib.sha256(path.read_bytes()).hexdigest() != report[&#34;merged_sha256&#34;]:
+        raise ValueError(&#34;Digest mismatch&#34;)
+    net = Decoder()
+    net.load_state_dict(torch.load(path, weights_only=True, map_location=&#34;cpu&#34;))
+    net.eval()
+    observed = evaluate(net, rows()[&#34;test&#34;])
+    print(&#34;restored&#34;, observed)
+    assert observed == report[&#34;merged_test&#34;]
+    return net
+
+
+def experiment(directory, seed, base_steps=80):
+    directory.mkdir(parents=True, exist_ok=False)
+    torch.manual_seed(seed)
+    data = rows()
+    net = Decoder()
+    report = {
+        &#34;base_steps&#34;: base_steps,
+        &#34;seed&#34;: seed,
+        &#34;vocab&#34;: VOCAB,
+        &#34;torch&#34;: str(torch.__version__),
+        &#34;splits&#34;: {k: len(v) for k, v in data.items()},
+    }
+    report[&#34;base_parameters&#34;] = sum(
+        p.numel() for p in net.parameters() if p.requires_grad
+    )
+    report[&#34;base&#34;] = train(net, data, &#34;base&#34;, base_steps, 0.003)
+    report[&#34;base_sha256&#34;] = save(directory, &#34;base&#34;, net)
+    report[&#34;base_test&#34;] = evaluate(net, data[&#34;test&#34;])
+    before = net(data[&#34;validation&#34;][:, :6]).detach()
+    net.enable()
+    assert torch.equal(before, net(data[&#34;validation&#34;][:, :6]))
+    report[&#34;adapter_parameters&#34;] = sum(
+        p.numel() for p in net.parameters() if p.requires_grad
+    )
+    report[&#34;adapter&#34;] = train(net, data, &#34;adapter&#34;, 100, 0.01)
+    report[&#34;adapter_test&#34;] = evaluate(net, data[&#34;test&#34;])
+    adapter = {k: v for k, v in net.state_dict().items() if k.endswith((&#34;.a&#34;, &#34;.b&#34;))}
+    torch.save(adapter, directory / &#34;adapter.pt&#34;)
+    before = net(data[&#34;test&#34;][:, :-1]).detach()
+    net.q.merge()
+    net.v.merge()
+    after = net(data[&#34;test&#34;][:, :-1]).detach()
+    report[&#34;max_difference&#34;] = float((before - after).abs().max())
+    torch.testing.assert_close(before, after, atol=1e-4, rtol=1e-4)
+    report[&#34;merged_test&#34;] = evaluate(net, data[&#34;test&#34;])
+    report[&#34;merged_sha256&#34;] = save(directory, &#34;merged&#34;, net)
+    (directory / &#34;report.json&#34;).write_text(json.dumps(report, indent=2))
+    for k in (
+        &#34;splits&#34;,
+        &#34;base_parameters&#34;,
+        &#34;adapter_parameters&#34;,
+        &#34;base_test&#34;,
+        &#34;adapter_test&#34;,
+        &#34;max_difference&#34;,
+    ):
+        print(k, report[k])
+    restore(directory)
+
+
+if __name__ == &#34;__main__&#34;:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&#34;directory&#34;, type=Path)
+    parser.add_argument(&#34;--seed&#34;, type=int, default=47)
+    parser.add_argument(&#34;--base-steps&#34;, type=int, default=80)
+    parser.add_argument(&#34;--restore&#34;, action=&#34;store_true&#34;)
+    args = parser.parse_args()
+    torch.set_num_threads(1)
+    if args.restore:
+        restore(args.directory)
+    else:
+        experiment(args.directory, args.seed, args.base_steps)
+</code></pre>
+</details>
+
+<details class="help" data-pagefind-ignore>
+<summary>search_lab.py</summary>
+<a download href="../files/examples/search_lab.py">Download search_lab.py</a>
+<pre><code>&#34;&#34;&#34;Small document retrieval experiment. Standard library only.&#34;&#34;&#34;
+
+from collections import Counter
+from math import log
+import re
+
+DOCS = {
+    &#34;A1&#34;: &#34;Members may return a library book within 21 days. Renew once online.&#34;,
+    &#34;A2&#34;: &#34;Return a defective reader to the service desk within 14 days.&#34;,
+    &#34;A3&#34;: &#34;The service desk opens at noon Monday through Friday.&#34;,
+    &#34;A4&#34;: &#34;The reading room opens at nine every day. Quiet hours start at six.&#34;,
+    &#34;A5&#34;: &#34;A lost card costs five dollars to replace. Bring identification.&#34;,
+    &#34;A6&#34;: &#34;A visitor badge costs two dollars and expires at closing.&#34;,
+    &#34;A7&#34;: &#34;Use the east entrance for step free access. The west entrance has stairs.&#34;,
+    &#34;A8&#34;: &#34;Online renewal is unavailable when another member has reserved the book.&#34;,
+}
+QUERIES = [
+    (&#34;how many days to return a book&#34;, &#34;A1&#34;),
+    (&#34;when does the service desk open&#34;, &#34;A3&#34;),
+    (&#34;cost to replace a lost card&#34;, &#34;A5&#34;),
+    (&#34;wheelchair accessible door&#34;, &#34;A7&#34;),
+    (&#34;can I extend a borrowed volume&#34;, &#34;A1&#34;),
+    (&#34;how do I renew a reserved book&#34;, &#34;A8&#34;),
+    (&#34;where can I park a car&#34;, None),
+]
+STOP = set(&#34;a an and the at to is does how can when i for do has&#34;.split())
+EXPAND = {
+    &#34;wheelchair&#34;: &#34;step free&#34;,
+    &#34;door&#34;: &#34;entrance&#34;,
+    &#34;volume&#34;: &#34;book&#34;,
+    &#34;extend&#34;: &#34;renew&#34;,
+    &#34;open&#34;: &#34;opens&#34;,
+    &#34;renewal&#34;: &#34;renew&#34;,
+    &#34;cost&#34;: &#34;costs&#34;,
+}
+
+
+def tokens(text, normalize=False):
+    result = []
+    for word in re.findall(r&#34;[a-z0-9]&#43;&#34;, text.lower()):
+        if word not in STOP:
+            result.extend(EXPAND.get(word, word).split() if normalize else [word])
+    return result
+
+
+def rank(query, docs=DOCS, normalize=False, k1=1.2, b=0.75):
+    counts = {key: Counter(tokens(text, normalize)) for key, text in docs.items()}
+    n = len(counts)
+    avg = sum(sum(c.values()) for c in counts.values()) / n
+    scores = Counter()
+    for term in sorted(set(tokens(query, normalize))):
+        df = sum(term in c for c in counts.values())
+        weight = log(1 &#43; (n - df &#43; 0.5) / (df &#43; 0.5))
+        for key, c in counts.items():
+            if term in c:
+                length = sum(c.values())
+                scale = k1 * (1 - b &#43; b * length / avg)
+                scores[key] &#43;= weight * (k1 &#43; 1) * c[term] / (c[term] &#43; scale)
+    return sorted(scores, key=lambda key: (-scores[key], key))
+
+
+def fuse(lists, constant=60):
+    scores = Counter()
+    for ranking in lists:
+        for position, key in enumerate(ranking, start=1):
+            scores[key] &#43;= 1 / (constant &#43; position)
+    return sorted(scores, key=lambda key: (-scores[key], key))
+
+
+def evidence(query, ranking, count=2):
+    if not ranking:
+        return &#34;No matching passage&#34;
+    return &#34;\n&#34;.join([query, *(f&#34;[{key}] {DOCS[key]}&#34; for key in ranking[:count])])
+
+
+if __name__ == &#34;__main__&#34;:
+    for query, gold in QUERIES:
+        raw = rank(query)
+        expanded = rank(query, normalize=True)
+        print(
+            query,
+            &#34;gold&#34;,
+            gold,
+            &#34;raw&#34;,
+            raw[:2],
+            &#34;expanded&#34;,
+            expanded[:2],
+            &#34;fused&#34;,
+            fuse([raw, expanded])[:2],
+        )
+    print(evidence(QUERIES[3][0], rank(QUERIES[3][0], normalize=True)))
+</code></pre>
+</details>
+
+<details class="help" data-pagefind-ignore>
+<summary>audio_lab.py</summary>
+<a download href="../files/examples/audio_lab.py">Download audio_lab.py</a>
+<pre><code>&#34;&#34;&#34;Synthetic waveform, spectrum and sample-rate checks. No audio hardware needed.&#34;&#34;&#34;
+
+from math import sin, cos, pi, sqrt, log10
+from cmath import exp
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import struct
+import wave
+
+
+def tone(freq, rate, n):
+    return [0.5 * sin(2 * pi * freq * i / rate) for i in range(n)]
+
+
+def rms(samples):
+    return sqrt(sum(s * s for s in samples) / len(samples))
+
+
+def peak(samples, rate):
+    n = len(samples)
+    # Hann window with a zero at either end.
+    windowed = [
+        s * 0.5 * (1 - cos(2 * pi * i / (n - 1))) for i, s in enumerate(samples)
+    ]
+
+    def magnitude(k):
+        return abs(sum(x * exp(-2j * pi * k * i / n) for i, x in enumerate(windowed)))
+
+    k = max(range(n // 2 &#43; 1), key=magnitude)
+    return k * rate / n
+
+
+def demo():
+    rate = 16000
+    signal = tone(1000, rate, rate)
+    with TemporaryDirectory() as temp:
+        path = Path(temp) / &#34;tone.wav&#34;
+        with wave.open(str(path), &#34;wb&#34;) as f:
+            f.setparams((1, 2, rate, 0, &#34;NONE&#34;, &#34;not compressed&#34;))
+            f.writeframes(struct.pack(&#34;&lt;16000h&#34;, *(round(v * 32767) for v in signal)))
+        with wave.open(str(path), &#34;rb&#34;) as f:
+            assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (
+                1,
+                2,
+                rate,
+            )
+            raw = f.readframes(f.getnframes())
+        samples = [i[0] / 32768 for i in struct.iter_unpack(&#34;&lt;h&#34;, raw)]
+    starts = list(range(0, len(samples) - 400 &#43; 1, 160))
+    print(&#34;complete frames&#34;, len(starts))
+    print(&#34;RMS&#34;, round(rms(samples), 4), &#34;dBFS&#34;, round(20 * log10(rms(samples)), 2))
+    frequency = peak(samples[:400], rate)
+    high = tone(6000, rate, 400)
+    aliased = peak(high[::2], rate // 2)
+    print(&#34;original peak&#34;, frequency, &#34;Hz&#34;)
+    print(&#34;unfiltered decimation of 6 kHz gives&#34;, aliased, &#34;Hz&#34;)
+    assert len(starts) == 98 and frequency == 1000 and aliased == 2000
+
+
+if __name__ == &#34;__main__&#34;:
+    demo()
+</code></pre>
+</details>
+
+<details class="help" data-pagefind-ignore>
+<summary>denoise_lab.py</summary>
+<a download href="../files/examples/denoise_lab.py">Download denoise_lab.py</a>
+<pre><code>&#34;&#34;&#34;Exact posterior mean for a two-point prior with Gaussian noise.&#34;&#34;&#34;
+
+from math import exp, sqrt
+from random import Random
+from statistics import mean
+
+
+def predict(observed, retention):
+    if not 0 &lt; retention &lt; 1:
+        raise ValueError(&#34;choose a retention strictly between zero and one&#34;)
+    # Prior puts equal mass on -1 and &#43;1. Conditional means are ±sqrt(retention).
+    scores = [
+        -((observed - sqrt(retention) * x) ** 2) / (2 * (1 - retention))
+        for x in (-1, 1)
+    ]
+    weights = [exp(s - max(scores)) for s in scores]
+    prob = weights[1] / sum(weights)
+    clean = 2 * prob - 1
+    noise = (observed - sqrt(retention) * clean) / sqrt(1 - retention)
+    return prob, clean, noise
+
+
+def demo():
+    rng = Random(8)
+    source = [(rng.choice([-1, 1]), rng.gauss(0, 1)) for _ in range(2000)]
+    for a in [0.95, 0.5, 0.05]:
+        errors = []
+        misses = 0
+        for x, noise in source:
+            y = sqrt(a) * x &#43; sqrt(1 - a) * noise
+            probability, estimate, predicted_noise = predict(y, a)
+            recovered = (y - sqrt(1 - a) * predicted_noise) / sqrt(a)
+            assert abs(recovered - estimate) &lt; 1e-10
+            errors.append((estimate - x) ** 2)
+            misses &#43;= (probability &gt;= 0.5) != (x &gt; 0)
+        print(&#34;retention&#34;, a, &#34;MSE&#34;, round(mean(errors), 4), &#34;sign errors&#34;, misses)
+    print(&#34;ambiguous&#34;, predict(0, 0.5))
+
+
+if __name__ == &#34;__main__&#34;:
+    demo()
+</code></pre>
+</details>
+
+<details class="help" data-pagefind-ignore>
+<summary>restore_lab.py</summary>
+<a download href="../files/examples/restore_lab.py">Download restore_lab.py</a>
+<pre><code>&#34;&#34;&#34;Practice a model restore in an isolated, disposable directory (Python 3.11&#43;).&#34;&#34;&#34;
+
+from hashlib import sha256
+import json
+from pathlib import Path
+from shutil import copytree, copyfile
+from tempfile import TemporaryDirectory
+
+from verify import verify
+
+
+def run_model(path):
+    vocab = json.loads((path / &#34;vocab.json&#34;).read_text())
+    # An intentionally tiny bigram model. Row i holds one next-token count per ID.
+    counts = json.loads((path / &#34;state/counts.json&#34;).read_text())
+    i = vocab.index(&#34;river&#34;)
+    return vocab[max(range(len(vocab)), key=lambda j: counts[i][j])]
+
+
+def rehearsal(root):
+    source = root / &#34;reference&#34;
+    (source / &#34;state&#34;).mkdir(parents=True)
+    (source / &#34;vocab.json&#34;).write_text(json.dumps([&#34;river&#34;, &#34;flows&#34;, &#34;runs&#34;]))
+    counts = [[0, 1, 2], [0, 0, 0], [0, 0, 0]]
+    (source / &#34;state/counts.json&#34;).write_text(json.dumps(counts))
+    manifest = {&#34;files&#34;: []}
+    for p in sorted(source.rglob(&#34;*.json&#34;)):
+        manifest[&#34;files&#34;].append(
+            {
+                &#34;path&#34;: p.relative_to(source).as_posix(),
+                &#34;bytes&#34;: p.stat().st_size,
+                &#34;sha256&#34;: sha256(p.read_bytes()).hexdigest(),
+            }
+        )
+
+    restored = root / &#34;restored&#34;
+    copytree(source, restored)
+    assert verify(manifest, restored) == 0
+    assert run_model(restored) == &#34;runs&#34;
+
+    # Only the temporary copy changes. An equal-size edit changes the prediction.
+    path = restored / &#34;state/counts.json&#34;
+    counts[0] = [0, 2, 1]
+    path.write_text(json.dumps(counts))
+    assert path.stat().st_size == (source / &#34;state/counts.json&#34;).stat().st_size
+    assert verify(manifest, restored) == 1
+    copyfile(source / &#34;state/counts.json&#34;, path)
+    assert verify(manifest, restored) == 0
+
+    # A manifest can match every listed byte yet omit an essential component.
+    partial = root / &#34;partial&#34;
+    (partial / &#34;state&#34;).mkdir(parents=True)
+    copyfile(path, partial / &#34;state/counts.json&#34;)
+    incomplete = {
+        &#34;files&#34;: [f for f in manifest[&#34;files&#34;] if f[&#34;path&#34;].startswith(&#34;state/&#34;)]
+    }
+    assert verify(incomplete, partial) == 0
+    try:
+        run_model(partial)
+    except FileNotFoundError:
+        print(&#34;Expected failure: vocabulary absent from the partial selection&#34;)
+    else:
+        raise AssertionError(&#34;incomplete model loaded&#34;)
+    assert verify(manifest, partial) == 1
+    copyfile(source / &#34;vocab.json&#34;, partial / &#34;vocab.json&#34;)
+    assert verify(manifest, partial) == 0
+    print(&#34;Recovered continuation:&#34;, run_model(partial))
+    assert run_model(partial) == &#34;runs&#34;
+
+
+if __name__ == &#34;__main__&#34;:
+    with TemporaryDirectory() as temp:
+        rehearsal(Path(temp))
 </code></pre>
 </details>
 

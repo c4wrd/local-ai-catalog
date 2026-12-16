@@ -3,12 +3,13 @@
 <title>S3 storage classes · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details open><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a class="active" href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#build-a-cost-worksheet">Build a cost worksheet</a></li>
     <li><a href="#compare-two-hypothetical-offers">Compare two hypothetical offers</a></li>
+    <li><a href="#account-for-retrieval-shape">Account for retrieval shape</a></li>
+    <li><a href="#compare-a-warm-baseline-with-a-cold-collection">Compare a warm baseline with a cold collection</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -52,6 +57,12 @@
 <h2 id="compare-two-hypothetical-offers">Compare two hypothetical offers</h2>
 <p>These figures illustrate arithmetic and are not AWS prices. Assume 1,000 billable units. At $0.020 per unit-month, warm storage costs $240 per year. At $0.004, cold storage costs $48. If each full restore adds $55 relative to warm storage, three restores cost $213 total and four cost $268. The fourth restore reverses the apparent saving.</p>
 <p>Keep the manifest, recovery instructions and a small reference model immediately accessible. Put reproducible bulk variants on colder tiers only if the restoration delay fits the recovery target. Measure access frequency before automating transitions. Thousands of tiny tokenizer assets may have different billing economics from a handful of multi-gigabyte weight shards.</p>
+<h2 id="account-for-retrieval-shape">Account for retrieval shape</h2>
+<p>Two teams may store the same number of bytes and incur very different charges. A single checkpoint in eight large shards uses a small number of operations. A dependency wheelhouse, tokenizer collection and experiment archive can contain thousands of small objects. Depending on class and region, per-object metadata, minimum billable sizes and request fees may matter more than raw file size.</p>
+<p>Group immutable small assets only if the retrieval unit matches the use case. A compressed archive per runtime release can simplify restoring all dependencies at once. Placing every model and its dependencies into one enormous archive makes extracting one tokenizer expensive. Keep the manifest readable independently so an operator can decide what needs restoration before requesting bulk objects.</p>
+<h2 id="compare-a-warm-baseline-with-a-cold-collection">Compare a warm baseline with a cold collection</h2>
+<p>Suppose the team needs basic chat and search within an hour but can wait a day for high-resolution media generation. Keep the compact chat model, encoder, tested runtime and service configuration on immediately accessible storage. Archive larger alternatives on a slower tier only after timing the retrieval process. The distinction is a service requirement. A model&rsquo;s popularity does not determine whether it belongs on the warm tier.</p>
+<p>Run a scenario with two copies, one full annual restore and one small partial restore. Quote storage, request and transfer units separately and document any included allowances. The <a href="../../practicals/calculators/#could-the-team-recover-in-time">recovery calculator</a> covers volume and sequential delay. Add actual request fees and minimum-duration charges to your local worksheet.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Estimate monthly cost using stored billable units times regional price, then add requests, retrieval, transfer and minimum-duration charges. Compare a full annual restore with keeping a second warm copy.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

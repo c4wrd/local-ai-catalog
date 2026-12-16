@@ -3,12 +3,13 @@
 <title>ExLlama · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#identify-the-checkpoint-contract">Identify the checkpoint contract</a></li>
     <li><a href="#compare-conversions">Compare conversions</a></li>
+    <li><a href="#design-a-conversion-acceptance-sheet">Design a conversion acceptance sheet</a></li>
+    <li><a href="#budget-several-conversions">Budget several conversions</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -52,6 +57,40 @@
 <h2 id="compare-conversions">Compare conversions</h2>
 <p>Take two exports from one parent revision. At a nominal 8 billion weights, moving from 4 to 5 bits adds roughly one decimal GB before packing overhead. Allocate the intended cache first and check whether the extra bit would force context reduction. Use identical rendered token IDs for a prose completion, a numeric extraction task and a code fixture. Compare token agreement, answer validity and warm decoding throughput.</p>
 <p>If the engine fails while building a kernel, isolate the software environment with a known compatible small checkpoint. If it fails during tensor loading, inspect missing shard names and architecture support. These failures call for different remedies.</p>
+<h2 id="design-a-conversion-acceptance-sheet">Design a conversion acceptance sheet</h2>
+<p>An EXL2 deployment depends on three artifacts that can drift independently: the original model revision, conversion settings and runtime build. Save the complete tokenizer directory with each variant even when the weights live in a separate store. For a paired comparison, render the prompt once and verify the same IDs reach both loaders.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Observation</th>
+          <th>Likely next check</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>File sizes match estimates but allocation is larger</td>
+          <td>Cache length, cache representation, temporary conversion buffers</td>
+      </tr>
+      <tr>
+          <td>Short replies agree while long ones diverge</td>
+          <td>Rotary scaling and cache settings</td>
+      </tr>
+      <tr>
+          <td>Only prompts with unusual punctuation diverge immediately</td>
+          <td>Tokenizer normalization and added tokens</td>
+      </tr>
+      <tr>
+          <td>First run extremely slow, later runs stable</td>
+          <td>Extension compilation, cold reads and kernel initialization</td>
+      </tr>
+      <tr>
+          <td>Prompt evaluation improves, generation does not</td>
+          <td>Different compute and bandwidth limits</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="budget-several-conversions">Budget several conversions</h2>
+<p>For a family with a 12 GB higher-precision parent and two 4 GB conversions, preserving everything costs 20 GB plus support files. If the conversion process can be reproduced offline, one parent, one tested deployment variant and the conversion recipe may preserve more flexibility than two similar low-bit variants. Verify that the recipe actually recreates an acceptable output before deleting any unique artifact. A calibration corpus that has disappeared or cannot be retained may make a seemingly reproducible conversion irreplaceable.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Compare two EXL2 conversions at fixed context and batch size. Log actual file bytes, warm decode speed and held-out loss after conversion.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

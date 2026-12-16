@@ -3,12 +3,13 @@
 <title>Benchmark design · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details open><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#specify-the-decision-before-collecting-scores">Specify the decision before collecting scores</a></li>
     <li><a href="#work-a-confusion-matrix">Work a confusion matrix</a></li>
+    <li><a href="#compare-thresholds-under-a-fixed-cost-model">Compare thresholds under a fixed cost model</a></li>
+    <li><a href="#put-uncertainty-beside-the-score">Put uncertainty beside the score</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -52,6 +57,26 @@
 <h2 id="work-a-confusion-matrix">Work a confusion matrix</h2>
 <p>A classifier flags 30 of 100 tickets for review. Twenty-four are relevant. Six are false alarms. Another eight relevant tickets were missed. Precision is 24/30 = 80%. Recall is 24/32 = 75%. F1 is twice the product of precision and recall divided by their sum, about 77.4%. Accuracy is 86% because 62 negative cases were correctly ignored.</p>
 <p>A higher threshold can save reviewer time while missing more relevant tickets. Compare checkpoints at the same review capacity or the same recall target. Keep counts with percentages. With five examples, a single flip moves a category by twenty percentage points. A small difference at that scale deserves additional cases before release.</p>
+<h2 id="compare-thresholds-under-a-fixed-cost-model">Compare thresholds under a fixed cost model</h2>
+<div class="experiment" data-experiment="confusion">
+<noscript>Enable JavaScript for this optional calculation. The worked examples remain available below.</noscript>
+</div>
+
+<h2 id="put-uncertainty-beside-the-score">Put uncertainty beside the score</h2>
+<p>An observed fraction is an estimate, especially on a small benchmark. The Wilson interval gives a useful range for a binomial proportion when examples behave approximately like independent trials from a target population. For a nominal 95% interval use a normal critical value near 1.96.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> math <span style="color:#f92672">import</span> sqrt
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">wilson</span>(success, n, z<span style="color:#f92672">=</span><span style="color:#ae81ff">1.96</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">&lt;=</span> success <span style="color:#f92672">&lt;=</span> n <span style="color:#f92672">or</span> n <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">&#34;invalid trial count&#34;</span>)
+</span></span><span style="display:flex;"><span>    p <span style="color:#f92672">=</span> success<span style="color:#f92672">/</span>n
+</span></span><span style="display:flex;"><span>    d <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">+</span> z<span style="color:#f92672">*</span>z<span style="color:#f92672">/</span>n
+</span></span><span style="display:flex;"><span>    center <span style="color:#f92672">=</span> (p <span style="color:#f92672">+</span> z<span style="color:#f92672">*</span>z<span style="color:#f92672">/</span>(<span style="color:#ae81ff">2</span><span style="color:#f92672">*</span>n))<span style="color:#f92672">/</span>d
+</span></span><span style="display:flex;"><span>    radius <span style="color:#f92672">=</span> z<span style="color:#f92672">*</span>sqrt(p<span style="color:#f92672">*</span>(<span style="color:#ae81ff">1</span><span style="color:#f92672">-</span>p)<span style="color:#f92672">/</span>n <span style="color:#f92672">+</span> z<span style="color:#f92672">*</span>z<span style="color:#f92672">/</span>(<span style="color:#ae81ff">4</span><span style="color:#f92672">*</span>n<span style="color:#f92672">*</span>n))<span style="color:#f92672">/</span>d
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> round(center<span style="color:#f92672">-</span>radius, <span style="color:#ae81ff">3</span>), round(center<span style="color:#f92672">+</span>radius, <span style="color:#ae81ff">3</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(wilson(<span style="color:#ae81ff">9</span>, <span style="color:#ae81ff">10</span>), wilson(<span style="color:#ae81ff">90</span>, <span style="color:#ae81ff">100</span>))
+</span></span></code></pre></div><p>Nine out of ten and ninety out of one hundred both equal 90%. Their intervals are about [0.596, 0.982] and [0.826, 0.945]. The second estimate is tighter. Repeated paraphrases of one original question are correlated. Counting each as a new independent trial will understate uncertainty. When cases are grouped by document or speaker, resample whole groups or report group-level results.</p>
+<p>For a comparison on identical questions, inspect the paired wins and losses. Two independent score intervals throw away information about which examples changed. Preserve question IDs and use the <a href="../regression-testing/">paired regression analysis</a>.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Keep a versioned set of representative prompts and expected properties. Change one variable at a time and publish paired wins, ties and losses.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

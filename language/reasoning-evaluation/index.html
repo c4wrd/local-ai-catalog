@@ -3,12 +3,13 @@
 <title>Reasoning evaluation · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a class="active" href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#separate-solving-from-formatting">Separate solving from formatting</a></li>
     <li><a href="#compare-compute-budgets">Compare compute budgets</a></li>
+    <li><a href="#use-a-verifier-that-cannot-reward-lucky-formatting">Use a verifier that cannot reward lucky formatting</a></li>
+    <li><a href="#explore-sampling-controls">Explore sampling controls</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -75,6 +80,34 @@
   </tbody>
 </table>
 <p>These illustrative runs gain six solutions at a cost of 8,400 additional tokens, or 1,400 per additional success. Whether that is worthwhile depends on the cost of failure. Record truncation separately and rerun only the truncated cases at a higher limit as a diagnostic. Do not substitute that selective rerun for a fresh paired comparison on the full set.</p>
+<h2 id="use-a-verifier-that-cannot-reward-lucky-formatting">Use a verifier that cannot reward lucky formatting</h2>
+<p>The following scorer accepts just one JSON object with the expected integer amount in cents. Python treats booleans as a subclass of integers, so compare the exact type. Reject duplicate keys to avoid accepting an ambiguous object whose last field silently overrides the first.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> json
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">unique</span>(pairs):
+</span></span><span style="display:flex;"><span>    obj <span style="color:#f92672">=</span> dict(pairs)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> len(obj) <span style="color:#f92672">!=</span> len(pairs):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">&#34;duplicate key&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> obj
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">grade</span>(reply, expected):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">try</span>:
+</span></span><span style="display:flex;"><span>        value <span style="color:#f92672">=</span> json<span style="color:#f92672">.</span>loads(reply, object_pairs_hook<span style="color:#f92672">=</span>unique)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">except</span> <span style="color:#a6e22e">ValueError</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;invalid JSON&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> type(value) <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> dict <span style="color:#f92672">or</span> set(value) <span style="color:#f92672">!=</span> {<span style="color:#e6db74">&#34;cents&#34;</span>}:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;invalid schema&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> type(value[<span style="color:#e6db74">&#34;cents&#34;</span>]) <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> int:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;wrong type&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#e6db74">&#34;correct&#34;</span> <span style="color:#66d9ef">if</span> value[<span style="color:#e6db74">&#34;cents&#34;</span>] <span style="color:#f92672">==</span> expected <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;wrong amount&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(grade(<span style="color:#e6db74">&#39;{&#34;cents&#34;:1080}&#39;</span>, <span style="color:#ae81ff">1080</span>))
+</span></span><span style="display:flex;"><span>print(grade(<span style="color:#e6db74">&#39;{&#34;cents&#34;:1000,&#34;cents&#34;:1080}&#39;</span>, <span style="color:#ae81ff">1080</span>))
+</span></span></code></pre></div><p>Before collecting responses, run the scorer on intentionally bad examples. Include prose surrounding correct JSON, repeated keys, an integer encoded as a string and a plausible wrong total. Some applications permit a normalization layer. If you add one, report the repair rate and score the original output separately. Otherwise a more permissive parser can masquerade as a better reasoning model.</p>
+<h2 id="explore-sampling-controls">Explore sampling controls</h2>
+<div class="experiment" data-experiment="sample">
+<noscript>Enable JavaScript for this optional calculation. The worked examples remain available below.</noscript>
+</div>
+
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Generate arithmetic questions with known answers. Compare exact final results at 128 and 512 output tokens. Count truncated replies and measure total generated tokens per correct answer.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

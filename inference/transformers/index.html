@@ -3,12 +3,13 @@
 <title>Transformers · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,7 @@
   <ul>
     <li><a href="#choose-the-correct-head">Choose the correct head</a></li>
     <li><a href="#run-a-cpu-completion">Run a CPU completion</a></li>
+    <li><a href="#batch-decoder-only-prompts-of-different-lengths">Batch decoder-only prompts of different lengths</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -62,6 +66,20 @@
 </span></span><span style="display:flex;"><span>new_ids <span style="color:#f92672">=</span> out[<span style="color:#ae81ff">0</span>, batch<span style="color:#f92672">.</span>input_ids<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">1</span>]:]
 </span></span><span style="display:flex;"><span>print(len(new_ids), tok<span style="color:#f92672">.</span>decode(new_ids, skip_special_tokens<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>))
 </span></span></code></pre></div><p>Decoder-only generation normally returns the prompt followed by generated IDs. Slicing by input width removes the prefix. Encoder–decoder outputs are different and should not be trimmed this way. If the decoded string is empty, print the raw new IDs and compare them with end and padding IDs. Inspect tokenizer compatibility before assuming a broken checkpoint.</p>
+<h2 id="batch-decoder-only-prompts-of-different-lengths">Batch decoder-only prompts of different lengths</h2>
+<p>A common generation loop reads the final logits column for every row. Right-padding shorter prompts can leave a padding token in that column. Left padding places the final real token at the right edge of each row. Pass the explicit attention mask so artificial prefix slots do not act like context. Choose the padding strategy supported by your particular model.</p>
+<p>Using the model and tokenizer from the earlier completion example, compare the first sequence alone and inside a batch. The tokenizer must have a suitable end token if it has no dedicated pad token.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>tok<span style="color:#f92672">.</span>padding_side <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;left&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> tok<span style="color:#f92672">.</span>pad_token_id <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>    tok<span style="color:#f92672">.</span>pad_token <span style="color:#f92672">=</span> tok<span style="color:#f92672">.</span>eos_token
+</span></span><span style="display:flex;"><span>prompts <span style="color:#f92672">=</span> [<span style="color:#e6db74">&#34;A river&#34;</span>, <span style="color:#e6db74">&#34;A small river flows through a village&#34;</span>]
+</span></span><span style="display:flex;"><span>inputs <span style="color:#f92672">=</span> tok(prompts, padding<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>, return_tensors<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;pt&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">with</span> torch<span style="color:#f92672">.</span>inference_mode():
+</span></span><span style="display:flex;"><span>    ids <span style="color:#f92672">=</span> model<span style="color:#f92672">.</span>generate(<span style="color:#f92672">**</span>inputs, max_new_tokens<span style="color:#f92672">=</span><span style="color:#ae81ff">12</span>,
+</span></span><span style="display:flex;"><span>                         do_sample<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, pad_token_id<span style="color:#f92672">=</span>tok<span style="color:#f92672">.</span>pad_token_id)
+</span></span><span style="display:flex;"><span>new_tokens <span style="color:#f92672">=</span> ids[:, inputs<span style="color:#f92672">.</span>input_ids<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">1</span>]:]
+</span></span><span style="display:flex;"><span>print(tok<span style="color:#f92672">.</span>batch_decode(new_tokens, skip_special_tokens<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>))
+</span></span></code></pre></div><p>Trim the common encoded width after generation, including any padding. Trimming each row by its number of non-padding tokens leaves part of a shorter original prefix in the decoded output. If an individual and batched run disagree, inspect the attention mask, position handling and generated token IDs. Near-tied floating-point scores can produce a different continuation even after correct preprocessing.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Load a local directory with local_files_only=True. Inspect input names, shapes and attention masks. Use eval mode and inference_mode together for a repeatable baseline.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

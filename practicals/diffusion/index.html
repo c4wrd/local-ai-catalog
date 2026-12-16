@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understand diffusion with a two-value experiment · Local AI Atlas</title>
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
+<script src="../../pagefind/pagefind-ui.js"></script></head>
+<body>
+<header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="shell">
+<aside><div id="search"></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<details class="tree" open><summary>Reference library</summary>
+
+<details ><summary>Evaluations <small>2</small></summary>
+<a href="../../evaluation/">Section overview</a><a  href="../../evaluation/benchmark-design/">Benchmark design</a><a  href="../../evaluation/regression-testing/">Regression testing</a></details>
+<details ><summary>Foundations <small>4</small></summary>
+<a href="../../foundations/">Section overview</a><a  href="../../foundations/attention/">Attention</a><a  href="../../foundations/embeddings/">Embeddings</a><a  href="../../foundations/tokenization/">Tokenization</a><a  href="../../foundations/transformers/">Transformers</a></details>
+<details ><summary>Hardwares <small>4</small></summary>
+<a href="../../hardware/">Section overview</a><a  href="../../hardware/cpu-inference/">CPU inference</a><a  href="../../hardware/gpu-selection/">GPU selection</a><a  href="../../hardware/kv-cache/">KV cache</a><a  href="../../hardware/multiple-gpus/">Multiple GPUs</a></details>
+<details ><summary>Inferences <small>7</small></summary>
+<a href="../../inference/">Section overview</a><a  href="../../inference/exllama/">ExLlama</a><a  href="../../inference/gguf/">GGUF</a><a  href="../../inference/llama.cpp/">llama.cpp</a><a  href="../../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../../inference/ollama/">Ollama</a><a  href="../../inference/transformers/">Transformers</a><a  href="../../inference/vllm/">vLLM</a></details>
+<details ><summary>Languages <small>6</small></summary>
+<a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details ><summary>Post-Trainings <small>9</small></summary>
+<a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details open><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a class="active" href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
+<details ><summary>Preservations <small>7</small></summary>
+<a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
+<details ><summary>Quantizations <small>4</small></summary>
+<a href="../../quantization/">Section overview</a><a  href="../../quantization/awq/">AWQ</a><a  href="../../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../../quantization/gptq/">GPTQ</a><a  href="../../quantization/precision-budgets/">Precision budgets</a></details>
+<details ><summary>Retrievals <small>3</small></summary>
+<a href="../../retrieval/">Section overview</a><a  href="../../retrieval/local-agents/">Local agents</a><a  href="../../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../../retrieval/vector-indexes/">Vector indexes</a></details>
+<details ><summary>Tasks <small>52</small></summary>
+<a href="../../tasks/">Section overview</a><a  href="../../tasks/any-to-any/">Any-to-Any</a><a  href="../../tasks/audio-classification/">Audio Classification</a><a  href="../../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../../tasks/depth-estimation/">Depth Estimation</a><a  href="../../tasks/document-question-answering/">Document Question Answering</a><a  href="../../tasks/feature-extraction/">Feature Extraction</a><a  href="../../tasks/fill-mask/">Fill-Mask</a><a  href="../../tasks/graph-ml/">Graph Machine Learning</a><a  href="../../tasks/image-classification/">Image Classification</a><a  href="../../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../../tasks/image-segmentation/">Image Segmentation</a><a  href="../../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../../tasks/image-to-3d/">Image-to-3D</a><a  href="../../tasks/image-to-image/">Image-to-Image</a><a  href="../../tasks/image-to-text/">Image-to-Text</a><a  href="../../tasks/image-to-video/">Image-to-Video</a><a  href="../../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../../tasks/mask-generation/">Mask Generation</a><a  href="../../tasks/object-detection/">Object Detection</a><a  href="../../tasks/question-answering/">Question Answering</a><a  href="../../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../../tasks/robotics/">Robotics</a><a  href="../../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../../tasks/summarization/">Summarization</a><a  href="../../tasks/table-question-answering/">Table Question Answering</a><a  href="../../tasks/tabular-classification/">Tabular Classification</a><a  href="../../tasks/tabular-regression/">Tabular Regression</a><a  href="../../tasks/text-classification/">Text Classification</a><a  href="../../tasks/text-generation/">Text Generation</a><a  href="../../tasks/text-ranking/">Text Ranking</a><a  href="../../tasks/text-to-3d/">Text-to-3D</a><a  href="../../tasks/text-to-audio/">Text-to-Audio</a><a  href="../../tasks/text-to-image/">Text-to-Image</a><a  href="../../tasks/text-to-speech/">Text-to-Speech</a><a  href="../../tasks/text-to-video/">Text-to-Video</a><a  href="../../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../../tasks/token-classification/">Token Classification</a><a  href="../../tasks/translation/">Translation</a><a  href="../../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../../tasks/video-classification/">Video Classification</a><a  href="../../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../../tasks/video-to-video/">Video-to-Video</a><a  href="../../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
+<details ><summary>Trainings <small>6</small></summary>
+<a href="../../training/">Section overview</a><a  href="../../training/architecture-selection/">Architecture selection</a><a  href="../../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../../training/dataset-preparation/">Dataset preparation</a><a  href="../../training/distributed-training/">Distributed training</a><a  href="../../training/gradient-accumulation/">Gradient accumulation</a><a  href="../../training/pretraining/">Pretraining</a></details></details>
+<a href="../../models/">Model records ↗</a>
+<a href="../../archive/">Snapshot downloads ↓</a></aside>
+<main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1>Understand diffusion with a two-value experiment</h1>
+<article><nav id="TableOfContents">
+  <ul>
+    <li><a href="#start-with-a-known-signal-and-add-noise">Start with a known signal and add noise</a></li>
+    <li><a href="#infer-which-clean-value-produced-the-observation">Infer which clean value produced the observation</a></li>
+    <li><a href="#recover-a-noise-prediction">Recover a noise prediction</a></li>
+    <li><a href="#run-the-observed-experiment">Run the observed experiment</a></li>
+    <li><a href="#relate-the-exercise-to-an-image-pipeline">Relate the exercise to an image pipeline</a></li>
+    <li><a href="#connections">Connections</a></li>
+  </ul>
+</nav><p>A generative image pipeline is hard to debug when text conditioning, a random seed, a scheduler and a decoder all change together. We can isolate one piece of the problem by replacing a large neural network with an exact probability calculation. The clean data in this exercise contains just two possible values, −1 and +1. You can work through the math with a calculator or run <a href="../../files/examples/denoise_lab.py">denoise_lab.py</a> using standard Python.</p>
+<h2 id="start-with-a-known-signal-and-add-noise">Start with a known signal and add noise</h2>
+<p>Let x be a clean example and ε be a draw from a standard normal distribution with mean zero and variance one. Choose a signal retention a strictly between zero and one. Construct a noisy observation y.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>y = √a × x + √(1 − a) × ε
+</span></span></code></pre></div><p>The square roots control variance. With equally likely −1 and +1, the original signal has variance one. Independent noise has variance one too. Combining them with these coefficients keeps the overall variance at one. At a = 0.95 the signal coefficient is about 0.975. At a = 0.05 it is about 0.224. The latter observation is mostly noise.</p>
+<p>In a common diffusion training formulation, a corresponds to the cumulative signal retention at a particular timestep. Sampling a timestep and generating y directly avoids simulating every preceding noising step during training. A neural model is told the timestep so it can interpret the noise level. Different model families use different schedules and objectives.</p>
+<h2 id="infer-which-clean-value-produced-the-observation">Infer which clean value produced the observation</h2>
+<p>For a fixed x, the observation has a Gaussian distribution with mean √a × x and variance 1 − a. To compare the two candidates, compute a log score proportional to the negative squared distance from each mean. The common normalization cancels. Equal prior probabilities mean neither answer receives a starting advantage.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>score(x) = −(y − √a × x)² / (2 × (1 − a))
+</span></span><span style="display:flex;"><span>P(positive) = exp(score(+1)) / (exp(score(+1)) + exp(score(−1)))
+</span></span></code></pre></div><p>For a = 0.5 and y = 0.5, the positive candidate has score about −0.043 and the negative candidate about −1.457. The probability of +1 is about 0.804. For squared error, the best estimate is the conditional mean, 2 × 0.804 − 1 ≈ 0.608. If the task instead asks for the most likely class, select +1. The two objectives produce different answers.</p>
+<p>At y = 0 both signs are equally likely. The conditional mean is zero, a value absent from the clean training distribution. This is an important distinction between minimizing average reconstruction error and drawing a plausible sample. A generative process needs a way to resolve uncertainty.</p>
+<h2 id="recover-a-noise-prediction">Recover a noise prediction</h2>
+<p>Solve the forward equation for noise using the estimated clean value. The program converts the estimate to a predicted noise and reconstructs the clean estimate from it. The round-trip assertion checks the algebra.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>predicted noise = (y − √a × estimated clean) / √(1 − a)
+</span></span><span style="display:flex;"><span>estimated clean = (y − √(1 − a) × predicted noise) / √a
+</span></span></code></pre></div><p>A neural denoiser may instead predict a clean sample, a velocity parameterization or a flow field. A scheduler expecting one kind of output can produce a distorted image from a model trained for another. Check the configured prediction type and scaling before increasing denoising steps.</p>
+<h2 id="run-the-observed-experiment">Run the observed experiment</h2>
+<p>The example uses seed eight and 2,000 paired draws. The same clean examples and noise values are reused across the retention levels. Only the signal-to-noise ratio changes.</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: right">Retention</th>
+          <th style="text-align: right">Mean squared error, rounded</th>
+          <th style="text-align: right">Incorrect sign choices</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: right">0.95</td>
+          <td style="text-align: right">0.0000</td>
+          <td style="text-align: right">0 / 2,000</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">0.50</td>
+          <td style="text-align: right">0.4005</td>
+          <td style="text-align: right">277 / 2,000</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">0.05</td>
+          <td style="text-align: right">0.9253</td>
+          <td style="text-align: right">763 / 2,000</td>
+      </tr>
+  </tbody>
+</table>
+<p>The first value is rounded and no finite sample proves zero future errors. Try changing the positive prior to 0.8. To do this consistently, change the clean sample distribution and add log(0.8) and log(0.2) to their corresponding candidate scores. Under heavy noise the majority class will exert more influence.</p>
+<h2 id="relate-the-exercise-to-an-image-pipeline">Relate the exercise to an image pipeline</h2>
+<ol>
+<li><strong>Encode conditioning.</strong> A text encoder produces features from tokenized prompts. Some pipelines need two encoders or an image representation. Preserve both the tokenizer and any pooled conditioning features expected by the denoiser.</li>
+<li><strong>Initialize a latent.</strong> Text-to-image generation typically starts from noise. An edit pipeline can encode a source image and apply a selected amount of noise. Save the latent or generator state if you need paired comparisons.</li>
+<li><strong>Iterate.</strong> The scheduler chooses noise levels and the numerical update rule. The model estimates the appropriate quantity from the current state and conditions. A common classifier-free guidance formula adds a multiple of the conditional-minus-unconditional prediction to the unconditional prediction. A scale of one then reproduces the conditional prediction in that convention.</li>
+<li><strong>Decode.</strong> A latent pipeline converts the final representation to pixels with a separate decoder. A pixel-space diffusion system can operate directly on image samples. The two-value experiment above covers the inference of a clean value, not a complete learned reverse sampler.</li>
+</ol>
+<p>If a fixed image prompt produces an unexpected result, record model revision, encoder output shape, image dimensions, seed, scheduler, prediction type, step count, guidance, precision and decoder. Change only one input between comparisons. A seed alone cannot reproduce a draw across every implementation or device.</p>
+<h2 id="connections">Connections</h2>
+<p><a href="../../tasks/text-to-image/">Image generation</a> · <a href="../../tasks/image-text-to-image/">Image editing</a> · <a href="../../tasks/unconditional-image-generation/">Unconditional generation</a> · <a href="../storage-plan/">Component storage</a></p>
+
+
+<h3>Read next</h3><a href="../../practicals/">Practicals</a> · <a href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a></article>
+<footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
+<script>
+const root=document.querySelector(".brand").href;
+document.documentElement.dataset.theme=localStorage.theme||'light';
+theme.onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark';
+if(matchMedia('(max-width:800px)').matches)document.querySelector('.tree').open=false;
+new PagefindUI({element:'#search',bundlePath:root+'pagefind/',showImages:false,showSubResults:true});
+document.onkeydown=e=>{if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();document.querySelector('#search input').focus()}}
+</script></body></html>

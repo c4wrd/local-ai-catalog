@@ -3,12 +3,13 @@
 <title>Image Feature Extraction · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -43,6 +46,7 @@
     <li><a href="#input-and-output">Input and output</a></li>
     <li><a href="#worked-scoring-example">Worked scoring example</a></li>
     <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#offline-lab--exclude-the-query-itself-in-a-retrieval-test">Offline lab · Exclude the query itself in a retrieval test</a></li>
     <li><a href="#candidate-selection">Candidate selection</a></li>
     <li><a href="#implementation-references">Implementation references</a></li>
     <li><a href="#snapshot">Snapshot</a></li>
@@ -57,6 +61,26 @@
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p>If identical backgrounds dominate, crop around the subject and repeat. If rotations break matches, explicitly test orientation changes before adding augmented gallery views.</p>
 <p><strong>Compare with <a href="../image-classification/">Image Classification</a>.</strong> Use the <a href="../../evaluation/benchmark-design/">benchmark worksheet</a> to record the test split and grading rule.</p>
+<h2 id="offline-lab--exclude-the-query-itself-in-a-retrieval-test">Offline lab · Exclude the query itself in a retrieval test</h2>
+<p>Each row identifies a physical object, viewpoint and a short illustrative descriptor. Compare the first view to the rest. Leaving the first row in the gallery can produce a perfect match unrelated to cross-view robustness.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>items <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;mug&#34;</span>, <span style="color:#e6db74">&#34;front&#34;</span>, (<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">0</span>)),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;cup&#34;</span>, <span style="color:#e6db74">&#34;front&#34;</span>, (<span style="color:#ae81ff">0.6</span>, <span style="color:#ae81ff">0.8</span>)),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;mug&#34;</span>, <span style="color:#e6db74">&#34;side&#34;</span>, (<span style="color:#ae81ff">0.8</span>, <span style="color:#ae81ff">0.6</span>)),
+</span></span><span style="display:flex;"><span>]
+</span></span><span style="display:flex;"><span>query <span style="color:#f92672">=</span> items[<span style="color:#ae81ff">0</span>][<span style="color:#ae81ff">2</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">similarity</span>(item):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> sum(a <span style="color:#f92672">*</span> b <span style="color:#66d9ef">for</span> a, b <span style="color:#f92672">in</span> zip(query, item[<span style="color:#ae81ff">2</span>]))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>best <span style="color:#f92672">=</span> max(items[<span style="color:#ae81ff">1</span>:], key<span style="color:#f92672">=</span>similarity)
+</span></span><span style="display:flex;"><span>print(best[:<span style="color:#ae81ff">2</span>], similarity(best))
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> best[:<span style="color:#ae81ff">2</span>] <span style="color:#f92672">==</span> (<span style="color:#e6db74">&#34;mug&#34;</span>, <span style="color:#e6db74">&#34;side&#34;</span>)
+</span></span></code></pre></div><p>The second mug image ranks first using these unit-length vectors. Replace its vector with a rotated feature and see whether the cup distractor wins. In real data group burst photographs by capture session before splitting, since near-identical frames can cause the same leakage as an exact duplicate.</p>
+<p><a href="../../files/examples/cases/image-feature-extraction.py">Download this Python exercise</a> · <a href="../../exercises/">All task labs</a></p>
+<p>The exercise uses synthetic inputs and Python 3.11+ standard libraries. It checks a calculation or data transformation independently of any checkpoint.</p>
 <h2 id="candidate-selection">Candidate selection</h2>
 <p>DINOv2 base supplies visual features. Preserve the selected hidden layer and whether the global token or pooled patches feed the index. It does not directly supply a custom category vocabulary.</p>
 <p>Most frequent library labels in the 100 sampled records, with counts — timm (54), transformers (32), unspecified (5), transformers.js (4). Missing metadata does not rule out a working runtime. The scores above are illustrative calculations. The table below reports Hub activity, not measured performance.</p>

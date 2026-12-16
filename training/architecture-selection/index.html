@@ -3,12 +3,13 @@
 <title>Architecture selection · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#estimate-a-decoder-before-allocating-weights">Estimate a decoder before allocating weights</a></li>
     <li><a href="#when-to-change-the-formula">When to change the formula</a></li>
+    <li><a href="#account-for-a-real-small-model">Account for a real small model</a></li>
+    <li><a href="#choose-a-scaling-experiment">Choose a scaling experiment</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -56,6 +61,52 @@
 </span></span></code></pre></div><p>Doubling width quadruples block parameters but only doubles the table. Doubling depth doubles block parameters but leaves the table unchanged. If a prototype must fit a laptop, test throughput at the intended sequence length before committing to the larger design.</p>
 <h2 id="when-to-change-the-formula">When to change the formula</h2>
 <p>Grouped-query attention shares key and value projections among query heads and reduces cache size. A gated feed-forward module typically uses three matrices instead of two, often with a different intermediate width. A mixture of experts stores multiple feed-forward modules but routes a token to a subset. Count all experts for storage and selected experts for approximate computation. For a final estimate inspect the actual tensor shapes and account for shared storage only once.</p>
+<h2 id="account-for-a-real-small-model">Account for a real small model</h2>
+<p>In the <a href="../../practicals/train-a-decoder/">CPU decoder</a>, there are 29 words, eight positions, width 48, a single attention head and a 96-unit feed-forward expansion. Every linear layer has a bias. Input and output weights are separate. The following count is exact for its base stage.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Component</th>
+          <th>Arithmetic</th>
+          <th style="text-align: right">Values</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Token and position tables</td>
+          <td>(29 + 8) × 48</td>
+          <td style="text-align: right">1,776</td>
+      </tr>
+      <tr>
+          <td>Query, key, value and output</td>
+          <td>4 × (48 × 48 + 48)</td>
+          <td style="text-align: right">9,408</td>
+      </tr>
+      <tr>
+          <td>Feed-forward layers</td>
+          <td>48 × 96 + 96 + 96 × 48 + 48</td>
+          <td style="text-align: right">9,360</td>
+      </tr>
+      <tr>
+          <td>Three layer normalizations</td>
+          <td>3 × 2 × 48</td>
+          <td style="text-align: right">288</td>
+      </tr>
+      <tr>
+          <td>Output classifier</td>
+          <td>48 × 29 + 29</td>
+          <td style="text-align: right">1,421</td>
+      </tr>
+      <tr>
+          <td>Total</td>
+          <td>Sum of the five rows</td>
+          <td style="text-align: right">22,253</td>
+      </tr>
+  </tbody>
+</table>
+<p>The model object also instantiates low-rank matrices used in a later stage. Counting every parameter object would include those dormant values. Report both total allocated parameters and the subset with gradients enabled for each stage.</p>
+<h2 id="choose-a-scaling-experiment">Choose a scaling experiment</h2>
+<p>Suppose you can afford one extra run. Doubling width changes the sizes of almost every projection, optimizer buffer and activation. Adding a second block repeats only the residual block. Compare the alternatives on training tokens processed under the same wall-clock limit as well as the same token limit. The first comparison measures what the machine can deliver today. The second helps isolate model efficiency per example. Record throughput after warmup and validation score at multiple common token counts. A wider model can appear worse simply because it received less data before a time limit.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Calculate 32000 times 512 for a 16.4 million parameter embedding. Compare tied input and output weights against separate tables under a fixed parameter budget.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

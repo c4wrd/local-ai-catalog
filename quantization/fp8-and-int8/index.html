@@ -3,12 +3,13 @@
 <title>FP8 and INT8 · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details open><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,7 @@
   <ul>
     <li><a href="#compare-two-eight-bit-representations">Compare two eight-bit representations</a></li>
     <li><a href="#separate-the-operations">Separate the operations</a></li>
+    <li><a href="#inspect-saturation-and-wasted-range">Inspect saturation and wasted range</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -52,6 +56,20 @@
 <h2 id="separate-the-operations">Separate the operations</h2>
 <p>Weight-only quantization stores the matrix in fewer bits while activations remain at higher precision. Weight-and-activation quantization also converts input features. Accumulation can still occur in another dtype. A checkpoint label rarely tells you all three.</p>
 <p>Trace one layer from stored tensors to actual runtime output. Record the scale granularity and whether activation scales are computed at runtime or fixed from calibration. Compare rare large inputs and ordinary inputs. A few clipped outliers can leave average error small while changing important decisions.</p>
+<h2 id="inspect-saturation-and-wasted-range">Inspect saturation and wasted range</h2>
+<p>When a symmetric integer quantizer uses a fixed scale, measure two quantities. Saturation counts values beyond the representable interval. The zero fraction counts values mapped to zero, including small nonzero inputs rounded away. Reducing the scale improves small-value resolution but increases clipping risk.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">audit</span>(values, scale):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> scale <span style="color:#f92672">&lt;=</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">or</span> <span style="color:#f92672">not</span> values:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">&#34;positive scale and samples required&#34;</span>)
+</span></span><span style="display:flex;"><span>    q <span style="color:#f92672">=</span> [max(<span style="color:#f92672">-</span><span style="color:#ae81ff">127</span>, min(<span style="color:#ae81ff">127</span>, round(x<span style="color:#f92672">/</span>scale))) <span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> values]
+</span></span><span style="display:flex;"><span>    clipped <span style="color:#f92672">=</span> sum(abs(x) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">127</span><span style="color:#f92672">*</span>scale <span style="color:#66d9ef">for</span> x <span style="color:#f92672">in</span> values)
+</span></span><span style="display:flex;"><span>    lost <span style="color:#f92672">=</span> sum(x <span style="color:#f92672">!=</span> <span style="color:#ae81ff">0</span> <span style="color:#f92672">and</span> i <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span> <span style="color:#66d9ef">for</span> x,i <span style="color:#f92672">in</span> zip(values,q))
+</span></span><span style="display:flex;"><span>    error <span style="color:#f92672">=</span> sum((x<span style="color:#f92672">-</span>i<span style="color:#f92672">*</span>scale)<span style="color:#f92672">**</span><span style="color:#ae81ff">2</span> <span style="color:#66d9ef">for</span> x,i <span style="color:#f92672">in</span> zip(values,q))<span style="color:#f92672">/</span>len(values)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> clipped, lost, round(error, <span style="color:#ae81ff">6</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> s <span style="color:#f92672">in</span> (<span style="color:#ae81ff">0.01</span>, <span style="color:#ae81ff">0.1</span>, <span style="color:#ae81ff">1.0</span>):
+</span></span><span style="display:flex;"><span>    print(s, audit([<span style="color:#ae81ff">0.02</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">0.04</span>, <span style="color:#ae81ff">0.8</span>, <span style="color:#ae81ff">1.2</span>, <span style="color:#ae81ff">10</span>], s))
+</span></span></code></pre></div><p>A global mean can hide a particular head or projection that clips frequently. Group the report by layer and prompt type. For FP8, inspect maximum representable magnitude, scale update policy, underflow and exceptional values for the chosen format. The integer helper illustrates a measurement pattern and cannot reproduce floating-point rounding.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Check whether a checkpoint quantizes weights alone or activations too. Compare outlier-heavy prompts with a higher precision baseline and inspect invalid logits.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

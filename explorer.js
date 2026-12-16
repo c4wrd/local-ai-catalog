@@ -1,7 +1,7 @@
 const el = (id) => document.getElementById(id),
   val = (id) => el(id).value;
-const [models, inventory, tasks] = await Promise.all(
-  ["models", "inventory", "tasks"].map(async (name) => {
+const [models, inventory, tasks, bundles] = await Promise.all(
+  ["models", "inventory", "tasks", "bundles"].map(async (name) => {
     const response = await fetch("../files/" + name + ".json");
     if (!response.ok) throw Error(name);
     return response.json();
@@ -31,7 +31,7 @@ for (const g of new Set(Object.values(tasks).map((t) => t.subType)))
   el("group").add(new Option(g, g));
 const url = new URLSearchParams(location.search);
 el("task").value = url.get("task") || "";
-el("query").value = url.get("model") || "";
+el("query").value = url.get("model") || url.get("bundle") || "";
 let page = 0;
 const chosen = new Map();
 const weight = (m) =>
@@ -108,8 +108,13 @@ function render() {
   el("back").disabled = !page;
   el("next").disabled = (page + 1) * 30 >= rows.length;
 }
-function select(m) {
-  chosen.set(m, new Set(inventory[m.id] || []));
+function select(m, candidate = false) {
+  const paths =
+    candidate && bundles[m.id] ? new Set(bundles[m.id].paths) : null;
+  chosen.set(
+    m,
+    new Set((inventory[m.id] || []).filter((f) => !paths || paths.has(f.path))),
+  );
 }
 function summary() {
   let bytes = 0,
@@ -156,7 +161,35 @@ function plan() {
       render();
     };
     if (!inventory[m.id]) continue;
+    const profile = bundles[m.id];
+    node("p", profile.note, d);
+    const selected = node("p", "", d);
+    function count() {
+      const bytes = [...fs].reduce((n, f) => n + f.bytes, 0);
+      selected.textContent =
+        fs.size +
+        " files · " +
+        gb(bytes) +
+        " selected · " +
+        [...fs].filter((f) => !f.sha256).length +
+        " missing hashes";
+    }
+    count();
+    const actions = node("div", "", d);
+    actions.className = "bar";
     const list = node("div", "", d);
+    for (const [label, candidate] of [
+      ["Use " + profile.label + " · " + gb(profile.bytes), true],
+      ["Restore full tree", false],
+    ]) {
+      node("button", label, actions).onclick = () => {
+        select(m, candidate);
+        plan();
+        const restored = el("chosen").children[[...chosen.keys()].indexOf(m)];
+        restored.open = true;
+        restored.querySelector("summary").focus();
+      };
+    }
     d.ontoggle = () => {
       if (!d.open || list.childElementCount) return;
       node(
@@ -172,6 +205,7 @@ function plan() {
         check.onchange = () => {
           if (check.checked) fs.add(f);
           else fs.delete(f);
+          count();
           summary();
         };
         label.append(" " + f.path + " · " + gb(f.bytes));
@@ -185,6 +219,9 @@ el("export").onclick = () => {
     ...m,
     licenseReference: "https://huggingface.co/" + m.id + "/tree/" + m.revision,
     prefix: "models/" + m.id + "/" + m.revision + "/",
+    selectedBytes: inventory[m.id]
+      ? [...files].reduce((n, f) => n + f.bytes, 0)
+      : null,
     files: inventory[m.id] ? [...files] : null,
   }));
   const a = document.createElement("a");
@@ -204,21 +241,32 @@ el("export").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-el("suggest").onclick = () => {
+function suggest(candidate, coreOnly = false) {
   chosen.clear();
   let available = Number(val("budget")) * 1e9;
   for (const m of models
     .slice()
-    .sort((a, b) => priority(a) - priority(b) || bySize(a, b))) {
-    if (priority(m) < 4 && m.bytes && m.bytes <= available) {
-      select(m);
-      available -= m.bytes;
+    .sort(
+      (a, b) =>
+        priority(a) - priority(b) ||
+        (candidate
+          ? (bundles[a.id]?.bytes ?? Infinity) -
+            (bundles[b.id]?.bytes ?? Infinity)
+          : bySize(a, b)),
+    )) {
+    const size = candidate ? bundles[m.id]?.bytes : m.bytes;
+    if (priority(m) < (coreOnly ? 1 : 4) && size && size <= available) {
+      select(m, candidate);
+      available -= size;
     }
   }
   el("comparison").open = true;
   plan();
   render();
-};
+}
+el("suggest").onclick = () => suggest(false);
+el("variants").onclick = () => suggest(true);
+el("core").onclick = () => suggest(true, true);
 el("budget").onchange = summary;
 el("clear").onclick = () => {
   chosen.clear();
@@ -246,6 +294,14 @@ el("next").onclick = () => {
   page++;
   render();
 };
+const requested = models.find(
+  (m) => m.id === url.get("bundle") && bundles[m.id],
+);
+if (requested) {
+  select(requested, true);
+  el("comparison").open = true;
+}
 plan();
+if (requested) el("chosen").firstElementChild.open = true;
 render();
 el("price").oninput = summary;

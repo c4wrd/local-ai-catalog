@@ -3,12 +3,13 @@
 <title>Zero-Shot Classification · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -43,6 +46,7 @@
     <li><a href="#input-and-output">Input and output</a></li>
     <li><a href="#worked-scoring-example">Worked scoring example</a></li>
     <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#offline-lab--test-whether-labels-compete-or-stand-alone">Offline lab · Test whether labels compete or stand alone</a></li>
     <li><a href="#candidate-selection">Candidate selection</a></li>
     <li><a href="#implementation-references">Implementation references</a></li>
     <li><a href="#snapshot">Snapshot</a></li>
@@ -57,6 +61,23 @@
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p>If plausible labels score poorly, rewrite the hypotheses as natural sentences and inspect the entailment label ID. Keep an abstention test for inputs outside the taxonomy.</p>
 <p><strong>Compare with <a href="../text-classification/">Text Classification</a>.</strong> Use the <a href="../../evaluation/benchmark-design/">benchmark worksheet</a> to record the test split and grading rule.</p>
+<h2 id="offline-lab--test-whether-labels-compete-or-stand-alone">Offline lab · Test whether labels compete or stand alone</h2>
+<p>Compare two normalization rules. First normalize entailment evidence across the whole label list. Then normalize the entailment and contradiction logits for each label independently. The latter can assign high scores to multiple true categories at once.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> math <span style="color:#f92672">import</span> exp
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">first</span>(scores):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> exp(scores[<span style="color:#ae81ff">0</span>]) <span style="color:#f92672">/</span> sum(exp(s) <span style="color:#66d9ef">for</span> s <span style="color:#f92672">in</span> scores)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>before <span style="color:#f92672">=</span> first([<span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">1</span>])
+</span></span><span style="display:flex;"><span>after <span style="color:#f92672">=</span> first([<span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">3</span>])
+</span></span><span style="display:flex;"><span>independent <span style="color:#f92672">=</span> first([<span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">0</span>])
+</span></span><span style="display:flex;"><span>print(round(before, <span style="color:#ae81ff">2</span>), round(after, <span style="color:#ae81ff">2</span>), round(independent, <span style="color:#ae81ff">2</span>))
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">assert</span> after <span style="color:#f92672">&lt;</span> <span style="color:#ae81ff">0.5</span> <span style="color:#f92672">&lt;</span> before
+</span></span></code></pre></div><p>Adding an equally supported category drops the first exclusive score from about 0.88 to 0.47. The independent score is unchanged. These values illustrate the math only. Check the label map and neutral-class treatment in the actual inference implementation before reproducing its probabilities.</p>
+<p><a href="../../files/examples/cases/zero-shot-classification.py">Download this Python exercise</a> · <a href="../../exercises/">All task labs</a></p>
+<p>The exercise uses synthetic inputs and Python 3.11+ standard libraries. It checks a calculation or data transformation independently of any checkpoint.</p>
 <h2 id="candidate-selection">Candidate selection</h2>
 <p>BART large MNLI is an inference classifier used through hypothesis construction. Its native labels describe entailment relationships. Save the hypothesis template and candidate list with every reported score.</p>
 <p>Most frequent library labels in the 100 sampled records, with counts — transformers (56), unspecified (12), transformers.js (10), sentence-transformers (9). Missing metadata does not rule out a working runtime. The scores above are illustrative calculations. The table below reports Hub activity, not measured performance.</p>

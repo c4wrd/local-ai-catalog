@@ -3,12 +3,13 @@
 <title>Retrieval augmented generation · Local AI Atlas</title>
 <link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
 <link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
 <script src="../../pagefind/pagefind-ui.js"></script></head>
 <body>
 <header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
-<div class="quick"><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 
 <details ><summary>Evaluations <small>2</small></summary>
@@ -23,6 +24,8 @@
 <a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
 <details ><summary>Preservations <small>7</small></summary>
 <a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
 <details ><summary>Quantizations <small>4</small></summary>
@@ -41,6 +44,8 @@
   <ul>
     <li><a href="#trace-a-question-through-the-system">Trace a question through the system</a></li>
     <li><a href="#diagnose-a-wrong-answer">Diagnose a wrong answer</a></li>
+    <li><a href="#budget-chunks-by-evidence-coverage">Budget chunks by evidence coverage</a></li>
+    <li><a href="#grade-citations-in-two-directions">Grade citations in two directions</a></li>
     <li><a href="#try-it-locally">Try it locally</a></li>
     <li><a href="#what-can-go-wrong">What can go wrong</a></li>
     <li><a href="#connections">Connections</a></li>
@@ -77,6 +82,12 @@
   </tbody>
 </table>
 <p>For 20 labeled questions, finding the relevant passage in the top five for 16 gives a hit rate of 80%. If only 12 of those produce supported answers, the conditional success rate is 75%. The overall supported rate is 60%. Track unanswerable questions separately so guessing cannot inflate the score.</p>
+<h2 id="budget-chunks-by-evidence-coverage">Budget chunks by evidence coverage</h2>
+<p>Suppose 1,200 token positions remain for evidence after instructions, question and output reserve. Each 300-token chunk has 50 tokens of citation and heading data. Three complete chunks fit, leaving 150 tokens. Taking the fourth and cutting it mid-sentence can lose an exception at the end. Consider retrieving a shorter parent summary or selecting fewer, more relevant chunks instead.</p>
+<p>Overlap changes the effective coverage. Three consecutive 300-token chunks with 80 tokens of overlap contain only 740 distinct source tokens. Similarity search can assign all three high scores because they contain the same query sentence. Track the union of source intervals by document ID and prefer a candidate that adds evidence when another choice is nearly identical.</p>
+<h2 id="grade-citations-in-two-directions">Grade citations in two directions</h2>
+<p>First enumerate the answer&rsquo;s factual claims. For each, determine whether the cited text actually supports it. This measures grounding of the answer. Next enumerate the source facts required by the question and ask whether each appears in the answer. This measures completeness. An extremely short answer can be perfectly grounded and still omit the decisive condition.</p>
+<p>The <a href="../../practicals/retrieval-lab/">manual search lab</a> contains a renewal rule on one page and a reservation exception on another. Ask whether a reserved book can be renewed. A response stating only the general policy can cite a real passage and still give the wrong advice. Require the exception and its supporting page ID.</p>
 <h2 id="try-it-locally">Try it locally</h2>
 <p>Split a manual at headings and attach page IDs. Retrieve three passages, require citations and compare answers against an oracle run supplied with the correct passage.</p>
 <h2 id="what-can-go-wrong">What can go wrong</h2>

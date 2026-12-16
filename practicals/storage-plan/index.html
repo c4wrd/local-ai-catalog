@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decide what to preserve under a storage budget · Local AI Atlas</title>
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
+<script src="../../pagefind/pagefind-ui.js"></script></head>
+<body>
+<header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="shell">
+<aside><div id="search"></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<details class="tree" open><summary>Reference library</summary>
+
+<details ><summary>Evaluations <small>2</small></summary>
+<a href="../../evaluation/">Section overview</a><a  href="../../evaluation/benchmark-design/">Benchmark design</a><a  href="../../evaluation/regression-testing/">Regression testing</a></details>
+<details ><summary>Foundations <small>4</small></summary>
+<a href="../../foundations/">Section overview</a><a  href="../../foundations/attention/">Attention</a><a  href="../../foundations/embeddings/">Embeddings</a><a  href="../../foundations/tokenization/">Tokenization</a><a  href="../../foundations/transformers/">Transformers</a></details>
+<details ><summary>Hardwares <small>4</small></summary>
+<a href="../../hardware/">Section overview</a><a  href="../../hardware/cpu-inference/">CPU inference</a><a  href="../../hardware/gpu-selection/">GPU selection</a><a  href="../../hardware/kv-cache/">KV cache</a><a  href="../../hardware/multiple-gpus/">Multiple GPUs</a></details>
+<details ><summary>Inferences <small>7</small></summary>
+<a href="../../inference/">Section overview</a><a  href="../../inference/exllama/">ExLlama</a><a  href="../../inference/gguf/">GGUF</a><a  href="../../inference/llama.cpp/">llama.cpp</a><a  href="../../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../../inference/ollama/">Ollama</a><a  href="../../inference/transformers/">Transformers</a><a  href="../../inference/vllm/">vLLM</a></details>
+<details ><summary>Languages <small>6</small></summary>
+<a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details ><summary>Post-Trainings <small>9</small></summary>
+<a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details open><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a class="active" href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
+<details ><summary>Preservations <small>7</small></summary>
+<a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
+<details ><summary>Quantizations <small>4</small></summary>
+<a href="../../quantization/">Section overview</a><a  href="../../quantization/awq/">AWQ</a><a  href="../../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../../quantization/gptq/">GPTQ</a><a  href="../../quantization/precision-budgets/">Precision budgets</a></details>
+<details ><summary>Retrievals <small>3</small></summary>
+<a href="../../retrieval/">Section overview</a><a  href="../../retrieval/local-agents/">Local agents</a><a  href="../../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../../retrieval/vector-indexes/">Vector indexes</a></details>
+<details ><summary>Tasks <small>52</small></summary>
+<a href="../../tasks/">Section overview</a><a  href="../../tasks/any-to-any/">Any-to-Any</a><a  href="../../tasks/audio-classification/">Audio Classification</a><a  href="../../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../../tasks/depth-estimation/">Depth Estimation</a><a  href="../../tasks/document-question-answering/">Document Question Answering</a><a  href="../../tasks/feature-extraction/">Feature Extraction</a><a  href="../../tasks/fill-mask/">Fill-Mask</a><a  href="../../tasks/graph-ml/">Graph Machine Learning</a><a  href="../../tasks/image-classification/">Image Classification</a><a  href="../../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../../tasks/image-segmentation/">Image Segmentation</a><a  href="../../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../../tasks/image-to-3d/">Image-to-3D</a><a  href="../../tasks/image-to-image/">Image-to-Image</a><a  href="../../tasks/image-to-text/">Image-to-Text</a><a  href="../../tasks/image-to-video/">Image-to-Video</a><a  href="../../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../../tasks/mask-generation/">Mask Generation</a><a  href="../../tasks/object-detection/">Object Detection</a><a  href="../../tasks/question-answering/">Question Answering</a><a  href="../../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../../tasks/robotics/">Robotics</a><a  href="../../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../../tasks/summarization/">Summarization</a><a  href="../../tasks/table-question-answering/">Table Question Answering</a><a  href="../../tasks/tabular-classification/">Tabular Classification</a><a  href="../../tasks/tabular-regression/">Tabular Regression</a><a  href="../../tasks/text-classification/">Text Classification</a><a  href="../../tasks/text-generation/">Text Generation</a><a  href="../../tasks/text-ranking/">Text Ranking</a><a  href="../../tasks/text-to-3d/">Text-to-3D</a><a  href="../../tasks/text-to-audio/">Text-to-Audio</a><a  href="../../tasks/text-to-image/">Text-to-Image</a><a  href="../../tasks/text-to-speech/">Text-to-Speech</a><a  href="../../tasks/text-to-video/">Text-to-Video</a><a  href="../../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../../tasks/token-classification/">Token Classification</a><a  href="../../tasks/translation/">Translation</a><a  href="../../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../../tasks/video-classification/">Video Classification</a><a  href="../../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../../tasks/video-to-video/">Video-to-Video</a><a  href="../../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
+<details ><summary>Trainings <small>6</small></summary>
+<a href="../../training/">Section overview</a><a  href="../../training/architecture-selection/">Architecture selection</a><a  href="../../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../../training/dataset-preparation/">Dataset preparation</a><a  href="../../training/distributed-training/">Distributed training</a><a  href="../../training/gradient-accumulation/">Gradient accumulation</a><a  href="../../training/pretraining/">Pretraining</a></details></details>
+<a href="../../models/">Model records ↗</a>
+<a href="../../archive/">Snapshot downloads ↓</a></aside>
+<main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1>Decide what to preserve under a storage budget</h1>
+<article><nav id="TableOfContents">
+  <ul>
+    <li><a href="#begin-with-four-distinct-jobs">Begin with four distinct jobs</a></li>
+    <li><a href="#compare-three-preservation-choices">Compare three preservation choices</a></li>
+    <li><a href="#walk-through-the-largest-difference">Walk through the largest difference</a></li>
+    <li><a href="#understand-what-the-file-rules-can-prove">Understand what the file rules can prove</a></li>
+    <li><a href="#reconcile-an-export-without-opening-the-site">Reconcile an export without opening the site</a></li>
+    <li><a href="#define-completion-per-capability">Define completion per capability</a></li>
+    <li><a href="#connections">Connections</a></li>
+  </ul>
+</nav><p>The highest-value archive is one you can restore. For a small team, the first decision is which capabilities must remain available on a machine you actually own. The second is which exact files and software support them. Summing every download offered by a publisher answers a different question.</p>
+<p>This plan uses recorded file sizes from all 62 inventoried repositories. The <a href="../../files/bundles.json">file-set definitions</a> are editorial selections made from the frozen inventory. They are separate from the original observations. The <a href="../../catalog/">planner</a> lets you inspect, edit and export the choices. No credentials are needed to use it. It performs no download or cloud operation.</p>
+<h2 id="begin-with-four-distinct-jobs">Begin with four distinct jobs</h2>
+<p>A small support team wants to answer a short chat request, handle a more complex document question, retrieve passages and transcribe recordings. It can keep a small chat checkpoint as a diagnostic fallback even if the larger one usually handles generation. A speech model alone will not answer questions, and a retrieval encoder alone cannot generate prose.</p>
+<table>
+  <thead>
+      <tr>
+          <th>Repository and candidate</th>
+          <th>Role</th>
+          <th style="text-align: right">Full GB</th>
+          <th style="text-align: right">Candidate GB</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><a href="../../catalog/?bundle=Qwen/Qwen2.5-0.5B-Instruct">Qwen2.5 0.5B</a></td>
+          <td>Basic response and template fixture</td>
+          <td style="text-align: right">1.000</td>
+          <td style="text-align: right">1.000</td>
+      </tr>
+      <tr>
+          <td><a href="../../catalog/?bundle=Qwen/Qwen3-4B-Instruct-2507">Qwen3 4B</a></td>
+          <td>Larger instruction baseline</td>
+          <td style="text-align: right">8.061</td>
+          <td style="text-align: right">8.061</td>
+      </tr>
+      <tr>
+          <td><a href="../../catalog/?bundle=sentence-transformers/all-MiniLM-L6-v2">MiniLM L6</a></td>
+          <td>Passage embeddings</td>
+          <td style="text-align: right">0.977</td>
+          <td style="text-align: right">0.092</td>
+      </tr>
+      <tr>
+          <td><a href="../../catalog/?bundle=openai/whisper-tiny">Whisper Tiny</a></td>
+          <td>Speech recognition</td>
+          <td style="text-align: right">0.609</td>
+          <td style="text-align: right">0.155</td>
+      </tr>
+  </tbody>
+</table>
+<p>These four P0 sets add up to <strong>9.308 decimal GB</strong> before the runtime, documents, saved index, backup copies and working space. If you only have 10 GB of free storage, this is a poor fit. A partially completed restore can require both compressed and expanded copies. Start with the smaller chat model, the encoder and speech recognition, about 1.247 GB of candidate files. Add the larger model after a restore rehearsal establishes available headroom.</p>
+<h2 id="compare-three-preservation-choices">Compare three preservation choices</h2>
+<table>
+  <thead>
+      <tr>
+          <th>Scenario</th>
+          <th style="text-align: right">Full repositories</th>
+          <th style="text-align: right">Example file sets</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Four P0 records</td>
+          <td style="text-align: right">10.646 GB</td>
+          <td style="text-align: right">9.308 GB</td>
+      </tr>
+      <tr>
+          <td>All 16 P0, P1 and P3 records</td>
+          <td style="text-align: right">157.326 GB</td>
+          <td style="text-align: right">57.353 GB</td>
+      </tr>
+      <tr>
+          <td>All 62 inventories including Review</td>
+          <td style="text-align: right">4,835.305 GB</td>
+          <td style="text-align: right">1,008.620 GB</td>
+      </tr>
+  </tbody>
+</table>
+<p>The final row includes repositories whose terms, dependencies or suitability remain unresolved. It is an accounting comparison, not a purchasing recommendation. The other 5,141 catalog records lack complete file inventories. Multiplying these averages by the catalog size would bias the estimate toward popular and deliberately selected repositories.</p>
+<p>At a 100 GB ceiling, choosing <strong>Suggest full trees</strong> produces 15 records and about 80.41 GB. Choosing <strong>Suggest file sets</strong> includes all 16 for about 57.35 GB. This change is possible because some releases include interchangeable representations. The order is editorial priority followed by ascending size within each priority. This greedy selection does not maximize measured model quality. The P0 button selects only the four starting roles. Every suggestion replaces the current selection, so export an existing plan first.</p>
+<h2 id="walk-through-the-largest-difference">Walk through the largest difference</h2>
+<p>The <a href="../../catalog/?bundle=stabilityai/stable-diffusion-xl-base-1.0">SDXL base tree</a> is about 76.913 GB. It includes multiple ways of expressing the same computation. The 13.879 GB candidate uses a component layout with both text encoders, both tokenizers, scheduler, U-Net, VAE and root metadata. It deliberately avoids alternate graph formats, single-file copies and alternate precision tensors. If your tool requires a single-file checkpoint, select that route instead and establish which configuration it expects outside the file.</p>
+<p>For <a href="../../catalog/?bundle=argmaxinc/whisperkit-coreml">WhisperKit</a>, the difference comes from choosing one compiled model family member out of a directory containing many. The selected path is specific to a platform. An archival copy intended for migration may justify retaining a second, more portable format. Record the rationale in your own decision log.</p>
+<p>For <a href="../../catalog/?bundle=mattmdjaga/segformer_b2_clothes">the clothing segmenter</a>, optimizer state matters for resuming training, while an inference copy needs the segmentation weights, label mapping and preprocessor. Removing optimizer state is appropriate only if you accept that you cannot resume from that training state.</p>
+<h2 id="understand-what-the-file-rules-can-prove">Understand what the file rules can prove</h2>
+<p>The native Safetensors recipe retains root-level tensor files, root metadata and the pooling directory where present. Indexed weight shards remain grouped. A PyTorch binary candidate includes the named binary and supporting metadata. Other recipes use explicit paths for a particular GGUF variant, projector, compiled directory, voice or component graph. Where dependencies are unclear, some records retain the full repository as a conservative comparison.</p>
+<p>The build checks that every selector matched files, that each selected path belongs to that repository and that selected bytes sum to the displayed value. It cannot infer every external dependency. The matching paths are visible even if the remote repository disappears. Read the actual license text and verify the selected code and assets on your own installation before marking a choice usable.</p>
+<h2 id="reconcile-an-export-without-opening-the-site">Reconcile an export without opening the site</h2>
+<p>Save the exported acquisition.json file. The following uses only Python&rsquo;s standard library. It deliberately separates an unmeasured repository from an empty choice. A digest count describes upstream integrity information, not successful verification on disk.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> json
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> pathlib <span style="color:#f92672">import</span> Path
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>plan <span style="color:#f92672">=</span> json<span style="color:#f92672">.</span>loads(Path(<span style="color:#e6db74">&#34;acquisition.json&#34;</span>)<span style="color:#f92672">.</span>read_text())
+</span></span><span style="display:flex;"><span>total <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> record <span style="color:#f92672">in</span> plan[<span style="color:#e6db74">&#34;models&#34;</span>]:
+</span></span><span style="display:flex;"><span>    files <span style="color:#f92672">=</span> record[<span style="color:#e6db74">&#34;files&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> files:
+</span></span><span style="display:flex;"><span>        print(record[<span style="color:#e6db74">&#34;id&#34;</span>], <span style="color:#e6db74">&#34;unknown&#34;</span> <span style="color:#66d9ef">if</span> files <span style="color:#f92672">is</span> <span style="color:#66d9ef">None</span> <span style="color:#66d9ef">else</span> <span style="color:#e6db74">&#34;empty&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>    sizes <span style="color:#f92672">=</span> [f[<span style="color:#e6db74">&#34;bytes&#34;</span>] <span style="color:#66d9ef">for</span> f <span style="color:#f92672">in</span> files]
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#66d9ef">None</span> <span style="color:#f92672">in</span> sizes:
+</span></span><span style="display:flex;"><span>        print(record[<span style="color:#e6db74">&#34;id&#34;</span>], <span style="color:#e6db74">&#34;partial inventory&#34;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>    size <span style="color:#f92672">=</span> sum(sizes)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">assert</span> size <span style="color:#f92672">==</span> record[<span style="color:#e6db74">&#34;selectedBytes&#34;</span>]
+</span></span><span style="display:flex;"><span>    missing <span style="color:#f92672">=</span> sum(<span style="color:#f92672">not</span> f<span style="color:#f92672">.</span>get(<span style="color:#e6db74">&#34;sha256&#34;</span>) <span style="color:#66d9ef">for</span> f <span style="color:#f92672">in</span> files)
+</span></span><span style="display:flex;"><span>    print(record[<span style="color:#e6db74">&#34;id&#34;</span>], size, <span style="color:#e6db74">&#34;bytes&#34;</span>, missing, <span style="color:#e6db74">&#34;unverified digests&#34;</span>)
+</span></span><span style="display:flex;"><span>    total <span style="color:#f92672">+=</span> size
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;Known selected GB&#34;</span>, total <span style="color:#f92672">/</span> <span style="color:#ae81ff">1e9</span>)
+</span></span></code></pre></div><h2 id="define-completion-per-capability">Define completion per capability</h2>
+<p>Record a pass or fail for each test below. Include the exact runtime, processor version, model revision and input fixture. Keep the unmodified plan as the proposed state and a separate manifest of the files actually restored.</p>
+<ol>
+<li><strong>Chat.</strong> Load the small model from a fresh directory. Compare the template IDs and verify that a short reply stops. Repeat with the larger model using its own template.</li>
+<li><strong>Search.</strong> Rebuild a tiny index. Check that the expected source is present in the first three results for every known question. Verify behavior on one genuinely unsupported question.</li>
+<li><strong>Speech.</strong> Decode a short recording with a known name, number and pause. Compare the reference transcript and verify that silence does not create a plausible sentence.</li>
+<li><strong>Disconnected operation.</strong> Restart the machine or use an isolated fresh environment. Run all three checks with networking unavailable. Inspect any attempted download and preserve the missing component separately if permitted.</li>
+<li><strong>Recovery.</strong> Restore the independent second copy into a new location. Recompute digests and time the full procedure, including runtime setup. A verified object store alone does not establish recovery time.</li>
+</ol>
+<h2 id="connections">Connections</h2>
+<p><a href="../../preservation/license-review/">License review</a> · <a href="../../preservation/integrity-checks/">Integrity checks</a> · <a href="../../preservation/s3-storage-classes/">Storage classes</a> · <a href="../../preservation/disaster-recovery/">Recovery targets</a></p>
+
+
+<h3>Read next</h3><a href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a> · <a href="../../practicals/">Practicals</a> · <a href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a></article>
+<footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
+<script>
+const root=document.querySelector(".brand").href;
+document.documentElement.dataset.theme=localStorage.theme||'light';
+theme.onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark';
+if(matchMedia('(max-width:800px)').matches)document.querySelector('.tree').open=false;
+new PagefindUI({element:'#search',bundlePath:root+'pagefind/',showImages:false,showSubResults:true});
+document.onkeydown=e=>{if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();document.querySelector('#search input').focus()}}
+</script></body></html>

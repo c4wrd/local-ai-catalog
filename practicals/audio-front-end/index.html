@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace a waveform into an audio model · Local AI Atlas</title>
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
+<script src="../../pagefind/pagefind-ui.js"></script></head>
+<body>
+<header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="shell">
+<aside><div id="search"></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<details class="tree" open><summary>Reference library</summary>
+
+<details ><summary>Evaluations <small>2</small></summary>
+<a href="../../evaluation/">Section overview</a><a  href="../../evaluation/benchmark-design/">Benchmark design</a><a  href="../../evaluation/regression-testing/">Regression testing</a></details>
+<details ><summary>Foundations <small>4</small></summary>
+<a href="../../foundations/">Section overview</a><a  href="../../foundations/attention/">Attention</a><a  href="../../foundations/embeddings/">Embeddings</a><a  href="../../foundations/tokenization/">Tokenization</a><a  href="../../foundations/transformers/">Transformers</a></details>
+<details ><summary>Hardwares <small>4</small></summary>
+<a href="../../hardware/">Section overview</a><a  href="../../hardware/cpu-inference/">CPU inference</a><a  href="../../hardware/gpu-selection/">GPU selection</a><a  href="../../hardware/kv-cache/">KV cache</a><a  href="../../hardware/multiple-gpus/">Multiple GPUs</a></details>
+<details ><summary>Inferences <small>7</small></summary>
+<a href="../../inference/">Section overview</a><a  href="../../inference/exllama/">ExLlama</a><a  href="../../inference/gguf/">GGUF</a><a  href="../../inference/llama.cpp/">llama.cpp</a><a  href="../../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../../inference/ollama/">Ollama</a><a  href="../../inference/transformers/">Transformers</a><a  href="../../inference/vllm/">vLLM</a></details>
+<details ><summary>Languages <small>6</small></summary>
+<a href="../../language/">Section overview</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details ><summary>Post-Trainings <small>9</small></summary>
+<a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details open><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a class="active" href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
+<details ><summary>Preservations <small>7</small></summary>
+<a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
+<details ><summary>Quantizations <small>4</small></summary>
+<a href="../../quantization/">Section overview</a><a  href="../../quantization/awq/">AWQ</a><a  href="../../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../../quantization/gptq/">GPTQ</a><a  href="../../quantization/precision-budgets/">Precision budgets</a></details>
+<details ><summary>Retrievals <small>3</small></summary>
+<a href="../../retrieval/">Section overview</a><a  href="../../retrieval/local-agents/">Local agents</a><a  href="../../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../../retrieval/vector-indexes/">Vector indexes</a></details>
+<details ><summary>Tasks <small>52</small></summary>
+<a href="../../tasks/">Section overview</a><a  href="../../tasks/any-to-any/">Any-to-Any</a><a  href="../../tasks/audio-classification/">Audio Classification</a><a  href="../../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../../tasks/depth-estimation/">Depth Estimation</a><a  href="../../tasks/document-question-answering/">Document Question Answering</a><a  href="../../tasks/feature-extraction/">Feature Extraction</a><a  href="../../tasks/fill-mask/">Fill-Mask</a><a  href="../../tasks/graph-ml/">Graph Machine Learning</a><a  href="../../tasks/image-classification/">Image Classification</a><a  href="../../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../../tasks/image-segmentation/">Image Segmentation</a><a  href="../../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../../tasks/image-to-3d/">Image-to-3D</a><a  href="../../tasks/image-to-image/">Image-to-Image</a><a  href="../../tasks/image-to-text/">Image-to-Text</a><a  href="../../tasks/image-to-video/">Image-to-Video</a><a  href="../../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../../tasks/mask-generation/">Mask Generation</a><a  href="../../tasks/object-detection/">Object Detection</a><a  href="../../tasks/question-answering/">Question Answering</a><a  href="../../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../../tasks/robotics/">Robotics</a><a  href="../../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../../tasks/summarization/">Summarization</a><a  href="../../tasks/table-question-answering/">Table Question Answering</a><a  href="../../tasks/tabular-classification/">Tabular Classification</a><a  href="../../tasks/tabular-regression/">Tabular Regression</a><a  href="../../tasks/text-classification/">Text Classification</a><a  href="../../tasks/text-generation/">Text Generation</a><a  href="../../tasks/text-ranking/">Text Ranking</a><a  href="../../tasks/text-to-3d/">Text-to-3D</a><a  href="../../tasks/text-to-audio/">Text-to-Audio</a><a  href="../../tasks/text-to-image/">Text-to-Image</a><a  href="../../tasks/text-to-speech/">Text-to-Speech</a><a  href="../../tasks/text-to-video/">Text-to-Video</a><a  href="../../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../../tasks/token-classification/">Token Classification</a><a  href="../../tasks/translation/">Translation</a><a  href="../../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../../tasks/video-classification/">Video Classification</a><a  href="../../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../../tasks/video-to-video/">Video-to-Video</a><a  href="../../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
+<details ><summary>Trainings <small>6</small></summary>
+<a href="../../training/">Section overview</a><a  href="../../training/architecture-selection/">Architecture selection</a><a  href="../../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../../training/dataset-preparation/">Dataset preparation</a><a  href="../../training/distributed-training/">Distributed training</a><a  href="../../training/gradient-accumulation/">Gradient accumulation</a><a  href="../../training/pretraining/">Pretraining</a></details></details>
+<a href="../../models/">Model records ↗</a>
+<a href="../../archive/">Snapshot downloads ↓</a></aside>
+<main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1>Trace a waveform into an audio model</h1>
+<article><nav id="TableOfContents">
+  <ul>
+    <li><a href="#generate-a-controlled-input">Generate a controlled input</a></li>
+    <li><a href="#identify-the-representation">Identify the representation</a></li>
+    <li><a href="#understand-loudness-and-clipping">Understand loudness and clipping</a></li>
+    <li><a href="#convert-time-samples-to-short-frames">Convert time samples to short frames</a></li>
+    <li><a href="#locate-a-frequency-peak">Locate a frequency peak</a></li>
+    <li><a href="#why-skipping-samples-creates-a-false-tone">Why skipping samples creates a false tone</a></li>
+    <li><a href="#transfer-the-checks-to-speech">Transfer the checks to speech</a></li>
+    <li><a href="#connections">Connections</a></li>
+  </ul>
+</nav><p>A speech recognizer can appear to have forgotten a language when the real problem is that a caller sent stereo data in place of mono or labeled 48 kHz samples as 16 kHz. This lab follows a synthetic tone through storage, framing and frequency analysis. It requires standard Python only. The signal is generated locally and never played aloud.</p>
+<h2 id="generate-a-controlled-input">Generate a controlled input</h2>
+<p>Save <a href="../../files/examples/audio_lab.py">audio_lab.py</a> and run <code>python3 audio_lab.py</code>. A one-second sinusoid at 1,000 Hz is sampled 16,000 times. A sine wave repeats once per cycle. Sixteen samples represent each cycle. The script writes a temporary WAV file, reads it back, verifies channel count and sample width and converts signed integers back into floating point.</p>
+<p>The run recorded for this edition produced the following output.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>complete frames 98
+</span></span><span style="display:flex;"><span>RMS 0.3535 dBFS -9.03
+</span></span><span style="display:flex;"><span>original peak 1000.0 Hz
+</span></span><span style="display:flex;"><span>unfiltered decimation of 6 kHz gives 2000.0 Hz
+</span></span></code></pre></div><h2 id="identify-the-representation">Identify the representation</h2>
+<p>PCM records sample values directly. In this example a channel is a sequence of signed 16-bit integers. One second occupies 16,000 × 2 = 32,000 payload bytes before container metadata. Stereo doubles that amount. Stereo PCM often alternates samples from left and right. Flattening those values into a mono sequence doubles the apparent length and mixes positions that were measured at the same instant.</p>
+<p>For ordinary stereo speech, averaging the two channels is a possible downmix. If the microphones are out of phase, averaging can partially cancel the voice. Listen to each channel where appropriate, measure levels and compare the downmix before using it in an evaluation. Never assume that a file extension specifies its channel layout.</p>
+<p>The script divides signed PCM16 values by 32,768. The minimum integer maps to −1. The maximum maps just below +1. Scaling a second time can reduce normal speech to near silence. Treat integer PCM and already normalized floating point as different input types.</p>
+<h2 id="understand-loudness-and-clipping">Understand loudness and clipping</h2>
+<p>The root mean square of a waveform is the square root of its mean squared samples. A sine wave of peak amplitude 0.5 has RMS 0.5/√2 ≈ 0.35355. Relative to a digital reference amplitude of one, 20 log10(0.35355) is approximately −9.03 dB. This is a simple RMS convention. Perceived loudness also depends on frequency, duration and listening conditions.</p>
+<p>A waveform can have a normal average level and badly clipped peaks. Count samples near the limits and inspect long plateaus. If the microphone clipped the signal before storage, reducing the file&rsquo;s amplitude will produce a quieter clipped recording. The <a href="../../tasks/text-to-audio/">clipping exercise</a> illustrates a check before export.</p>
+<h2 id="convert-time-samples-to-short-frames">Convert time samples to short frames</h2>
+<p>A 25 ms window at 16 kHz contains 400 samples. Moving the start by 10 ms advances 160 samples. Each complete frame overlaps the previous one by 240 samples. With no padding the number of frames for N samples is floor((N − 400)/160) + 1 when N is at least 400.</p>
+<p>For the one-second fixture, starts run from sample zero through sample 15,520. The 98th frame ends just before sample 15,920, leaving 80 unused samples. A processor that centers windows or pads at the boundaries can produce another count. A discrepancy at this stage changes later timestamp conversions. Save the window, hop, padding convention and sample rate alongside a reference feature shape.</p>
+<h2 id="locate-a-frequency-peak">Locate a frequency peak</h2>
+<p>The script multiplies one frame by a Hann window, lowering the influence of the two endpoints. It then computes a discrete Fourier transform directly. Each frequency bin measures alignment with a sinusoid of a particular frequency. A 400-point transform at 16 kHz has 40 Hz between bins. The 1,000 Hz tone therefore peaks at bin 25. A 1,017 Hz tone lies between bins and distributes energy across neighboring frequencies.</p>
+<p>Production code uses a fast Fourier transform rather than the nested sums in this small teaching implementation. A speech frontend often squares magnitudes to estimate power, combines bins with a bank of overlapping frequency bands spaced on a mel scale, applies a logarithm with a floor and normalizes the result. Preserving just the number of mel bands is insufficient. Frequency limits, logarithm convention, window, normalization and trimming rules all affect the numerical values.</p>
+<h2 id="why-skipping-samples-creates-a-false-tone">Why skipping samples creates a false tone</h2>
+<p>The sampling theorem requires a rate above twice the highest frequency being preserved under ideal assumptions. At 16 kHz, a 6 kHz tone fits below the 8 kHz Nyquist limit. Taking every other sample produces an 8 kHz stream whose Nyquist limit is 4 kHz. Without a low-pass filter the 6 kHz component folds to 2 kHz. The script measures this incorrect peak directly.</p>
+<p>For real resampling, choose a maintained band-limited resampler and record its settings. Merely changing the WAV header changes speed and pitch without changing the samples. Taking every nth sample without filtering changes the frequency content. Neither is a general resampling solution.</p>
+<h2 id="transfer-the-checks-to-speech">Transfer the checks to speech</h2>
+<p>Start with a permitted short utterance, five seconds of silence and a file containing a single known phrase separated by pauses. Compare decoded sample count, RMS, clipping fraction, estimated duration, frame count and the final text. A repeated phrase near chunk boundaries suggests overlap handling. A missing initial consonant after voice detection suggests onset delay or too little padding. If the feature array already differs before inference, fix preprocessing before replacing the checkpoint.</p>
+<h2 id="connections">Connections</h2>
+<p><a href="../../tasks/automatic-speech-recognition/">Transcription</a> · <a href="../../tasks/voice-activity-detection/">Voice activity detection</a> · <a href="../../tasks/audio-to-audio/">Audio enhancement</a> · <a href="../../tasks/text-to-speech/">Speech synthesis</a></p>
+
+
+<h3>Read next</h3><a href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a> · <a href="../../practicals/">Practicals</a> · <a href="../../practicals/calculators/">Seven calculations for local AI projects</a></article>
+<footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
+<script>
+const root=document.querySelector(".brand").href;
+document.documentElement.dataset.theme=localStorage.theme||'light';
+theme.onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark';
+if(matchMedia('(max-width:800px)').matches)document.querySelector('.tree').open=false;
+new PagefindUI({element:'#search',bundlePath:root+'pagefind/',showImages:false,showSubResults:true});
+document.onkeydown=e=>{if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();document.querySelector('#search input').focus()}}
+</script></body></html>
