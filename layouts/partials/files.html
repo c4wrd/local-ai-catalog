@@ -1,0 +1,10 @@
+{{ $inventory := readFile "static/files/inventory.json" | transform.Unmarshal }}
+{{ $items := index $inventory .Title }}
+<details class="help" data-pagefind-ignore>
+<summary>Inspect all {{len $items}} paths and SHA-256 values</summary>
+<p>Sizes are bytes. Files with no recorded LFS digest need a separate integrity check. Expand a path to read its hash.</p>
+{{range $items}}
+<details><summary><code>{{.path}}</code> · {{lang.FormatNumber 0 .bytes}} B</summary>
+<code>{{default "No upstream SHA-256 in this snapshot" .sha256}}</code></details>
+{{end}}
+</details>

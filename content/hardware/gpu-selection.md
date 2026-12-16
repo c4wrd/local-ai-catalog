@@ -3,6 +3,25 @@ title: "GPU selection"
 ---
 Capacity sets the largest resident workload while bandwidth and kernel support influence speed. Training requires extra state for gradients and optimizer moments.
 
+## Turn a use case into a memory budget
+
+For inference, add resident weights, active cache, temporary workspaces and other allocations on the device. For training also include saved activations, trainable gradients and optimizer state. Quantized inference support does not imply that a training kernel exists for the same device.
+
+Consider a 12 GiB GPU with 7 GiB resident weights, a measured 1.5 GiB runtime overhead and a 1 GiB allowance for display and variability. That leaves 2.5 GiB. At 128 KiB of cache per token the arithmetic upper bound is 20,480 total tokens across requests. Four equal sessions would get about 5,120 each before allocator rounding or model limits. Test the actual concurrency instead of advertising that bound.
+
+## Inspect a PyTorch installation
+
+```python
+import torch
+print(torch.__version__, torch.version.cuda, torch.version.hip)
+if torch.cuda.is_available():
+    for i in range(torch.cuda.device_count()):
+        free, total = torch.cuda.mem_get_info(i)
+        print(torch.cuda.get_device_name(i), free / 2**30, total / 2**30)
+```
+
+PyTorch ROCm builds also expose many operations through the cuda namespace. Verify a matrix multiplication and the exact intended quantization kernel on the target system. If a standard operation works but a quantized layer fails, check the extension build and supported device architecture before changing the model.
+
 ## Try it locally
 
 On an 8 GB card start with a small quantized model. At 16 or 24 GB test larger contexts or batches separately. Measure peak allocation after warmup and a full request.
@@ -11,4 +30,8 @@ On an 8 GB card start with a small quantized model. At 16 or 24 GB test larger c
 
 Driver reservations reduce usable capacity. Check NVIDIA CUDA or AMD ROCm support for the exact card and runtime before buying.
 
-[Technical reference](https://pytorch.org/docs/stable/notes/cuda.html)
+## Connections
+
+[KV cache](../../hardware/kv-cache/) · [Multiple GPUs](../../hardware/multiple-gpus/) · [QLoRA](../../post-training/qlora/)
+
+[Further reading online](https://pytorch.org/docs/stable/notes/cuda.html)

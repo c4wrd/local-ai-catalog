@@ -3,6 +3,18 @@ title: "GPTQ"
 ---
 GPTQ quantizes weights using calibration activations to estimate the effect of rounding. It compensates for some errors through remaining weights.
 
+## Why nearest rounding can be suboptimal
+
+Consider one output row W and a calibration matrix X containing observed inputs as columns. The layer aims to keep WX close to its quantized counterpart QX. The quantity to reduce is the sum of squared output differences over those inputs. Two weights that multiply highly correlated features can partially compensate for one another's rounding errors.
+
+For example, a two-weight row (0.46, 0.46) applied to input (1, 1) gives 0.92. On an illustrative integer grid independent rounding gives (0, 0). If the first coordinate is fixed at zero, shifting the remaining weight toward 0.92 and rounding to one gives output 1. This works for correlated features but would behave differently on (1, −1). Representative inputs determine whether compensation helps.
+
+## Read conversion settings
+
+GPTQ uses approximate second-order information derived from calibration activations. Damping stabilizes computations when the activation matrix is poorly conditioned. Group size controls scale sharing. Activation ordering can change which columns are quantized first and what the loader must support.
+
+Save the bit width, group size, ordering, calibration data description, source revision and packing implementation. Compare held-out loss and downstream errors with a dense reference. A loader accepting a file extension alone is insufficient evidence of compatibility with its packing scheme.
+
 ## Try it locally
 
 Use a representative calibration set. Compare group sizes 64 and 128 under the same kernel and record validation loss and tokens per second.
@@ -11,4 +23,8 @@ Use a representative calibration set. Compare group sizes 64 and 128 under the s
 
 A calibration corpus dominated by prose can miss code-related activation patterns. Evaluate the actual deployment mix.
 
-[Technical reference](https://huggingface.co/docs/transformers/en/quantization/overview)
+## Connections
+
+[AWQ](../../quantization/awq/) · [Precision budgets](../../quantization/precision-budgets/)
+
+[Further reading online](https://huggingface.co/docs/transformers/en/quantization/overview)

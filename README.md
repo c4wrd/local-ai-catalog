@@ -16,7 +16,7 @@ Use Linux x86-64 with Python 3.11+, Node 22+, npm, curl, tar, zip, GNU Make and 
 - `make archive` creates dist/atlas.zip, dist/source.zip and SHA256SUMS. Keep both archives and verify with `sha256sum -c SHA256SUMS`. The site zip includes the data exports. The source zip contains original compressed API responses.
 - To repeat browser checks, serve a directory containing a local-ai-catalog symlink to public/ on 127.0.0.1 port 8011 and run `python3 scripts/browser.py` with Playwright and system Chromium installed.
 
-For GitHub Pages, choose GitHub Actions as the Pages source. The Atlas workflow validates pushes and pull requests. Only a manual workflow run deploys. No AWS credentials or Hub token are used.
+The Atlas workflow validates source pushes and pull requests. See the branch-based publishing notes below. No AWS credentials or Hub token are used.
 
 ## Edition policy
 
@@ -29,3 +29,9 @@ To edit content, use content/ for original Markdown, scripts/tasks.txt for task 
 ## Storage planning
 
 The five budgets are ceilings. Small curated collections may be identical at higher budgets. The planner starts from whole repositories including alternative formats. Expand a selection to omit files, preserving required shards and support assets. A subset is not checked for completeness. Size totals count each selected path separately. Review terms, external dependencies, access and SHA-256 coverage before acting on an export. No download or S3 operation is performed. All selection state lasts until navigation or reload.
+
+## Knowledge base revision
+
+Start with the standalone bigram lab at /start/, then use /glossary/ or /troubleshooting/ for quick lookup. The 184 original routes are accounted for in [the editorial review](review/pages.md). The frozen dataset is unchanged. Source materials for the expanded task pages are in scripts/task-labs.tsv and scripts/reference.py. Section introductions and recommended sequences live in data/paths.json. Model file details and example scripts are embedded in the built pages.
+
+Use Python 3.11+ for validation. The browser test checks the rendered routes at mobile width with external network requests blocked. For a clean offline build after setup, keep the Hugo binary and installed Pagefind packages. The published deployment uses the root of the gh-pages branch. The original workflow's manual Pages job assumes a GitHub Actions publishing source, so publishing to the current branch-based configuration requires updating gh-pages with the contents of public/ and a .nojekyll marker.

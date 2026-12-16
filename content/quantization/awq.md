@@ -3,6 +3,18 @@ title: "AWQ"
 ---
 Activation-aware quantization rescales channels to protect weights associated with salient activations. Efficient inference depends on matching packed kernels.
 
+## Why activation magnitude matters
+
+A linear output is a sum of products. The error introduced by rounding a weight is multiplied by the corresponding input activation. If two weight errors both equal 0.02 but the activations are 1 and 50, their contributions to output error are 0.02 and 1. A channel with frequent large activations may merit extra protection.
+
+Before rounding, multiply a weight column by a positive factor and divide its input channel by the same factor. In exact arithmetic their product is unchanged. After grouped quantization the rounding pattern changes. A calibration search chooses scales that reduce output distortion while retaining a regular packed representation.
+
+## Design a calibration check
+
+Collect a short mix of prompt types that resembles deployment, including long documents and rare symbols if they matter. Keep a separate evaluation set. Compare the same layer outputs or final logits on held-out inputs before measuring end-to-end answer quality. Avoid selecting calibration samples from the final test set.
+
+A quality drop isolated to code may justify different examples for the calibration pass. A general speed regression despite good accuracy points instead toward kernel dispatch, unsupported group size or unpacking overhead. Preserve the backend version and packing configuration with the artifact.
+
 ## Try it locally
 
 Compare a four-bit checkpoint to its higher precision parent using deterministic prompts, peak memory and prefill timings.
@@ -11,4 +23,8 @@ Compare a four-bit checkpoint to its higher precision parent using deterministic
 
 A loader may unpack into a larger dtype. Measure resident memory and verify the selected backend.
 
-[Technical reference](https://huggingface.co/docs/transformers/en/quantization/overview)
+## Connections
+
+[GPTQ](../../quantization/gptq/) · [Regression testing](../../evaluation/regression-testing/)
+
+[Further reading online](https://huggingface.co/docs/transformers/en/quantization/overview)

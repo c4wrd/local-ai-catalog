@@ -8,10 +8,11 @@
 <header><a class="brand" href="{{ "" | relURL }}"><b>✳</b> Local AI Atlas</a><nav>{{range slice "library" "tasks" "catalog" "examples"}}<a href="{{ printf "%s/" . | relURL }}">{{title .}}</a>{{end}}</nav><button id="theme" aria-label="Toggle theme">◐</button></header>
 <div class="shell">
 <aside><div id="search"></div>
+<div class="quick"><a href="{{ "start/" | relURL }}">First offline lab</a><a href="{{ "glossary/" | relURL }}">Glossary</a><a href="{{ "troubleshooting/" | relURL }}">Troubleshooting</a></div>
 <details class="tree" open><summary>Reference library</summary>
 {{range .Site.Sections.ByTitle}}{{if ne .Section "models"}}
 <details {{if eq $.Section .Section}}open{{end}}><summary>{{.Title}} <small>{{len .Pages}}</small></summary>
-{{range .Pages.ByTitle}}<a {{if eq $.RelPermalink .RelPermalink}}class="active"{{end}} href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</details>{{end}}{{end}}</details>
+<a href="{{.RelPermalink}}">Section overview</a>{{range .Pages.ByTitle}}<a {{if eq $.RelPermalink .RelPermalink}}class="active"{{end}} href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</details>{{end}}{{end}}</details>
 <a href="{{ "models/" | relURL }}">Model records ↗</a>
 <a href="{{ "archive/" | relURL }}">Snapshot downloads ↓</a></aside>
 <main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>

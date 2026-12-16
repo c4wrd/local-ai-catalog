@@ -9,3 +9,4 @@ content/tasks/
 content/models/
 static/files/
 __pycache__/
+examples/.venv/

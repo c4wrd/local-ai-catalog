@@ -303,3 +303,23 @@ code {
     width: 39%;
   }
 }
+article table { display:block; overflow-x:auto; margin:1.5em 0; }
+article th,article td { min-width:95px; vertical-align:top; overflow-wrap:normal; }
+article td:nth-child(2) { min-width:150px; }
+article h2,article h3 { scroll-margin-top:18px; }
+article h3 { margin-top:1.8em; }
+article li { margin:.45em 0; }
+article pre { line-height:1.5; }
+article code { overflow-wrap:anywhere; }
+.quick { padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:12px; }
+.help { background:var(--wash); padding:8px; }
+@media(max-width:800px) {
+ .quick { display:flex; flex-wrap:wrap; gap:4px; }
+ .quick a { font-size:13px; }
+ article { font-size:17px; }
+}
+.help + .help { margin-top:6px; }
+.help details { border-top:1px solid var(--line); }
+.help summary { font-weight:600; }
+.help pre { background:var(--bg); }
+#TableOfContents a { display:inline-block; padding:4px 0; }

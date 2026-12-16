@@ -1,5 +1,6 @@
 {{define "main"}}<h1>{{.Title}}</h1>
-{{if eq .Layout "explorer"}}{{partial "explorer.html" .}}
-{{else if eq .Layout "library"}}{{range .Site.Sections.ByTitle}}{{if ne .Section "models"}}<h2>{{.Title}}</h2><div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}{{end}}
+{{if eq .Layout "explorer"}}<details class="help"><summary>How to filter, compare and export</summary><article>{{.Content}}</article></details>{{partial "explorer.html" .}}
+{{else if eq .Layout "library"}}{{.Content}}{{range .Site.Sections.ByTitle}}{{if ne .Section "models"}}<h2><a href="{{.RelPermalink}}">{{(index (index .Site.Data.paths .Section) 0)}}</a></h2><div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}{{end}}
 {{else}}<article>{{.TableOfContents}}{{.Content}}
+{{if eq .Section "models"}}{{partial "files.html" .}}{{else if eq .File.BaseFileName "examples"}}{{partial "scripts.html" .}}{{end}}
 {{if .Section}}<h3>Read next</h3>{{with .PrevInSection}}<a href="{{.RelPermalink}}">{{.Title}}</a> · {{end}}{{with .CurrentSection}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}{{with .NextInSection}} · <a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}{{end}}</article>{{end}}{{end}}

@@ -10,7 +10,7 @@ pip install -r requirements.txt
 export HF_HUB_OFFLINE=1
 ```
 
-Only the first exercise runs without weights. For the others, supply local directories with the full native Transformers or Diffusers checkpoint, tokenizer and processor. Find the [inventory](../catalog/) by repository ID and check its revision. If loading reports a missing configuration, verify your path contains config.json or model_index.json directly. Examples use small inputs for instruction, with no quality guarantee.
+Of the numbered exercises, only the first runs without pretrained weights. For a package-free alternative see the [first offline lab](../start/). For the others, supply local directories with the full native Transformers or Diffusers checkpoint, tokenizer and processor. Find the [inventory](../catalog/) by repository ID and check its revision. If loading reports a missing configuration, verify your path contains config.json or model_index.json directly. Examples use small inputs for instruction, with no quality guarantee.
 
 ## 1 · Train a decoder
 
@@ -63,3 +63,15 @@ Record a short sentence in voice.wav, mono 16 kHz signed PCM16. Run `python run.
 ## 13 · Visual question answering
 
 Run `python run.py vision /models/smolvlm` with HuggingFaceTB/SmolVLM-256M-Instruct. The script draws a red square in memory and asks its color. Change the fill and check if the reply changes. If the processor rejects images, check for the matching processor configuration.
+
+## Start without external packages
+
+The [count-based model](../start/) trains and evaluates from five sentences in a standalone Python file. It is a useful first exercise when the full ML stack is unavailable. For storage exercises, the [file verifier](../preservation/integrity-checks/) also uses only Python's standard library.
+
+## Which results have been checked?
+
+The count model and tiny neural decoder ran on CPU. A randomly initialized miniature local checkpoint exercised the SFT, LoRA, DPO, chat, API, evaluation, CPU quantization and retrieval code paths. This verifies execution mechanics only. The toy checkpoint does not answer real questions. QLoRA and the image, audio and vision exercises require separate validation with their intended runtimes and assets.
+
+Keep a new directory for each run. Record the command, Python version, checkpoint revision, output directory and actual response. To repeat a run on a disconnected machine, first [preserve the dependency bundle](../preservation/dependency-preservation/). If an example fails, locate the [first unsuccessful stage](../troubleshooting/) before changing versions.
+
+For a second standard-library exercise, [calculate a supervised update and three DPO steps](../workshop/#a-complete-update-with-no-third-party-packages). The script includes a numerical assertion that checks the merged projection.

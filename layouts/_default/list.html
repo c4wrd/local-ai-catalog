@@ -1,3 +1,20 @@
-{{define "main"}}<h1>{{.Title}}</h1>
-{{if eq .Section "tasks"}}{{range .Pages.GroupByParam "group"}}<h2>{{upper .Key}}</h2><div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}
-{{else}}<div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}{{end}}
+{{define "main"}}
+{{ $path := index .Site.Data.paths .Section }}
+<h1>{{index $path 0}}</h1>
+<article><p>{{index $path 1}}</p></article>
+{{if eq .Section "tasks"}}
+{{ $names := dict "cv" "Computer vision" "nlp" "Natural language processing" "multimodal" "Multimodal" "audio" "Audio" "tabular" "Tabular and time series" "rl" "Reinforcement learning and robotics" "other" "Other tasks" }}
+{{range .Pages.GroupByParam "group"}}<h2>{{index $names .Key}}</h2>
+<div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}</a>{{end}}</div>{{end}}
+{{else if eq .Section "models"}}
+<p><a href="../catalog/">Compare the catalog</a> · <a href="../archive/">Priority definitions</a></p>
+{{range .Pages.GroupByParam "priority"}}<h2>{{.Key}} · {{len .Pages}}</h2><div class="grid">{{range .Pages.ByTitle}}<a href="{{.RelPermalink}}">{{.Title}}<br><small>{{.Params.task}}</small></a>{{end}}</div>{{end}}
+{{else}}
+<h2>Suggested sequence</h2>
+{{range $i,$slug := split (index $path 2) " "}}
+{{with $.Site.GetPage (printf "/%s/%s" $.Section $slug)}}
+<a class="row" href="{{.RelPermalink}}"><small>{{printf "%02d" (add $i 1)}}</small><div><strong>{{.Title}}</strong><br>{{.Plain | truncate 165}}</div>↗</a>
+{{else}}{{errorf "Missing lesson %s" $slug}}{{end}}
+{{end}}
+{{end}}
+{{end}}

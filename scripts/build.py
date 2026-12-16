@@ -1,4 +1,5 @@
 from pathlib import Path
+from reference import artifact_reference, task_reference, labs
 import json, gzip, hashlib, csv, sqlite3, shutil, re
 
 root = Path("snapshots/2026-12-16")
@@ -27,7 +28,7 @@ notes = {
         l.split("|") for l in Path("scripts/tasks.txt").read_text().splitlines()
     )
 }
-assert tasks.keys() == notes.keys()
+assert tasks.keys() == notes.keys() == labs.keys()
 
 
 def save(name, obj):
@@ -85,7 +86,7 @@ def add(m, t, rank=None):
     return r
 
 
-def detail(m, t, p, note):
+def detail(m, t, p, note, leader=True):
     r = add(m, t)
     assert r["revision"] == m["sha"]
     id = r["id"]
@@ -108,12 +109,15 @@ def detail(m, t, p, note):
     url = f"https://huggingface.co/{id}/tree/{m['sha']}"
     Path("content/models", slug + ".md").write_text(f"""---
 title: "{id}"
+priority: {p}
+task: {t}
 ---
 **{p}** · {r["library"]} · {r["license"]} · {r["access"]}
 
 {note}
 
-## Local check
+{artifact_reference(m, fs, t, leader)}
+## Test for a compatible pipeline
 
 {notes[t][1]}
 
@@ -177,6 +181,7 @@ group: {x["subType"]}
 
 {b}
 
+{task_reference(t, tasks, ms)}
 ## Implementation references
 
 Hub task libraries · {libraries}
@@ -191,7 +196,7 @@ Ranked by downloads. Verify the model card before relying on a task label. [Hub 
 """)
 for l in Path("scripts/picks.tsv").read_text().splitlines():
     id, t, p, n = l.split("|")
-    detail(read("extra-" + id.replace("/", "_")), t, p, n)
+    detail(read("extra-" + id.replace("/", "_")), t, p, n, leader=False)
 data = list(rows.values())
 save("models.json", data)
 save("inventory.json", files)

@@ -15,8 +15,9 @@ serve: build
 	python3 -m http.server 8000 --bind 127.0.0.1 -d public
 validate: build
 	python3 scripts/check.py
+	python3 scripts/test_offline.py
 archive: validate
 	mkdir -p dist
-	cd public && zip -qr ../dist/atlas.zip .
-	zip -qr dist/source.zip content layouts static examples scripts snapshots .github .npmrc .gitignore hugo.toml Makefile package*.json README.md -x 'content/models/*' 'content/tasks/*' 'static/files/*' '*__pycache__*'
+	cd public && zip -qr -FS ../dist/atlas.zip .
+	zip -qr -FS dist/source.zip data review content layouts static examples scripts snapshots .github .npmrc .gitignore hugo.toml Makefile package*.json README.md -x 'content/models/*' 'content/tasks/*' 'static/files/*' '*__pycache__*'
 	cd dist && sha256sum *.zip > SHA256SUMS

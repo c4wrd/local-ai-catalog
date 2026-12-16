@@ -42,3 +42,20 @@ for m in rows:
 for path in Path("examples").glob("*.py"):
     ast.parse(path.read_text())
 print("Links, metadata, file totals, example syntax and coverage OK")
+
+import re
+
+for page in root.rglob("index.html"):
+    html = page.read_text()
+    assert set(re.findall('href="#(.*?)"', html)) <= set(
+        re.findall('id="(.*?)"', html)
+    ), page
+    relative = page.relative_to(root)
+    if len(relative.parts) == 3:
+        if relative.parts[0] == "models":
+            assert "Integrity coverage" in html and "paths and SHA-256" in html, page
+        elif relative.parts[0] == "tasks":
+            assert "Worked scoring example" in html and "Troubleshooting" in html, page
+        else:
+            assert "Connections" in html, page
+print("Reference sections and contents links OK")

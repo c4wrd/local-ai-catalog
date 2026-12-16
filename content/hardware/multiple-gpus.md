@@ -3,6 +3,18 @@ title: "Multiple GPUs"
 ---
 Layer placement transfers activations between devices. Tensor parallelism splits individual operations and synchronizes more frequently.
 
+## Map the bottleneck before splitting
+
+If a model already fits on one GPU, two independent replicas can serve separate queues without exchanging activations. This improves aggregate capacity but leaves one request's latency largely unchanged. If a model exceeds one card, splitting contiguous layers reduces the number of boundaries crossed. Tensor parallelism divides work within a layer and typically requires frequent collective communication.
+
+Suppose an activation has shape (1, 2048, 4096) in BF16. A full prompt crossing a layer boundary transfers 16 MiB. During decode the same boundary transfers about 8 KiB per token. Small transfers can be dominated by synchronization latency even when their byte count looks insignificant.
+
+## Plan for asymmetry
+
+For a 24 GiB card and a 12 GiB card, subtract runtime overhead and expected cache on each separately. If those costs are 4 and 3 GiB, the usable weight budgets are 20 and 9 GiB. A 26 GiB model may fit a 18/8 split but fail a 13/13 split. Check whether the engine supports unequal placement and whether embeddings or the output head must stay on a specific device.
+
+Measure prompt latency, decode latency and requests per minute. If utilization alternates between cards, a serial layer split may be functioning correctly even though both cards are rarely busy at once.
+
 ## Try it locally
 
 Benchmark the same model on one device and two devices where possible. Track interconnect traffic, first-token delay and batch throughput.
@@ -11,4 +23,8 @@ Benchmark the same model on one device and two devices where possible. Track int
 
 Two cards do not form a transparent contiguous memory pool. Budget cache and temporary space on each rank.
 
-[Technical reference](https://pytorch.org/docs/stable/notes/cuda.html)
+## Connections
+
+[Distributed training](../../training/distributed-training/) · [vLLM](../../inference/vllm/)
+
+[Further reading online](https://pytorch.org/docs/stable/notes/cuda.html)
