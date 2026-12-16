@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a base checkpoint to a tested adapter · Local AI Atlas</title>
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../atlas.css">
+<script src="../pagefind/pagefind-ui.js"></script></head>
+<body>
+<header><a class="brand" href="../"><b>✳</b> Local AI Atlas</a><nav><a href="../library/">Library</a><a href="../tasks/">Tasks</a><a href="../catalog/">Catalog</a><a href="../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="shell">
+<aside><div id="search"></div>
+<details class="tree" open><summary>Reference library</summary>
+
+<details ><summary>Evaluations <small>2</small></summary>
+<a  href="../evaluation/benchmark-design/">Benchmark design</a><a  href="../evaluation/regression-testing/">Regression testing</a></details>
+<details ><summary>Foundations <small>4</small></summary>
+<a  href="../foundations/attention/">Attention</a><a  href="../foundations/embeddings/">Embeddings</a><a  href="../foundations/tokenization/">Tokenization</a><a  href="../foundations/transformers/">Transformers</a></details>
+<details ><summary>Hardwares <small>4</small></summary>
+<a  href="../hardware/cpu-inference/">CPU inference</a><a  href="../hardware/gpu-selection/">GPU selection</a><a  href="../hardware/kv-cache/">KV cache</a><a  href="../hardware/multiple-gpus/">Multiple GPUs</a></details>
+<details ><summary>Inferences <small>7</small></summary>
+<a  href="../inference/exllama/">ExLlama</a><a  href="../inference/gguf/">GGUF</a><a  href="../inference/llama.cpp/">llama.cpp</a><a  href="../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../inference/ollama/">Ollama</a><a  href="../inference/transformers/">Transformers</a><a  href="../inference/vllm/">vLLM</a></details>
+<details ><summary>Languages <small>6</small></summary>
+<a  href="../language/base-and-chat-models/">Base and chat models</a><a  href="../language/coding-models/">Coding models</a><a  href="../language/context-windows/">Context windows</a><a  href="../language/model-families/">Model families</a><a  href="../language/multilingual-models/">Multilingual models</a><a  href="../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details ><summary>Post-Trainings <small>9</small></summary>
+<a  href="../post-training/adapter-merging/">Adapter merging</a><a  href="../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../post-training/distillation/">Distillation</a><a  href="../post-training/lora/">LoRA</a><a  href="../post-training/policy-optimization/">Policy optimization</a><a  href="../post-training/preference-datasets/">Preference datasets</a><a  href="../post-training/qlora/">QLoRA</a><a  href="../post-training/sample-packing/">Sample packing</a><a  href="../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Preservations <small>7</small></summary>
+<a  href="../preservation/dependency-preservation/">Dependency preservation</a><a  href="../preservation/disaster-recovery/">Disaster recovery</a><a  href="../preservation/integrity-checks/">Integrity checks</a><a  href="../preservation/license-review/">License review</a><a  href="../preservation/private-buckets/">Private buckets</a><a  href="../preservation/repository-snapshots/">Repository snapshots</a><a  href="../preservation/s3-storage-classes/">S3 storage classes</a></details>
+<details ><summary>Quantizations <small>4</small></summary>
+<a  href="../quantization/awq/">AWQ</a><a  href="../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../quantization/gptq/">GPTQ</a><a  href="../quantization/precision-budgets/">Precision budgets</a></details>
+<details ><summary>Retrievals <small>3</small></summary>
+<a  href="../retrieval/local-agents/">Local agents</a><a  href="../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../retrieval/vector-indexes/">Vector indexes</a></details>
+<details ><summary>Tasks <small>52</small></summary>
+<a  href="../tasks/any-to-any/">Any-to-Any</a><a  href="../tasks/audio-classification/">Audio Classification</a><a  href="../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../tasks/depth-estimation/">Depth Estimation</a><a  href="../tasks/document-question-answering/">Document Question Answering</a><a  href="../tasks/feature-extraction/">Feature Extraction</a><a  href="../tasks/fill-mask/">Fill-Mask</a><a  href="../tasks/graph-ml/">Graph Machine Learning</a><a  href="../tasks/image-classification/">Image Classification</a><a  href="../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../tasks/image-segmentation/">Image Segmentation</a><a  href="../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../tasks/image-to-3d/">Image-to-3D</a><a  href="../tasks/image-to-image/">Image-to-Image</a><a  href="../tasks/image-to-text/">Image-to-Text</a><a  href="../tasks/image-to-video/">Image-to-Video</a><a  href="../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../tasks/mask-generation/">Mask Generation</a><a  href="../tasks/object-detection/">Object Detection</a><a  href="../tasks/question-answering/">Question Answering</a><a  href="../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../tasks/robotics/">Robotics</a><a  href="../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../tasks/summarization/">Summarization</a><a  href="../tasks/table-question-answering/">Table Question Answering</a><a  href="../tasks/tabular-classification/">Tabular Classification</a><a  href="../tasks/tabular-regression/">Tabular Regression</a><a  href="../tasks/text-classification/">Text Classification</a><a  href="../tasks/text-generation/">Text Generation</a><a  href="../tasks/text-ranking/">Text Ranking</a><a  href="../tasks/text-to-3d/">Text-to-3D</a><a  href="../tasks/text-to-audio/">Text-to-Audio</a><a  href="../tasks/text-to-image/">Text-to-Image</a><a  href="../tasks/text-to-speech/">Text-to-Speech</a><a  href="../tasks/text-to-video/">Text-to-Video</a><a  href="../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../tasks/token-classification/">Token Classification</a><a  href="../tasks/translation/">Translation</a><a  href="../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../tasks/video-classification/">Video Classification</a><a  href="../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../tasks/video-to-video/">Video-to-Video</a><a  href="../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
+<details ><summary>Trainings <small>6</small></summary>
+<a  href="../training/architecture-selection/">Architecture selection</a><a  href="../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../training/dataset-preparation/">Dataset preparation</a><a  href="../training/distributed-training/">Distributed training</a><a  href="../training/gradient-accumulation/">Gradient accumulation</a><a  href="../training/pretraining/">Pretraining</a></details></details>
+<a href="../models/">Model records ↗</a>
+<a href="../archive/">Snapshot downloads ↓</a></aside>
+<main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1>From a base checkpoint to a tested adapter</h1>
+<article><nav id="TableOfContents">
+  <ul>
+    <li><a href="#define-success-before-training">Define success before training</a></li>
+    <li><a href="#build-a-baseline">Build a baseline</a></li>
+    <li><a href="#train-a-small-adapter">Train a small adapter</a></li>
+    <li><a href="#diagnose-changes">Diagnose changes</a></li>
+    <li><a href="#preserve-the-result">Preserve the result</a></li>
+  </ul>
+</nav><p>This lab teaches a language model to return a short category for a support request. It uses fictional examples so the full data path can run locally. Start with the <a href="../files/examples/train.py">training script</a>, a small base checkpoint and the <a href="../examples/">example environment</a>.</p>
+<h2 id="define-success-before-training">Define success before training</h2>
+<p>Use three exact answers, Billing, Access and Other. Treat extra words as a format error. Keep a table with one row per example containing its source group, text, target and split. A training row might be “My invoice shows the same charge twice” → Billing. Put paraphrases of this request in the same split.</p>
+<p>Reserve distinct situations for evaluation. Try “I changed phones and cannot sign in” → Access, “Where is my receipt?” → Billing and “Do you have weekend hours?” → Other. Include ambiguous questions and decide in advance how to score them. Three cases can expose a broken pipeline, but they cannot establish production quality.</p>
+<h2 id="build-a-baseline">Build a baseline</h2>
+<p>Use the same prefix for base and adapter. Copy the following function into train.py after loading the tokenizer and model. Call it before and after the optimizer step. For this experiment, keep the plain Question and Answer format already used by the training script.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#a6e22e">@torch.inference_mode</span>()
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">classify</span>(question):
+</span></span><span style="display:flex;"><span>    prompt <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Question: &#34;</span> <span style="color:#f92672">+</span> question <span style="color:#f92672">+</span> <span style="color:#e6db74">&#34;</span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">Answer:&#34;</span>
+</span></span><span style="display:flex;"><span>    ids <span style="color:#f92672">=</span> tok<span style="color:#f92672">.</span>encode(prompt, add_special_tokens<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>,
+</span></span><span style="display:flex;"><span>                     return_tensors<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;pt&#34;</span>)<span style="color:#f92672">.</span>to(model<span style="color:#f92672">.</span>device)
+</span></span><span style="display:flex;"><span>    result <span style="color:#f92672">=</span> model<span style="color:#f92672">.</span>generate(
+</span></span><span style="display:flex;"><span>        ids, attention_mask<span style="color:#f92672">=</span>torch<span style="color:#f92672">.</span>ones_like(ids), max_new_tokens<span style="color:#f92672">=</span><span style="color:#ae81ff">8</span>,
+</span></span><span style="display:flex;"><span>        do_sample<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, pad_token_id<span style="color:#f92672">=</span>tok<span style="color:#f92672">.</span>eos_token_id
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> tok<span style="color:#f92672">.</span>decode(result[<span style="color:#ae81ff">0</span>, ids<span style="color:#f92672">.</span>shape[<span style="color:#ae81ff">1</span>]:],
+</span></span><span style="display:flex;"><span>                      skip_special_tokens<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)<span style="color:#f92672">.</span>strip()
+</span></span></code></pre></div><p>A base model may continue writing the conversation. Count this as a failure even when the right word appears somewhere. Record raw predictions to separate formatting changes from category changes.</p>
+<h2 id="train-a-small-adapter">Train a small adapter</h2>
+<p>Replace the pairs list with tuples of question, desired answer and plausible wrong answer. Start with these examples and add independently written cases for each class.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span>pairs <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;My invoice shows the same charge twice&#34;</span>, <span style="color:#e6db74">&#34;Billing&#34;</span>, <span style="color:#e6db74">&#34;Access&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;The reset link expired&#34;</span>, <span style="color:#e6db74">&#34;Access&#34;</span>, <span style="color:#e6db74">&#34;Other&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;Can I change the display language?&#34;</span>, <span style="color:#e6db74">&#34;Other&#34;</span>, <span style="color:#e6db74">&#34;Billing&#34;</span>),
+</span></span><span style="display:flex;"><span>]
+</span></span></code></pre></div><p>Run the LoRA mode. The script accumulates one update across all pairs. To repeat it, wrap the example loop and optimizer step together in an epoch loop. Clear gradients at the start of each epoch with <code>opt.zero_grad(set_to_none=True)</code>. Log the mean training loss and check the held-out cases after each epoch. Select the earliest checkpoint that meets the validation target. Keep a separate untouched set for the final comparison.</p>
+<h2 id="diagnose-changes">Diagnose changes</h2>
+<table>
+  <thead>
+      <tr>
+          <th>Observation</th>
+          <th>Next check</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>No improvement even on training rows</td>
+          <td>Decode the supervised tokens and inspect adapter gradients.</td>
+      </tr>
+      <tr>
+          <td>Right label followed by a paragraph</td>
+          <td>Verify the end token contributes to loss and generation stops on that ID.</td>
+      </tr>
+      <tr>
+          <td>Every answer becomes Billing</td>
+          <td>Compare class counts and check whether token lengths weight the loss unevenly.</td>
+      </tr>
+      <tr>
+          <td>Good training accuracy, poor validation</td>
+          <td>Look for repeated phrasing and add examples from new situations.</td>
+      </tr>
+      <tr>
+          <td>New deployment gives different answers</td>
+          <td>Compare token IDs, base revision, adapter configuration and precision.</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="preserve-the-result">Preserve the result</h2>
+<p>Record the full base commit, adapter directory, tokenizer, environment, dataset hashes, random seed and validation outputs. Reload the unmodified base and attach the adapter using <code>PeftModel.from_pretrained(base, &quot;output-lora&quot;)</code>. Use evaluation mode. Run the same fixed prompts before deleting any training environment.</p>
+<p>If the supervised model knows the categories but prefers verbose answers, create <a href="../post-training/preference-datasets/">preference pairs</a> contrasting a clean label with an otherwise correct verbose response. For a second training stage, use a fixed copy of the supervised policy as reference. The standalone <a href="../post-training/direct-preference-optimization/">DPO exercise</a> instead starts from the original base, so it cannot be used unchanged for that second stage.</p>
+
+</article>
+<footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
+<script>
+const root=document.querySelector(".brand").href;
+document.documentElement.dataset.theme=localStorage.theme||'light';
+theme.onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark';
+if(matchMedia('(max-width:800px)').matches)document.querySelector('.tree').open=false;
+new PagefindUI({element:'#search',bundlePath:root+'pagefind/',showImages:false,showSubResults:true});
+document.onkeydown=e=>{if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();document.querySelector('#search input').focus()}}
+</script></body></html>

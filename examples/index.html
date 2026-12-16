@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local experiments · Local AI Atlas</title>
+<link rel="stylesheet" href="../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../atlas.css">
+<script src="../pagefind/pagefind-ui.js"></script></head>
+<body>
+<header><a class="brand" href="../"><b>✳</b> Local AI Atlas</a><nav><a href="../library/">Library</a><a href="../tasks/">Tasks</a><a href="../catalog/">Catalog</a><a href="../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="shell">
+<aside><div id="search"></div>
+<details class="tree" open><summary>Reference library</summary>
+
+<details ><summary>Evaluations <small>2</small></summary>
+<a  href="../evaluation/benchmark-design/">Benchmark design</a><a  href="../evaluation/regression-testing/">Regression testing</a></details>
+<details ><summary>Foundations <small>4</small></summary>
+<a  href="../foundations/attention/">Attention</a><a  href="../foundations/embeddings/">Embeddings</a><a  href="../foundations/tokenization/">Tokenization</a><a  href="../foundations/transformers/">Transformers</a></details>
+<details ><summary>Hardwares <small>4</small></summary>
+<a  href="../hardware/cpu-inference/">CPU inference</a><a  href="../hardware/gpu-selection/">GPU selection</a><a  href="../hardware/kv-cache/">KV cache</a><a  href="../hardware/multiple-gpus/">Multiple GPUs</a></details>
+<details ><summary>Inferences <small>7</small></summary>
+<a  href="../inference/exllama/">ExLlama</a><a  href="../inference/gguf/">GGUF</a><a  href="../inference/llama.cpp/">llama.cpp</a><a  href="../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../inference/ollama/">Ollama</a><a  href="../inference/transformers/">Transformers</a><a  href="../inference/vllm/">vLLM</a></details>
+<details ><summary>Languages <small>6</small></summary>
+<a  href="../language/base-and-chat-models/">Base and chat models</a><a  href="../language/coding-models/">Coding models</a><a  href="../language/context-windows/">Context windows</a><a  href="../language/model-families/">Model families</a><a  href="../language/multilingual-models/">Multilingual models</a><a  href="../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details ><summary>Post-Trainings <small>9</small></summary>
+<a  href="../post-training/adapter-merging/">Adapter merging</a><a  href="../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../post-training/distillation/">Distillation</a><a  href="../post-training/lora/">LoRA</a><a  href="../post-training/policy-optimization/">Policy optimization</a><a  href="../post-training/preference-datasets/">Preference datasets</a><a  href="../post-training/qlora/">QLoRA</a><a  href="../post-training/sample-packing/">Sample packing</a><a  href="../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Preservations <small>7</small></summary>
+<a  href="../preservation/dependency-preservation/">Dependency preservation</a><a  href="../preservation/disaster-recovery/">Disaster recovery</a><a  href="../preservation/integrity-checks/">Integrity checks</a><a  href="../preservation/license-review/">License review</a><a  href="../preservation/private-buckets/">Private buckets</a><a  href="../preservation/repository-snapshots/">Repository snapshots</a><a  href="../preservation/s3-storage-classes/">S3 storage classes</a></details>
+<details ><summary>Quantizations <small>4</small></summary>
+<a  href="../quantization/awq/">AWQ</a><a  href="../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../quantization/gptq/">GPTQ</a><a  href="../quantization/precision-budgets/">Precision budgets</a></details>
+<details ><summary>Retrievals <small>3</small></summary>
+<a  href="../retrieval/local-agents/">Local agents</a><a  href="../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../retrieval/vector-indexes/">Vector indexes</a></details>
+<details ><summary>Tasks <small>52</small></summary>
+<a  href="../tasks/any-to-any/">Any-to-Any</a><a  href="../tasks/audio-classification/">Audio Classification</a><a  href="../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../tasks/depth-estimation/">Depth Estimation</a><a  href="../tasks/document-question-answering/">Document Question Answering</a><a  href="../tasks/feature-extraction/">Feature Extraction</a><a  href="../tasks/fill-mask/">Fill-Mask</a><a  href="../tasks/graph-ml/">Graph Machine Learning</a><a  href="../tasks/image-classification/">Image Classification</a><a  href="../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../tasks/image-segmentation/">Image Segmentation</a><a  href="../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../tasks/image-to-3d/">Image-to-3D</a><a  href="../tasks/image-to-image/">Image-to-Image</a><a  href="../tasks/image-to-text/">Image-to-Text</a><a  href="../tasks/image-to-video/">Image-to-Video</a><a  href="../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../tasks/mask-generation/">Mask Generation</a><a  href="../tasks/object-detection/">Object Detection</a><a  href="../tasks/question-answering/">Question Answering</a><a  href="../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../tasks/robotics/">Robotics</a><a  href="../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../tasks/summarization/">Summarization</a><a  href="../tasks/table-question-answering/">Table Question Answering</a><a  href="../tasks/tabular-classification/">Tabular Classification</a><a  href="../tasks/tabular-regression/">Tabular Regression</a><a  href="../tasks/text-classification/">Text Classification</a><a  href="../tasks/text-generation/">Text Generation</a><a  href="../tasks/text-ranking/">Text Ranking</a><a  href="../tasks/text-to-3d/">Text-to-3D</a><a  href="../tasks/text-to-audio/">Text-to-Audio</a><a  href="../tasks/text-to-image/">Text-to-Image</a><a  href="../tasks/text-to-speech/">Text-to-Speech</a><a  href="../tasks/text-to-video/">Text-to-Video</a><a  href="../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../tasks/token-classification/">Token Classification</a><a  href="../tasks/translation/">Translation</a><a  href="../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../tasks/video-classification/">Video Classification</a><a  href="../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../tasks/video-to-video/">Video-to-Video</a><a  href="../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
+<details ><summary>Trainings <small>6</small></summary>
+<a  href="../training/architecture-selection/">Architecture selection</a><a  href="../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../training/dataset-preparation/">Dataset preparation</a><a  href="../training/distributed-training/">Distributed training</a><a  href="../training/gradient-accumulation/">Gradient accumulation</a><a  href="../training/pretraining/">Pretraining</a></details></details>
+<a href="../models/">Model records ↗</a>
+<a href="../archive/">Snapshot downloads ↓</a></aside>
+<main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1>Local experiments</h1>
+<article><nav id="TableOfContents">
+  <ul>
+    <li><a href="#1--train-a-decoder">1 · Train a decoder</a></li>
+    <li><a href="#25--supervision-adapters-and-preferences">2–5 · Supervision, adapters and preferences</a></li>
+    <li><a href="#69--chat-api-evaluation-and-quantization">6–9 · Chat, API, evaluation and quantization</a></li>
+    <li><a href="#10--retrieval">10 · Retrieval</a></li>
+    <li><a href="#11--image-synthesis">11 · Image synthesis</a></li>
+    <li><a href="#12--speech-recognition">12 · Speech recognition</a></li>
+    <li><a href="#13--visual-question-answering">13 · Visual question answering</a></li>
+  </ul>
+</nav><p>Use a fresh Linux x86-64 Python 3.11 or 3.12 environment. Download <a href="../files/examples/requirements.txt">requirements</a>, <a href="../files/examples/tiny.py">tiny.py</a>, <a href="../files/examples/train.py">train.py</a> and <a href="../files/examples/run.py">run.py</a> into an empty working directory. The scripts also live in the repository under examples.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m venv .venv
+</span></span><span style="display:flex;"><span>source .venv/bin/activate
+</span></span><span style="display:flex;"><span>pip install -r requirements.txt
+</span></span><span style="display:flex;"><span>export HF_HUB_OFFLINE<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
+</span></span></code></pre></div><p>Only the first exercise runs without weights. For the others, supply local directories with the full native Transformers or Diffusers checkpoint, tokenizer and processor. Find the <a href="../catalog/">inventory</a> by repository ID and check its revision. If loading reports a missing configuration, verify your path contains config.json or model_index.json directly. Examples use small inputs for instruction, with no quality guarantee.</p>
+<h2 id="1--train-a-decoder">1 · Train a decoder</h2>
+<p>Run <code>python tiny.py</code> on CPU. Watch cross entropy fall and read the continuation. The repeated validation pattern tests learning mechanics only. Replace the text with two distinct passages to test generalization.</p>
+<h2 id="25--supervision-adapters-and-preferences">2–5 · Supervision, adapters and preferences</h2>
+<p>Set BASE to a local HuggingFaceTB/SmolLM2-135M directory. Allow several GB of RAM for full tuning. Run each exercise in a fresh directory to preserve earlier results.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>export BASE<span style="color:#f92672">=</span>/models/smollm
+</span></span><span style="display:flex;"><span>python train.py sft <span style="color:#e6db74">&#34;</span>$BASE<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>python train.py lora <span style="color:#e6db74">&#34;</span>$BASE<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>python train.py dpo <span style="color:#e6db74">&#34;</span>$BASE<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Only with compatible NVIDIA CUDA and torch build</span>
+</span></span><span style="display:flex;"><span>pip install bitsandbytes<span style="color:#f92672">==</span>0.46.1
+</span></span><span style="display:flex;"><span>python train.py qlora <span style="color:#e6db74">&#34;</span>$BASE<span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><p>SFT saves full weights. LoRA updates query and value projections. DPO uses the disabled adapter as a frozen reference and should start near 0.693. QLoRA stores the base in NF4. Check the output directory for adapter_config.json after adapter runs. If no modules match, inspect the base architecture. A single update demonstrates gradient flow. Hold out real evaluation examples before training for production.</p>
+<h2 id="69--chat-api-evaluation-and-quantization">6–9 · Chat, API, evaluation and quantization</h2>
+<p>Use Qwen/Qwen2.5-0.5B-Instruct in CHAT. Allow 8 GB host memory for the CPU exercises. Compare the last two commands in separate processes to measure the effect of dynamic quantization on exact answers, time and memory. An unsupported quantized kernel calls for a compatible x86 torch build.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>export CHAT<span style="color:#f92672">=</span>/models/qwen
+</span></span><span style="display:flex;"><span>python run.py chat <span style="color:#e6db74">&#34;</span>$CHAT<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>python run.py api <span style="color:#e6db74">&#34;</span>$CHAT<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># From another terminal, then stop the server with Ctrl-C</span>
+</span></span><span style="display:flex;"><span>curl http://127.0.0.1:8088/v1/chat/completions -H <span style="color:#e6db74">&#39;Content-Type: application/json&#39;</span> -d <span style="color:#e6db74">&#39;{&#34;messages&#34;:[{&#34;role&#34;:&#34;user&#34;,&#34;content&#34;:&#34;Hello&#34;}]}&#39;</span>
+</span></span><span style="display:flex;"><span>python run.py eval <span style="color:#e6db74">&#34;</span>$CHAT<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>python run.py quant <span style="color:#e6db74">&#34;</span>$CHAT<span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><p>Expect a short explanation, then a JSON choices array from the server. The loopback demonstration implements the non-streaming messages subset only. Keep it private.</p>
+<h2 id="10--retrieval">10 · Retrieval</h2>
+<p>Point ENCODER at sentence-transformers/all-MiniLM-L6-v2. Run <code>ENCODER=/models/minilm python run.py rag &quot;$CHAT&quot;</code>. Inspect the retrieved sentence before checking the answer for noon. Try changing the museum opening time and verify the reply follows.</p>
+<h2 id="11--image-synthesis">11 · Image synthesis</h2>
+<p>With google/ddpm-cat-256 run <code>python run.py image /models/cat</code>. Look for sample.png. Twenty denoising steps favor a quick CPU demonstration. Increase the step count if the sample is noisy.</p>
+<h2 id="12--speech-recognition">12 · Speech recognition</h2>
+<p>Record a short sentence in voice.wav, mono 16 kHz signed PCM16. Run <code>python run.py speech /models/whisper</code> with openai/whisper-tiny. Check the returned text against your sentence. A failed audio assertion indicates the recording format needs conversion.</p>
+<h2 id="13--visual-question-answering">13 · Visual question answering</h2>
+<p>Run <code>python run.py vision /models/smolvlm</code> with HuggingFaceTB/SmolVLM-256M-Instruct. The script draws a red square in memory and asks its color. Change the fill and check if the reply changes. If the processor rejects images, check for the matching processor configuration.</p>
+
+</article>
+<footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
+<script>
+const root=document.querySelector(".brand").href;
+document.documentElement.dataset.theme=localStorage.theme||'light';
+theme.onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark';
+if(matchMedia('(max-width:800px)').matches)document.querySelector('.tree').open=false;
+new PagefindUI({element:'#search',bundlePath:root+'pagefind/',showImages:false,showSubResults:true});
+document.onkeydown=e=>{if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();document.querySelector('#search input').focus()}}
+</script></body></html>
