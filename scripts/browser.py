@@ -44,8 +44,12 @@ with sync_playwright() as p:
     page.goto(base + "models/record-1/")
     page.get_by_text("Inspect all 13 paths", exact=False).click()
     assert page.locator(".help details").count() == 13
+    page.goto(base + "language/model-examples/")
+    assert page.locator("details[id^=probe-]").count() == 100
+    page.locator("#probe-16 summary").click()
+    assert "AX-007" in page.locator("#probe-16").inner_text()
     page.goto(base + "examples/")
-    assert page.locator("details.help pre").count() == 11
+    assert page.locator("details.help pre").count() == 12
     page.goto(base + "exercises/")
     assert page.locator("main a[download]").count() == 52
     page.goto(base + "practicals/calculators/")

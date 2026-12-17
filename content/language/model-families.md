@@ -1,6 +1,8 @@
 ---
 title: "Model families"
 ---
+For commands and exact revisions, open the [language model examples](../model-examples/).
+
 Compare checkpoints by architecture, tokenizer lineage and tuning stage. Two derivatives with similar names can require different prompt formats and runtimes.
 
 ## Read a family tree

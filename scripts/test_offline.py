@@ -66,3 +66,34 @@ for demo in ("restore_lab", "audio_lab", "denoise_lab"):
     with contextlib.redirect_stdout(io.StringIO()):
         runpy.run_path("examples/" + demo + ".py", run_name="__main__")
 print("Offline restore, audio and denoising exercises OK")
+
+import json
+from probe import request, grade
+
+ranked = {
+    m["tasks"]["text-generation"]: m
+    for m in json.loads(Path("public/files/models.json").read_text())
+    if m["tasks"].get("text-generation")
+}
+probes = json.loads(Path("public/files/examples/probes.json").read_text())
+assert len(probes) == len(ranked) == 100
+for i, case in enumerate(probes, 1):
+    assert i == case["rank"]
+    assert all(case[k] == ranked[i][k] for k in ("id", "revision"))
+    route, payload = request(case, "local")
+    assert payload["model"] == "local" and "target" not in payload
+    if case["mode"] == "chat":
+        assert (
+            route == "/v1/chat/completions"
+            and payload["messages"][0]["content"] == case["prompt"]
+        )
+    else:
+        assert route == "/v1/completions" and payload["prompt"] == case["prompt"]
+    assert grade(case, dict(answer=" ")) == "empty"
+    assert grade(case, dict(answer="x", finish="length")) == "truncated"
+    if case["target"]:
+        assert grade(case, dict(answer=case["target"] + "\n")) == "match"
+        assert grade(case, dict(answer="x")) == "mismatch"
+    else:
+        assert grade(case, dict(answer="word")) == "inspect"
+print("All 100 language requests match the frozen ranking and revisions")

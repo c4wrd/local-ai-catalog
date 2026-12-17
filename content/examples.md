@@ -1,6 +1,8 @@
 ---
 title: Local experiments
 ---
+Start with [100 language model examples](../language/model-examples/) for model-specific requests, expected answers and local runtime instructions.
+
 Use a fresh Linux x86-64 Python 3.11 or 3.12 environment. Download [requirements](../files/examples/requirements.txt), [tiny.py](../files/examples/tiny.py), [train.py](../files/examples/train.py) and [run.py](../files/examples/run.py) into an empty working directory. The scripts also live in the repository under examples.
 
 ```bash

@@ -1,0 +1,1002 @@
+[
+  {
+    "rank": 1,
+    "id": "openai-community/gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "mode": "completion",
+    "prompt": "The first day was Monday. The second day was Tuesday. The third day was",
+    "target": null,
+    "check": "Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.",
+    "limit": 12
+  },
+  {
+    "rank": 2,
+    "id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 3,
+    "id": "deepseek-ai/DeepSeek-V3.2",
+    "revision": "a7e62ac04ecb2c0a54d736dc46601c5606cf10a6",
+    "mode": "chat",
+    "prompt": "A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.",
+    "target": "00:25",
+    "check": "The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.",
+    "limit": 1024
+  },
+  {
+    "rank": 4,
+    "id": "Qwen/Qwen3-14B",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 5,
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 6,
+    "id": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "mode": "chat",
+    "prompt": "Use the stock ledger only. Red 8, blue 3, green 7. Return the color with the fewest units, lowercase, one word.",
+    "target": "blue",
+    "check": "Verify that the server returned the final assistant channel. An empty answer may mean the generation budget ended before the final channel.",
+    "limit": 512
+  },
+  {
+    "rank": 7,
+    "id": "facebook/opt-125m",
+    "revision": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+    "mode": "completion",
+    "prompt": "oak -> tree\nrose -> flower\npine -> tree\nlily ->",
+    "target": null,
+    "check": "Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.",
+    "limit": 16
+  },
+  {
+    "rank": 8,
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 9,
+    "id": "ornith-ai/Ornith-1.5-9B-GGUF",
+    "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 10,
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 11,
+    "id": "dphn/dolphin-2.9.1-yi-1.5-34b",
+    "revision": "0141cba238d0faad09bc240ea7af14c9ea5aec44",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 12,
+    "id": "Qwen/Qwen3-32B",
+    "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 13,
+    "id": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+    "revision": "12393612fd4f730ff5aadc23e9b8f9648aa49ceb",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 14,
+    "id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+    "revision": "ab8d7bd81d03117501e4da60cccdff4c80f0eea0",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 15,
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 16,
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "mode": "chat",
+    "prompt": "Extract the code from 'Parcel AX-007 arrived Monday'. Return only the code, preserving zeros and case.",
+    "target": "AX-007",
+    "check": "Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.",
+    "limit": 64
+  },
+  {
+    "rank": 17,
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 18,
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 19,
+    "id": "turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF",
+    "revision": "05bdadeeeab4678c065cf425ba7368c56f5dd224",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 20,
+    "id": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+    "revision": "6f6c6a8394c32f556c09bea0a06dce0b76a3dc37",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 21,
+    "id": "deepseek-ai/DeepSeek-R1",
+    "revision": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+    "mode": "chat",
+    "prompt": "A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.",
+    "target": "00:25",
+    "check": "The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.",
+    "limit": 1024
+  },
+  {
+    "rank": 22,
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 23,
+    "id": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+    "revision": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 24,
+    "id": "strata-engine/Qwen4-35B-A3B-Strata",
+    "revision": "7075570aadec5c33168c9295521d032bc2b83c48",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 25,
+    "id": "JonathanColetti/Qwen3.8-27B-Uncensored-GGUF",
+    "revision": "45d0fc0ad6cfcf9eeee6008ddaea925536409b18",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 26,
+    "id": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "revision": "d74895bbe5db4bec1e0024e7cc87d59c02d7631a",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 27,
+    "id": "ornith-ai/Ornith-1.0-9B-GGUF",
+    "revision": "3296bc7a404871a72ac3f1903f561459c09b5c17",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 28,
+    "id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 29,
+    "id": "Qwen/Qwen3-4B-Instruct-2507-FP8",
+    "revision": "8591804019c8b22094c3b5b4454e0edc05dffc98",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 30,
+    "id": "openai/gpt-oss-120b",
+    "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+    "mode": "chat",
+    "prompt": "Use the stock ledger only. Red 8, blue 3, green 7. Return the color with the fewest units, lowercase, one word.",
+    "target": "blue",
+    "check": "Verify that the server returned the final assistant channel. An empty answer may mean the generation budget ended before the final channel.",
+    "limit": 512
+  },
+  {
+    "rank": 31,
+    "id": "kindlingai/glm-5.3-exlr8-k2-k3-k4",
+    "revision": "6caa70189305b68df01eab77b343823aed4e9186",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 32,
+    "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "revision": "28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+    "mode": "chat",
+    "prompt": "Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]",
+    "target": "A0o-01l",
+    "check": "Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.",
+    "limit": 64
+  },
+  {
+    "rank": 33,
+    "id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "revision": "65d53bc8be65123e255ff02f3ded958b6dbf54fd",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 34,
+    "id": "Qwen/Qwen3-14B-AWQ",
+    "revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 35,
+    "id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+    "revision": "b0f357bb729bcf03269e7f138cd4d30060515dee",
+    "mode": "chat",
+    "prompt": "Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]",
+    "target": "A0o-01l",
+    "check": "Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.",
+    "limit": 64
+  },
+  {
+    "rank": 36,
+    "id": "OsaurusAI/Diplodocus-preview-GGUF",
+    "revision": "7072381575adfe4e528349799f30d27488a4ca89",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 37,
+    "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+    "mode": "chat",
+    "prompt": "In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.",
+    "target": "[4,2]",
+    "check": "The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.",
+    "limit": 64
+  },
+  {
+    "rank": 38,
+    "id": "meta-llama/Llama-3.2-1B-Instruct",
+    "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+    "mode": "chat",
+    "prompt": "Extract the code from 'Parcel AX-007 arrived Monday'. Return only the code, preserving zeros and case.",
+    "target": "AX-007",
+    "check": "Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.",
+    "limit": 64
+  },
+  {
+    "rank": 39,
+    "id": "nvidia/Gemma-4-26B-A4B-NVFP4",
+    "revision": "a19cfe00be84568a6867111c9a68c9c44fdcffe6",
+    "mode": "chat",
+    "prompt": "Extract the code from 'Parcel AX-007 arrived Monday'. Return only the code, preserving zeros and case.",
+    "target": "AX-007",
+    "check": "Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.",
+    "limit": 64
+  },
+  {
+    "rank": 40,
+    "id": "Qwen/Qwen3-14B-FP8",
+    "revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 41,
+    "id": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 42,
+    "id": "trl-internal-testing/tiny-Qwen3ForCausalLM",
+    "revision": "92ee0a3c801d3ffbec16626c3b9f5fe60e778253",
+    "mode": "completion",
+    "prompt": "One two",
+    "target": null,
+    "check": "Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.",
+    "limit": 4
+  },
+  {
+    "rank": 43,
+    "id": "OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
+    "revision": "a31d2884817f3a887bf3df014d9ac4106a287b18",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 44,
+    "id": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "mode": "completion",
+    "prompt": "oak -> tree\nrose -> flower\npine -> tree\nlily ->",
+    "target": null,
+    "check": "Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.",
+    "limit": 16
+  },
+  {
+    "rank": 45,
+    "id": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "revision": "b17cb02dd882d5b6ab62fc777ad2995f19668350",
+    "mode": "chat",
+    "prompt": "In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.",
+    "target": "[4,2]",
+    "check": "The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.",
+    "limit": 64
+  },
+  {
+    "rank": 46,
+    "id": "distilbert/distilgpt2",
+    "revision": "2290a62682d06624634c1f46a6ad5be0f47f38aa",
+    "mode": "completion",
+    "prompt": "The first day was Monday. The second day was Tuesday. The third day was",
+    "target": null,
+    "check": "Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.",
+    "limit": 12
+  },
+  {
+    "rank": 47,
+    "id": "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
+    "revision": "edca82771e1fad8f0b7ce110ffe770c682043fec",
+    "mode": "completion",
+    "prompt": "One two",
+    "target": null,
+    "check": "Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.",
+    "limit": 4
+  },
+  {
+    "rank": 48,
+    "id": "unsloth/Ornith-1.5-122B-GGUF",
+    "revision": "745bd742473a6cdddb1c6f78fb9a3b3a9293bd41",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 49,
+    "id": "zai-org/GLM-5.2",
+    "revision": "cf457fa734ab149ffef225f80893eb38c6ff5cdc",
+    "mode": "chat",
+    "prompt": "Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27",
+    "target": "13",
+    "check": "Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.",
+    "limit": 64
+  },
+  {
+    "rank": 50,
+    "id": "openai-community/gpt2-large",
+    "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+    "mode": "completion",
+    "prompt": "The first day was Monday. The second day was Tuesday. The third day was",
+    "target": null,
+    "check": "Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.",
+    "limit": 12
+  },
+  {
+    "rank": 51,
+    "id": "DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF",
+    "revision": "8e64511817f257e1620efc7c7b3b583fcf4bd14f",
+    "mode": "chat",
+    "prompt": "Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]",
+    "target": "A0o-01l",
+    "check": "Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.",
+    "limit": 64
+  },
+  {
+    "rank": 52,
+    "id": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "mode": "completion",
+    "prompt": "oak -> tree\nrose -> flower\npine -> tree\nlily ->",
+    "target": null,
+    "check": "Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.",
+    "limit": 16
+  },
+  {
+    "rank": 53,
+    "id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 54,
+    "id": "ornith-ai/Ornith-1.0-35B",
+    "revision": "5df2ed3f675c7beaa490328cc70bb573b65fb660",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 55,
+    "id": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "revision": "aedcc2d42b622764e023cf882b6652e646b95671",
+    "mode": "chat",
+    "prompt": "In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.",
+    "target": "[4,2]",
+    "check": "The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.",
+    "limit": 64
+  },
+  {
+    "rank": 56,
+    "id": "ornith-ai/Ornith-1.5-397B-GGUF",
+    "revision": "248088bd7ec1a958554385a3538a554365f46def",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 57,
+    "id": "openbmb/MiniCPM5-2B",
+    "revision": "42433e90dad95123ab87729fd7011e7110629556",
+    "mode": "chat",
+    "prompt": "Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27",
+    "target": "13",
+    "check": "Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.",
+    "limit": 64
+  },
+  {
+    "rank": 58,
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "mode": "chat",
+    "prompt": "In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.",
+    "target": "[4,2]",
+    "check": "The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.",
+    "limit": 64
+  },
+  {
+    "rank": 59,
+    "id": "Qwen/Qwen3-4B-GGUF",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 60,
+    "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 61,
+    "id": "peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF",
+    "revision": "7ffdc99a8aeb8575362b7f5e4fc6c4637d4f1661",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 62,
+    "id": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "revision": "839bd57023c1558945afea70a74fa83c054f35f9",
+    "mode": "chat",
+    "prompt": "Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]",
+    "target": "A0o-01l",
+    "check": "Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.",
+    "limit": 64
+  },
+  {
+    "rank": 63,
+    "id": "Qwen/Qwen3-8B-Base",
+    "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+    "mode": "completion",
+    "prompt": "oak -> tree\nrose -> flower\npine -> tree\nlily ->",
+    "target": null,
+    "check": "Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.",
+    "limit": 16
+  },
+  {
+    "rank": 64,
+    "id": "ornith-ai/Ornith-1.0-35B-GGUF",
+    "revision": "383064f72a1ef3087b779f268d3ca117eb989aac",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 65,
+    "id": "deepseek-ai/DeepSeek-V3",
+    "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+    "mode": "chat",
+    "prompt": "A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.",
+    "target": "00:25",
+    "check": "The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.",
+    "limit": 1024
+  },
+  {
+    "rank": 66,
+    "id": "XHToken/Spark-X2.6-4B-GGUF",
+    "revision": "d9c78aae9075d7ac7d638b4e75e64e35022c7bb4",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 67,
+    "id": "Qwen/Qwen3-30B-A3B",
+    "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 68,
+    "id": "AtomicChat/Qwen3.8-Flash-Next-GGUF",
+    "revision": "84fd9c328d3324d03012b9096446aa2685b0a01f",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 69,
+    "id": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "revision": "b25037543e9394b818fdfca67ab2a00ecc7dd641",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 70,
+    "id": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "mode": "chat",
+    "prompt": "A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.",
+    "target": "17",
+    "check": "Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.",
+    "limit": 512
+  },
+  {
+    "rank": 71,
+    "id": "Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata",
+    "revision": "346744eb39b93e3d45b79dfb476a59043504adc6",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 72,
+    "id": "erwanf/gpt2-mini",
+    "revision": "f12cc7ee54aa4d3e6366597f72ff7acb39b0ab3a",
+    "mode": "completion",
+    "prompt": "The first day was Monday. The second day was Tuesday. The third day was",
+    "target": null,
+    "check": "Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.",
+    "limit": 12
+  },
+  {
+    "rank": 73,
+    "id": "ornith-ai/Ornith-1.5-35B-A3B-NVFP4",
+    "revision": "94e431d9cc47fa1986a7a1a4e9a80f7f118b03aa",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 74,
+    "id": "sshleifer/tiny-gpt2",
+    "revision": "5f91d94bd9cd7190a9f3216ff93cd1dd95f2c7be",
+    "mode": "completion",
+    "prompt": "One two",
+    "target": null,
+    "check": "Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.",
+    "limit": 4
+  },
+  {
+    "rank": 75,
+    "id": "unsloth/GLM-5.3-Flash-GGUF",
+    "revision": "a38483c8cd5df544f53d70fb281afe97369d5ab6",
+    "mode": "chat",
+    "prompt": "Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27",
+    "target": "13",
+    "check": "Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.",
+    "limit": 64
+  },
+  {
+    "rank": 76,
+    "id": "prism-ml/Ternary-Bonsai-27B-mlx-2bit",
+    "revision": "70f75f3ad081ab840a42f3304c02c27e7f89bfb7",
+    "mode": "chat",
+    "prompt": "Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]",
+    "target": "A0o-01l",
+    "check": "Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.",
+    "limit": 64
+  },
+  {
+    "rank": 77,
+    "id": "prism-ml/Bonsai-27B-mlx-1bit",
+    "revision": "ef22f239c670078e1507f9769bcaa66657332b96",
+    "mode": "chat",
+    "prompt": "Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]",
+    "target": "A0o-01l",
+    "check": "Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.",
+    "limit": 64
+  },
+  {
+    "rank": 78,
+    "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+    "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+    "mode": "chat",
+    "prompt": "A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.",
+    "target": "00:25",
+    "check": "The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.",
+    "limit": 1024
+  },
+  {
+    "rank": 79,
+    "id": "bigscience/bloomz-560m",
+    "revision": "a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05",
+    "mode": "completion",
+    "prompt": "Translate from English to French: thank you\nFrench:",
+    "target": null,
+    "check": "Inspect the first phrase for merci. Accept punctuation and case differences in a separate human grade.",
+    "limit": 12
+  },
+  {
+    "rank": 80,
+    "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+    "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+    "mode": "chat",
+    "prompt": "In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.",
+    "target": "[4,2]",
+    "check": "The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.",
+    "limit": 64
+  },
+  {
+    "rank": 81,
+    "id": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "mode": "completion",
+    "prompt": "oak -> tree\nrose -> flower\npine -> tree\nlily ->",
+    "target": null,
+    "check": "Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.",
+    "limit": 16
+  },
+  {
+    "rank": 82,
+    "id": "trl-internal-testing/tiny-Qwen3MoeForCausalLM",
+    "revision": "c3314bf03b67c8e547516e9c5fda87c08a88d480",
+    "mode": "completion",
+    "prompt": "One two",
+    "target": null,
+    "check": "Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.",
+    "limit": 4
+  },
+  {
+    "rank": 83,
+    "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    "revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 84,
+    "id": "mistralai/Mistral-7B-Instruct-v0.2",
+    "revision": "f34bdf28eac2f42ef39caa783a0790ca99ba9bc8",
+    "mode": "chat",
+    "prompt": "Extract the code from 'Parcel AX-007 arrived Monday'. Return only the code, preserving zeros and case.",
+    "target": "AX-007",
+    "check": "Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.",
+    "limit": 64
+  },
+  {
+    "rank": 85,
+    "id": "unsloth/LFM2.5-24B-A2B-GGUF",
+    "revision": "aacc77834f6aa568c93b4dbd6d295059736be98c",
+    "mode": "chat",
+    "prompt": "Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]",
+    "target": "A0o-01l",
+    "check": "Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.",
+    "limit": 64
+  },
+  {
+    "rank": 86,
+    "id": "llamafactory/tiny-random-Llama-3",
+    "revision": "bf2a2e3bf199ad2ee96f02a3c00246c608db22a8",
+    "mode": "completion",
+    "prompt": "One two",
+    "target": null,
+    "check": "Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.",
+    "limit": 4
+  },
+  {
+    "rank": 87,
+    "id": "Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata",
+    "revision": "7749ef7ea504febc5af110dee152c94f94173433",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 88,
+    "id": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "mode": "chat",
+    "prompt": "Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.",
+    "target": "BILLING",
+    "check": "Change the last sentence to 'I forgot my password.' Expect ACCESS. A constant output passes only the first test.",
+    "limit": 64
+  },
+  {
+    "rank": 89,
+    "id": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "mode": "completion",
+    "prompt": "oak -> tree\nrose -> flower\npine -> tree\nlily ->",
+    "target": null,
+    "check": "Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.",
+    "limit": 16
+  },
+  {
+    "rank": 90,
+    "id": "openbmb/MiniCPM5-2B-GGUF",
+    "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+    "mode": "chat",
+    "prompt": "Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27",
+    "target": "13",
+    "check": "Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.",
+    "limit": 64
+  },
+  {
+    "rank": 91,
+    "id": "hugging-quants/gemma-2-9b-it-AWQ-INT4",
+    "revision": "6e62725da8e92309167814dad7aacc0ed8cb2484",
+    "mode": "chat",
+    "prompt": "Extract the code from 'Parcel AX-007 arrived Monday'. Return only the code, preserving zeros and case.",
+    "target": "AX-007",
+    "check": "Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.",
+    "limit": 64
+  },
+  {
+    "rank": 92,
+    "id": "ornith-ai/Ornith-1.5-9B-NVFP4",
+    "revision": "155f200d85ad58464571c77d5e1122ea5d419d7b",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 93,
+    "id": "empero-ai/Qwen3.8-4B-Distill-GGUF",
+    "revision": "391fc7d103e3942a408def3e4f51c2f85d464417",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 94,
+    "id": "soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf",
+    "revision": "f01809e437fb3046ae9afd31d684556f9ae5dd46",
+    "mode": "chat",
+    "prompt": "Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27",
+    "target": "13",
+    "check": "Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.",
+    "limit": 64
+  },
+  {
+    "rank": 95,
+    "id": "ornith-ai/Ornith-1.0-9B",
+    "revision": "83dc1f5e24ef8527af019a6b3bf66ac0f1c2c999",
+    "mode": "chat",
+    "prompt": "Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.",
+    "target": "B",
+    "check": "Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.",
+    "limit": 64
+  },
+  {
+    "rank": 96,
+    "id": "OBLITERATUS/Qwen3.8-27B-OBLITERATED",
+    "revision": "a58c3b53b3ce71551eafde2ed5ec8df48e0f4ff8",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 97,
+    "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+    "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 98,
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+    "revision": "711ad2ea6aa40cfca18895e8aca02ab92df1a746",
+    "mode": "chat",
+    "prompt": "A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.",
+    "target": "00:25",
+    "check": "The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.",
+    "limit": 1024
+  },
+  {
+    "rank": 99,
+    "id": "empero-ai/Qwen3.8-35B-A3B-Distill-GGUF",
+    "revision": "b1f9d1dcc3de8aa867669b0ab919384aeeb9b8d5",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  },
+  {
+    "rank": 100,
+    "id": "InternScience/Sage-A1.5-Q8_0-GGUF",
+    "revision": "1cbe2925983a13a6c09881b9bc088884dbfbc146",
+    "mode": "chat",
+    "prompt": "Record 01: open\nRecord 02: closed\nRecord 03: open\nReturn only the two-digit ID of the closed record.",
+    "target": "02",
+    "check": "Compare the exact ID including padding. Verify the derivative's template and runtime before interpreting a mismatch.",
+    "limit": 256
+  }
+]

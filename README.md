@@ -41,3 +41,7 @@ Use Python 3.11+ for validation. The browser test checks the rendered routes at 
 Open /practicals/ for a first checkpoint transfer, decoder training, retrieval, signal processing, diffusion and storage drills. The CPU decoder uses PyTorch. Its five example runs are recorded in examples/runs. The 52 task cases in examples/cases run with standard Python. Use /exercises/ to browse them by modality. scripts/profiles.txt supplies model-specific acceptance tests and scripts/bundles.py defines candidate files. These are planning suggestions pending real installation tests.
 
 Run python3 scripts/browser.py against the built site served at http://127.0.0.1:8011/local-ai-catalog/ with Playwright and Chromium installed for optional browser checks.
+
+## Language model probes
+
+Open /language/model-examples/ or run `python examples/probe.py 16` for an offline request preview. examples/probes.json contains all 100 ranked text-generation cases. Use --cpu only for compatible small local native checkpoints and --port only with an already running loopback server. The examples specify evaluation targets, not measured checkpoint results.

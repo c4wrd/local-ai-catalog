@@ -1,0 +1,11 @@
+{{range transform.Unmarshal (readFile "examples/probes.json")}}
+<details class="help" id="probe-{{.rank}}">
+<summary>{{.rank}} · {{.id}} · {{.mode}}</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">{{.revision}}</code></p>
+<pre><code>python probe.py {{.rank}}
+python probe.py {{.rank}} --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>{{.prompt}}</code></pre>
+<p>Output allowance {{.limit}} tokens. {{if .target}}Exact target <code>{{.target}}</code>.{{else}}Manual inspection.{{end}}</p>
+<p>{{.check}}</p>
+</details>
+{{end}}

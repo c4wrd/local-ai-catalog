@@ -39,7 +39,7 @@ def save(name, obj):
 save("taxonomy.json", tags)
 save("tasks.json", tasks)
 shutil.copy(root / "manifest.json", out)
-for pattern in ("*.py", "requirements.txt", "cases/*.py", "runs/seed-*.json"):
+for pattern in ("*.py", "requirements.txt", "probes.json", "cases/*.py", "runs/seed-*.json"):
     for src in Path("examples").glob(pattern):
         dest = out / src
         dest.parent.mkdir(parents=True, exist_ok=True)
