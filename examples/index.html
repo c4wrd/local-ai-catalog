@@ -20,8 +20,8 @@
 <a href="../hardware/">Section overview</a><a  href="../hardware/cpu-inference/">CPU inference</a><a  href="../hardware/gpu-selection/">GPU selection</a><a  href="../hardware/kv-cache/">KV cache</a><a  href="../hardware/multiple-gpus/">Multiple GPUs</a></details>
 <details ><summary>Inferences <small>7</small></summary>
 <a href="../inference/">Section overview</a><a  href="../inference/exllama/">ExLlama</a><a  href="../inference/gguf/">GGUF</a><a  href="../inference/llama.cpp/">llama.cpp</a><a  href="../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../inference/ollama/">Ollama</a><a  href="../inference/transformers/">Transformers</a><a  href="../inference/vllm/">vLLM</a></details>
-<details ><summary>Languages <small>6</small></summary>
-<a href="../language/">Section overview</a><a  href="../language/base-and-chat-models/">Base and chat models</a><a  href="../language/coding-models/">Coding models</a><a  href="../language/context-windows/">Context windows</a><a  href="../language/model-families/">Model families</a><a  href="../language/multilingual-models/">Multilingual models</a><a  href="../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details ><summary>Languages <small>9</small></summary>
+<a href="../language/">Section overview</a><a  href="../language/model-examples/">100 language model examples</a><a  href="../language/base-and-chat-models/">Base and chat models</a><a  href="../language/coding-models/">Coding models</a><a  href="../language/comparison-protocol/">Compare two local language model installations</a><a  href="../language/context-windows/">Context windows</a><a  href="../language/runtime-recipes/">Local runtimes by language model family</a><a  href="../language/model-families/">Model families</a><a  href="../language/multilingual-models/">Multilingual models</a><a  href="../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../post-training/">Section overview</a><a  href="../post-training/adapter-merging/">Adapter merging</a><a  href="../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../post-training/distillation/">Distillation</a><a  href="../post-training/lora/">LoRA</a><a  href="../post-training/policy-optimization/">Policy optimization</a><a  href="../post-training/preference-datasets/">Preference datasets</a><a  href="../post-training/qlora/">QLoRA</a><a  href="../post-training/sample-packing/">Sample packing</a><a  href="../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
 <details ><summary>Practicals <small>8</small></summary>
@@ -53,7 +53,8 @@
     <li><a href="#which-results-have-been-checked">Which results have been checked?</a></li>
     <li><a href="#longer-projects-and-task-specific-exercises">Longer projects and task-specific exercises</a></li>
   </ul>
-</nav><p>Use a fresh Linux x86-64 Python 3.11 or 3.12 environment. Download <a href="../files/examples/requirements.txt">requirements</a>, <a href="../files/examples/tiny.py">tiny.py</a>, <a href="../files/examples/train.py">train.py</a> and <a href="../files/examples/run.py">run.py</a> into an empty working directory. The scripts also live in the repository under examples.</p>
+</nav><p>Start with <a href="../language/model-examples/">100 language model examples</a> for model-specific requests, expected answers and local runtime instructions.</p>
+<p>Use a fresh Linux x86-64 Python 3.11 or 3.12 environment. Download <a href="../files/examples/requirements.txt">requirements</a>, <a href="../files/examples/tiny.py">tiny.py</a>, <a href="../files/examples/train.py">train.py</a> and <a href="../files/examples/run.py">run.py</a> into an empty working directory. The scripts also live in the repository under examples.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python -m venv .venv
 </span></span><span style="display:flex;"><span>source .venv/bin/activate
 </span></span><span style="display:flex;"><span>pip install -r requirements.txt
@@ -1144,6 +1145,142 @@ def rehearsal(root):
 if __name__ == &#34;__main__&#34;:
     with TemporaryDirectory() as temp:
         rehearsal(Path(temp))
+</code></pre>
+</details>
+
+<details class="help" data-pagefind-ignore>
+<summary>probe.py</summary>
+<a download href="../files/examples/probe.py">Download probe.py</a>
+<pre><code>&#34;&#34;&#34;Offline language model probes. No network activity unless --port is given.&#34;&#34;&#34;
+
+import argparse
+import http.client
+import json
+from pathlib import Path
+import time
+
+
+def request(case, alias):
+    body = dict(model=alias, max_tokens=case[&#34;limit&#34;], temperature=0, stream=False)
+    if case[&#34;mode&#34;] == &#34;chat&#34;:
+        body[&#34;messages&#34;] = [{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: case[&#34;prompt&#34;]}]
+        return &#34;/v1/chat/completions&#34;, body
+    body[&#34;prompt&#34;] = case[&#34;prompt&#34;]
+    return &#34;/v1/completions&#34;, body
+
+
+def serve(port, route, body):
+    conn = http.client.HTTPConnection(&#34;127.0.0.1&#34;, port, timeout=180)
+    try:
+        conn.request(
+            &#34;POST&#34;, route, json.dumps(body), {&#34;Content-Type&#34;: &#34;application/json&#34;}
+        )
+        response = conn.getresponse()
+        raw = response.read(1048577)
+        if response.status != 200 or len(raw) &gt; 1048576:
+            raise ValueError((response.status, raw[:300]))
+        result = json.loads(raw)
+        choice = result[&#34;choices&#34;][0]
+        answer = choice[&#34;message&#34;][&#34;content&#34;] if &#34;messages&#34; in body else choice[&#34;text&#34;]
+        return dict(
+            answer=answer,
+            finish=choice.get(&#34;finish_reason&#34;),
+            usage=result.get(&#34;usage&#34;),
+            reported_model=result.get(&#34;model&#34;),
+        )
+    finally:
+        conn.close()
+
+
+def native(directory, body):
+    import os
+
+    os.environ[&#34;HF_HUB_OFFLINE&#34;] = &#34;1&#34;
+    import torch
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+
+    path = directory.resolve(strict=True)
+    tok = AutoTokenizer.from_pretrained(
+        path, local_files_only=True, trust_remote_code=False
+    )
+    if &#34;messages&#34; in body:
+        ids = tok.apply_chat_template(
+            body[&#34;messages&#34;],
+            add_generation_prompt=True,
+            tokenize=True,
+            return_tensors=&#34;pt&#34;,
+        )
+    else:
+        ids = tok(body[&#34;prompt&#34;], return_tensors=&#34;pt&#34;).input_ids
+    net = AutoModelForCausalLM.from_pretrained(
+        path,
+        local_files_only=True,
+        trust_remote_code=False,
+        use_safetensors=True,
+        torch_dtype=torch.float32,
+    ).eval()
+    with torch.inference_mode():
+        full = net.generate(
+            ids,
+            attention_mask=torch.ones_like(ids),
+            max_new_tokens=body[&#34;max_tokens&#34;],
+            do_sample=False,
+            num_beams=1,
+        )
+    new = full[0, ids.shape[1] :].tolist()
+    return dict(
+        answer=tok.decode(new, skip_special_tokens=True),
+        prompt_ids=ids[0].tolist(),
+        generated_ids=new,
+        raw=tok.decode(new, skip_special_tokens=False),
+    )
+
+
+def grade(case, result):
+    answer = result[&#34;answer&#34;]
+    if not isinstance(answer, str) or not answer.strip():
+        return &#34;empty&#34;
+    if result.get(&#34;finish&#34;) == &#34;length&#34;:
+        return &#34;truncated&#34;
+    if case[&#34;target&#34;] is None:
+        return &#34;inspect&#34;
+    return &#34;match&#34; if answer.strip() == case[&#34;target&#34;] else &#34;mismatch&#34;
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(&#34;rank&#34;, type=int, choices=range(1, 101), metavar=&#34;1..100&#34;)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(&#34;--port&#34;, type=int)
+    group.add_argument(&#34;--cpu&#34;, type=Path)
+    parser.add_argument(&#34;--alias&#34;)
+    parser.add_argument(&#34;--limit&#34;, type=int)
+    parser.add_argument(&#34;--mode&#34;, choices=[&#34;chat&#34;, &#34;completion&#34;])
+    args = parser.parse_args()
+    case = json.loads(Path(__file__).with_name(&#34;probes.json&#34;).read_text())[
+        args.rank - 1
+    ]
+    if args.mode:
+        case[&#34;mode&#34;] = args.mode
+    if args.limit is not None:
+        if not 1 &lt;= args.limit &lt;= 8192:
+            parser.error(&#34;limit must be 1..8192&#34;)
+        case[&#34;limit&#34;] = args.limit
+    route, body = request(case, args.alias or case[&#34;id&#34;])
+    record = dict(case=case, route=route, request=body)
+    start = time.perf_counter()
+    if args.port is not None or args.cpu:
+        result = native(args.cpu, body) if args.cpu else serve(args.port, route, body)
+        record.update(
+            seconds=time.perf_counter() - start,
+            result=result,
+            grade=grade(case, result),
+        )
+    print(json.dumps(record, indent=2, ensure_ascii=False))
+
+
+if __name__ == &#34;__main__&#34;:
+    main()
 </code></pre>
 </details>
 

@@ -20,8 +20,8 @@
 <a href="../hardware/">Section overview</a><a  href="../hardware/cpu-inference/">CPU inference</a><a  href="../hardware/gpu-selection/">GPU selection</a><a  href="../hardware/kv-cache/">KV cache</a><a  href="../hardware/multiple-gpus/">Multiple GPUs</a></details>
 <details ><summary>Inferences <small>7</small></summary>
 <a href="../inference/">Section overview</a><a  href="../inference/exllama/">ExLlama</a><a  href="../inference/gguf/">GGUF</a><a  href="../inference/llama.cpp/">llama.cpp</a><a  href="../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../inference/ollama/">Ollama</a><a  href="../inference/transformers/">Transformers</a><a  href="../inference/vllm/">vLLM</a></details>
-<details open><summary>Languages <small>6</small></summary>
-<a href="../language/">Section overview</a><a  href="../language/base-and-chat-models/">Base and chat models</a><a  href="../language/coding-models/">Coding models</a><a  href="../language/context-windows/">Context windows</a><a  href="../language/model-families/">Model families</a><a  href="../language/multilingual-models/">Multilingual models</a><a  href="../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details open><summary>Languages <small>9</small></summary>
+<a href="../language/">Section overview</a><a  href="../language/model-examples/">100 language model examples</a><a  href="../language/base-and-chat-models/">Base and chat models</a><a  href="../language/coding-models/">Coding models</a><a  href="../language/comparison-protocol/">Compare two local language model installations</a><a  href="../language/context-windows/">Context windows</a><a  href="../language/runtime-recipes/">Local runtimes by language model family</a><a  href="../language/model-families/">Model families</a><a  href="../language/multilingual-models/">Multilingual models</a><a  href="../language/reasoning-evaluation/">Reasoning evaluation</a></details>
 <details ><summary>Post-Trainings <small>9</small></summary>
 <a href="../post-training/">Section overview</a><a  href="../post-training/adapter-merging/">Adapter merging</a><a  href="../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../post-training/distillation/">Distillation</a><a  href="../post-training/lora/">LoRA</a><a  href="../post-training/policy-optimization/">Policy optimization</a><a  href="../post-training/preference-datasets/">Preference datasets</a><a  href="../post-training/qlora/">QLoRA</a><a  href="../post-training/sample-packing/">Sample packing</a><a  href="../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
 <details ><summary>Practicals <small>8</small></summary>
@@ -47,30 +47,42 @@
 <h2>Suggested sequence</h2>
 
 
-<a class="row" href="../language/base-and-chat-models/"><small>01</small><div><strong>Base and chat models</strong><br>A base model learns continuations. Instruction tuning shifts the distribution toward answers following role markers. The tokenizer often carries the serialization …</div>↗</a>
+<a class="row" href="../language/model-examples/"><small>01</small><div><strong>100 language model examples</strong><br>Find a repository with your browser&amp;rsquo;s Find command. Each entry contains a frozen revision, input, output budget, a command to print the request and a second …</div>↗</a>
 
 
 
-<a class="row" href="../language/model-families/"><small>02</small><div><strong>Model families</strong><br>Compare checkpoints by architecture, tokenizer lineage and tuning stage. Two derivatives with similar names can require different prompt formats and runtimes.
-Read a …</div>↗</a>
+<a class="row" href="../language/runtime-recipes/"><small>02</small><div><strong>Local runtimes by language model family</strong><br>A checkpoint defines weights and configuration. The tokenizer maps text to IDs. A chat template supplies the role boundaries used during training. The inference …</div>↗</a>
 
 
 
-<a class="row" href="../language/context-windows/"><small>03</small><div><strong>Context windows</strong><br>Weights hold long-term parameters while a running sequence carries temporary state. The context budget includes system text, tool schemas, history, retrieved …</div>↗</a>
+<a class="row" href="../language/comparison-protocol/"><small>03</small><div><strong>Compare two local language model installations</strong><br>Suppose a workstation can run both native Qwen2.5-0.5B-Instruct and a smaller GGUF conversion. You want to decide which to keep for ticket routing. The smaller …</div>↗</a>
 
 
 
-<a class="row" href="../language/multilingual-models/"><small>04</small><div><strong>Multilingual models</strong><br>Shared vocabularies allocate different numbers of tokens to comparable sentences. This affects throughput and the amount of useful history in each language.
+<a class="row" href="../language/base-and-chat-models/"><small>04</small><div><strong>Base and chat models</strong><br>A base model learns continuations. Instruction tuning shifts the distribution toward answers following role markers. The tokenizer often carries the serialization …</div>↗</a>
+
+
+
+<a class="row" href="../language/model-families/"><small>05</small><div><strong>Model families</strong><br>For commands and exact revisions, open the language model examples.
+Compare checkpoints by architecture, tokenizer lineage and tuning stage. Two derivatives with …</div>↗</a>
+
+
+
+<a class="row" href="../language/context-windows/"><small>06</small><div><strong>Context windows</strong><br>Weights hold long-term parameters while a running sequence carries temporary state. The context budget includes system text, tool schemas, history, retrieved …</div>↗</a>
+
+
+
+<a class="row" href="../language/multilingual-models/"><small>07</small><div><strong>Multilingual models</strong><br>Shared vocabularies allocate different numbers of tokens to comparable sentences. This affects throughput and the amount of useful history in each language.
 Measure …</div>↗</a>
 
 
 
-<a class="row" href="../language/reasoning-evaluation/"><small>05</small><div><strong>Reasoning evaluation</strong><br>Extra generated steps consume decode time and context. For a constrained problem, correctness can be assessed through independently computed outcomes.
+<a class="row" href="../language/reasoning-evaluation/"><small>08</small><div><strong>Reasoning evaluation</strong><br>Extra generated steps consume decode time and context. For a constrained problem, correctness can be assessed through independently computed outcomes.
 Separate …</div>↗</a>
 
 
 
-<a class="row" href="../language/coding-models/"><small>06</small><div><strong>Coding models</strong><br>Code models learn regularities in syntax and repository structure. Some support fill-in-the-middle with separate prefix, suffix and middle markers.
+<a class="row" href="../language/coding-models/"><small>09</small><div><strong>Coding models</strong><br>Code models learn regularities in syntax and repository structure. Some support fill-in-the-middle with separate prefix, suffix and middle markers.
 Construct a …</div>↗</a>
 
 

@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 language model examples · Local AI Atlas</title>
+<link rel="stylesheet" href="../../pagefind/pagefind-ui.css">
+<link rel="stylesheet" href="../../atlas.css">
+<script defer src="../../experiment.js"></script>
+<script src="../../pagefind/pagefind-ui.js"></script></head>
+<body>
+<header><a class="brand" href="../../"><b>✳</b> Local AI Atlas</a><nav><a href="../../library/">Library</a><a href="../../tasks/">Tasks</a><a href="../../catalog/">Catalog</a><a href="../../examples/">Examples</a></nav><button id="theme" aria-label="Toggle theme">◐</button></header>
+<div class="shell">
+<aside><div id="search"></div>
+<div class="quick"><a href="../../practicals/calculators/">Calculators</a><a href="../../practicals/">Practical projects</a><a href="../../exercises/">52 task exercises</a><a href="../../start/">First offline lab</a><a href="../../glossary/">Glossary</a><a href="../../troubleshooting/">Troubleshooting</a></div>
+<details class="tree" open><summary>Reference library</summary>
+
+<details ><summary>Evaluations <small>2</small></summary>
+<a href="../../evaluation/">Section overview</a><a  href="../../evaluation/benchmark-design/">Benchmark design</a><a  href="../../evaluation/regression-testing/">Regression testing</a></details>
+<details ><summary>Foundations <small>4</small></summary>
+<a href="../../foundations/">Section overview</a><a  href="../../foundations/attention/">Attention</a><a  href="../../foundations/embeddings/">Embeddings</a><a  href="../../foundations/tokenization/">Tokenization</a><a  href="../../foundations/transformers/">Transformers</a></details>
+<details ><summary>Hardwares <small>4</small></summary>
+<a href="../../hardware/">Section overview</a><a  href="../../hardware/cpu-inference/">CPU inference</a><a  href="../../hardware/gpu-selection/">GPU selection</a><a  href="../../hardware/kv-cache/">KV cache</a><a  href="../../hardware/multiple-gpus/">Multiple GPUs</a></details>
+<details ><summary>Inferences <small>7</small></summary>
+<a href="../../inference/">Section overview</a><a  href="../../inference/exllama/">ExLlama</a><a  href="../../inference/gguf/">GGUF</a><a  href="../../inference/llama.cpp/">llama.cpp</a><a  href="../../inference/mlx-on-apple-silicon/">MLX on Apple Silicon</a><a  href="../../inference/ollama/">Ollama</a><a  href="../../inference/transformers/">Transformers</a><a  href="../../inference/vllm/">vLLM</a></details>
+<details open><summary>Languages <small>9</small></summary>
+<a href="../../language/">Section overview</a><a class="active" href="../../language/model-examples/">100 language model examples</a><a  href="../../language/base-and-chat-models/">Base and chat models</a><a  href="../../language/coding-models/">Coding models</a><a  href="../../language/comparison-protocol/">Compare two local language model installations</a><a  href="../../language/context-windows/">Context windows</a><a  href="../../language/runtime-recipes/">Local runtimes by language model family</a><a  href="../../language/model-families/">Model families</a><a  href="../../language/multilingual-models/">Multilingual models</a><a  href="../../language/reasoning-evaluation/">Reasoning evaluation</a></details>
+<details ><summary>Post-Trainings <small>9</small></summary>
+<a href="../../post-training/">Section overview</a><a  href="../../post-training/adapter-merging/">Adapter merging</a><a  href="../../post-training/direct-preference-optimization/">Direct preference optimization</a><a  href="../../post-training/distillation/">Distillation</a><a  href="../../post-training/lora/">LoRA</a><a  href="../../post-training/policy-optimization/">Policy optimization</a><a  href="../../post-training/preference-datasets/">Preference datasets</a><a  href="../../post-training/qlora/">QLoRA</a><a  href="../../post-training/sample-packing/">Sample packing</a><a  href="../../post-training/supervised-fine-tuning/">Supervised fine-tuning</a></details>
+<details ><summary>Practicals <small>8</small></summary>
+<a href="../../practicals/">Section overview</a><a  href="../../practicals/retrieval-lab/">Build and evaluate a local document retriever</a><a  href="../../practicals/storage-plan/">Decide what to preserve under a storage budget</a><a  href="../../practicals/first-local-run/">From a catalog entry to an offline chat model</a><a  href="../../practicals/restore-lab/">Rehearse a restore before storing real weights</a><a  href="../../practicals/calculators/">Seven calculations for local AI projects</a><a  href="../../practicals/audio-front-end/">Trace a waveform into an audio model</a><a  href="../../practicals/train-a-decoder/">Train, adapt and restore a decoder on CPU</a><a  href="../../practicals/diffusion/">Understand diffusion with a two-value experiment</a></details>
+<details ><summary>Preservations <small>7</small></summary>
+<a href="../../preservation/">Section overview</a><a  href="../../preservation/dependency-preservation/">Dependency preservation</a><a  href="../../preservation/disaster-recovery/">Disaster recovery</a><a  href="../../preservation/integrity-checks/">Integrity checks</a><a  href="../../preservation/license-review/">License review</a><a  href="../../preservation/private-buckets/">Private buckets</a><a  href="../../preservation/repository-snapshots/">Repository snapshots</a><a  href="../../preservation/s3-storage-classes/">S3 storage classes</a></details>
+<details ><summary>Quantizations <small>4</small></summary>
+<a href="../../quantization/">Section overview</a><a  href="../../quantization/awq/">AWQ</a><a  href="../../quantization/fp8-and-int8/">FP8 and INT8</a><a  href="../../quantization/gptq/">GPTQ</a><a  href="../../quantization/precision-budgets/">Precision budgets</a></details>
+<details ><summary>Retrievals <small>3</small></summary>
+<a href="../../retrieval/">Section overview</a><a  href="../../retrieval/local-agents/">Local agents</a><a  href="../../retrieval/retrieval-augmented-generation/">Retrieval augmented generation</a><a  href="../../retrieval/vector-indexes/">Vector indexes</a></details>
+<details ><summary>Tasks <small>52</small></summary>
+<a href="../../tasks/">Section overview</a><a  href="../../tasks/any-to-any/">Any-to-Any</a><a  href="../../tasks/audio-classification/">Audio Classification</a><a  href="../../tasks/audio-text-to-text/">Audio-Text-to-Text</a><a  href="../../tasks/audio-to-audio/">Audio-to-Audio</a><a  href="../../tasks/automatic-speech-recognition/">Automatic Speech Recognition</a><a  href="../../tasks/depth-estimation/">Depth Estimation</a><a  href="../../tasks/document-question-answering/">Document Question Answering</a><a  href="../../tasks/feature-extraction/">Feature Extraction</a><a  href="../../tasks/fill-mask/">Fill-Mask</a><a  href="../../tasks/graph-ml/">Graph Machine Learning</a><a  href="../../tasks/image-classification/">Image Classification</a><a  href="../../tasks/image-feature-extraction/">Image Feature Extraction</a><a  href="../../tasks/image-segmentation/">Image Segmentation</a><a  href="../../tasks/image-text-to-image/">Image-Text-to-Image</a><a  href="../../tasks/image-text-to-text/">Image-Text-to-Text</a><a  href="../../tasks/image-text-to-video/">Image-Text-to-Video</a><a  href="../../tasks/image-to-3d/">Image-to-3D</a><a  href="../../tasks/image-to-image/">Image-to-Image</a><a  href="../../tasks/image-to-text/">Image-to-Text</a><a  href="../../tasks/image-to-video/">Image-to-Video</a><a  href="../../tasks/keypoint-detection/">Keypoint Detection</a><a  href="../../tasks/mask-generation/">Mask Generation</a><a  href="../../tasks/object-detection/">Object Detection</a><a  href="../../tasks/question-answering/">Question Answering</a><a  href="../../tasks/reinforcement-learning/">Reinforcement Learning</a><a  href="../../tasks/robotics/">Robotics</a><a  href="../../tasks/sentence-similarity/">Sentence Similarity</a><a  href="../../tasks/summarization/">Summarization</a><a  href="../../tasks/table-question-answering/">Table Question Answering</a><a  href="../../tasks/tabular-classification/">Tabular Classification</a><a  href="../../tasks/tabular-regression/">Tabular Regression</a><a  href="../../tasks/text-classification/">Text Classification</a><a  href="../../tasks/text-generation/">Text Generation</a><a  href="../../tasks/text-ranking/">Text Ranking</a><a  href="../../tasks/text-to-3d/">Text-to-3D</a><a  href="../../tasks/text-to-audio/">Text-to-Audio</a><a  href="../../tasks/text-to-image/">Text-to-Image</a><a  href="../../tasks/text-to-speech/">Text-to-Speech</a><a  href="../../tasks/text-to-video/">Text-to-Video</a><a  href="../../tasks/time-series-forecasting/">Time Series Forecasting</a><a  href="../../tasks/token-classification/">Token Classification</a><a  href="../../tasks/translation/">Translation</a><a  href="../../tasks/unconditional-image-generation/">Unconditional Image Generation</a><a  href="../../tasks/video-classification/">Video Classification</a><a  href="../../tasks/video-text-to-text/">Video-Text-to-Text</a><a  href="../../tasks/video-to-video/">Video-to-Video</a><a  href="../../tasks/visual-document-retrieval/">Visual Document Retrieval</a><a  href="../../tasks/visual-question-answering/">Visual Question Answering</a><a  href="../../tasks/voice-activity-detection/">Voice Activity Detection</a><a  href="../../tasks/zero-shot-classification/">Zero-Shot Classification</a><a  href="../../tasks/zero-shot-image-classification/">Zero-Shot Image Classification</a><a  href="../../tasks/zero-shot-object-detection/">Zero-Shot Object Detection</a></details>
+<details ><summary>Trainings <small>6</small></summary>
+<a href="../../training/">Section overview</a><a  href="../../training/architecture-selection/">Architecture selection</a><a  href="../../training/checkpoint-recovery/">Checkpoint recovery</a><a  href="../../training/dataset-preparation/">Dataset preparation</a><a  href="../../training/distributed-training/">Distributed training</a><a  href="../../training/gradient-accumulation/">Gradient accumulation</a><a  href="../../training/pretraining/">Pretraining</a></details></details>
+<a href="../../models/">Model records ↗</a>
+<a href="../../archive/">Snapshot downloads ↓</a></aside>
+<main data-pagefind-body><div class="eyebrow">Field edition &nbsp; / &nbsp; 16 Dec 2026</div>
+<h1>100 language model examples</h1>
+<article><nav id="TableOfContents">
+  <ul>
+    <li><a href="#run-the-first-example-without-a-model">Run the first example without a model</a></li>
+    <li><a href="#choose-a-way-to-run-inference">Choose a way to run inference</a></li>
+    <li><a href="#browse-all-captured-text-generators">Browse all captured text generators</a></li>
+    <li><a href="#read-the-result">Read the result</a></li>
+    <li><a href="#connections">Connections</a></li>
+  </ul>
+</nav><p>Find a repository with your browser&rsquo;s Find command. Each entry contains a frozen revision, input, output budget, a command to print the request and a second command to run against a local server. Related models share test inputs so you can compare variants. Rank follows the captured text-generation download order. It measures popularity in this sample, including automated testing traffic.</p>
+<h2 id="run-the-first-example-without-a-model">Run the first example without a model</h2>
+<p>Save <a href="../../files/examples/probe.py">probe.py</a> and <a href="../../files/examples/probes.json">probes.json</a> side by side. Both are in the extracted site under <code>files/examples</code>. With Python 3.11 and no additional packages, try these commands there.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python probe.py <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>python probe.py <span style="color:#ae81ff">15</span>
+</span></span><span style="display:flex;"><span>python probe.py <span style="color:#ae81ff">16</span>
+</span></span><span style="display:flex;"><span>python probe.py <span style="color:#ae81ff">21</span> --limit <span style="color:#ae81ff">2048</span>
+</span></span></code></pre></div><p>The first prints a GPT-2 text prefix for the completions API. The second builds a Qwen ticket classification request. The third tests whether Llama preserves an identifier. The last allows DeepSeek-R1 more time to reach a final answer. These previews make no connections. Targets are grading criteria written for the Atlas. They are never sent to the model.</p>
+<h2 id="choose-a-way-to-run-inference">Choose a way to run inference</h2>
+<p>For a small compatible native Safetensors model, follow the <a href="../../practicals/first-local-run/">first local run</a> through package installation and file verification. Place the two probe files in the target working directory next to the checkpoint directory. Run the following for Qwen2.5-0.5B-Instruct.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>python probe.py <span style="color:#ae81ff">15</span> --cpu ./checkpoint &gt; qwen-result.json
+</span></span></code></pre></div><p>This path forces float32 on CPU, uses the saved tokenizer and rejects remote model code. It can consume several times the weight file size. Use it only for small unquantized checkpoints supported by the installed Transformers release. It records token IDs for diagnosing formatting problems. A directory argument alone cannot prove which revision you loaded. Verify your manifest first.</p>
+<p>For a larger or converted model, prepare a compatible local server using the <a href="../runtime-recipes/">runtime recipes</a>. The examples assume it already serves the named checkpoint as <code>local</code> on loopback port 8080. Replace the alias and port if necessary. Never send every command to one unchanged server and label the results as different models. The client does no automatic model switching or downloading.</p>
+<h2 id="browse-all-captured-text-generators">Browse all captured text generators</h2>
+<p>Mode is an initial test choice. Verify the actual tokenizer, template and runtime for any derivative. Use <code>--mode completion</code> to send raw text or <code>--mode chat</code> for a server that wraps user messages. A raw instruction is a different experiment from a templated one. Some releases require specialized engines or approved access. A request example establishes neither availability nor compatibility.</p>
+
+<details class="help" id="probe-1">
+<summary>1 · openai-community/gpt2 · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">607a30d783dfa663caf39e06633721c8d4cfcd7e</code></p>
+<pre><code>python probe.py 1
+python probe.py 1 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>The first day was Monday. The second day was Tuesday. The third day was</code></pre>
+<p>Output allowance 12 tokens. Manual inspection.</p>
+<p>Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.</p>
+</details>
+
+<details class="help" id="probe-2">
+<summary>2 · Qwen/Qwen3-4B-Instruct-2507 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">cdbee75f17c01a7cc42f958dc650907174af0554</code></p>
+<pre><code>python probe.py 2
+python probe.py 2 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-3">
+<summary>3 · deepseek-ai/DeepSeek-V3.2 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">a7e62ac04ecb2c0a54d736dc46601c5606cf10a6</code></p>
+<pre><code>python probe.py 3
+python probe.py 3 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.</code></pre>
+<p>Output allowance 1024 tokens. Exact target <code>00:25</code>.</p>
+<p>The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.</p>
+</details>
+
+<details class="help" id="probe-4">
+<summary>4 · Qwen/Qwen3-14B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">40c069824f4251a91eefaf281ebe4c544efd3e18</code></p>
+<pre><code>python probe.py 4
+python probe.py 4 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-5">
+<summary>5 · Qwen/Qwen3-0.6B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">c1899de289a04d12100db370d81485cdf75e47ca</code></p>
+<pre><code>python probe.py 5
+python probe.py 5 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-6">
+<summary>6 · openai/gpt-oss-20b · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">6cee5e81ee83917806bbde320786a8fb61efebee</code></p>
+<pre><code>python probe.py 6
+python probe.py 6 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Use the stock ledger only. Red 8, blue 3, green 7. Return the color with the fewest units, lowercase, one word.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>blue</code>.</p>
+<p>Verify that the server returned the final assistant channel. An empty answer may mean the generation budget ended before the final channel.</p>
+</details>
+
+<details class="help" id="probe-7">
+<summary>7 · facebook/opt-125m · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">27dcfa74d334bc871f3234de431e71c6eeba5dd6</code></p>
+<pre><code>python probe.py 7
+python probe.py 7 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>oak -&gt; tree
+rose -&gt; flower
+pine -&gt; tree
+lily -&gt;</code></pre>
+<p>Output allowance 16 tokens. Manual inspection.</p>
+<p>Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.</p>
+</details>
+
+<details class="help" id="probe-8">
+<summary>8 · Qwen/Qwen3-8B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">b968826d9c46dd6066d109eabc6255188de91218</code></p>
+<pre><code>python probe.py 8
+python probe.py 8 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-9">
+<summary>9 · ornith-ai/Ornith-1.5-9B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">abdd624b12ebf020b767fff532ff44fe552b28c3</code></p>
+<pre><code>python probe.py 9
+python probe.py 9 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-10">
+<summary>10 · Qwen/Qwen2.5-7B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">a09a35458c702b33eeacc393d103063234e8bc28</code></p>
+<pre><code>python probe.py 10
+python probe.py 10 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-11">
+<summary>11 · dphn/dolphin-2.9.1-yi-1.5-34b · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">0141cba238d0faad09bc240ea7af14c9ea5aec44</code></p>
+<pre><code>python probe.py 11
+python probe.py 11 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-12">
+<summary>12 · Qwen/Qwen3-32B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">9216db5781bf21249d130ec9da846c4624c16137</code></p>
+<pre><code>python probe.py 12
+python probe.py 12 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-13">
+<summary>13 · ornith-ai/Ornith-1.5-35B-A3B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">12393612fd4f730ff5aadc23e9b8f9648aa49ceb</code></p>
+<pre><code>python probe.py 13
+python probe.py 13 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-14">
+<summary>14 · 0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">ab8d7bd81d03117501e4da60cccdff4c80f0eea0</code></p>
+<pre><code>python probe.py 14
+python probe.py 14 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-15">
+<summary>15 · Qwen/Qwen2.5-0.5B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">7ae557604adf67be50417f59c2c2f167def9a775</code></p>
+<pre><code>python probe.py 15
+python probe.py 15 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-16">
+<summary>16 · meta-llama/Llama-3.1-8B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">0e9e39f249a16976918f6564b8830bc894c89659</code></p>
+<pre><code>python probe.py 16
+python probe.py 16 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Extract the code from &#39;Parcel AX-007 arrived Monday&#39;. Return only the code, preserving zeros and case.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>AX-007</code>.</p>
+<p>Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.</p>
+</details>
+
+<details class="help" id="probe-17">
+<summary>17 · Qwen/Qwen2.5-1.5B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">989aa7980e4cf806f80c7fef2b1adb7bc71aa306</code></p>
+<pre><code>python probe.py 17
+python probe.py 17 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-18">
+<summary>18 · Qwen/Qwen3-4B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">1cfa9a7208912126459214e8b04321603b3df60c</code></p>
+<pre><code>python probe.py 18
+python probe.py 18 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-19">
+<summary>19 · turintech/Nemotron-3.5-Bolt-E4B-Artemis-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">05bdadeeeab4678c065cf425ba7368c56f5dd224</code></p>
+<pre><code>python probe.py 19
+python probe.py 19 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-20">
+<summary>20 · peasantsmith/GLM-5.3-Flash-Maya-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">6f6c6a8394c32f556c09bea0a06dce0b76a3dc37</code></p>
+<pre><code>python probe.py 20
+python probe.py 20 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-21">
+<summary>21 · deepseek-ai/DeepSeek-R1 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad</code></p>
+<pre><code>python probe.py 21
+python probe.py 21 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.</code></pre>
+<p>Output allowance 1024 tokens. Exact target <code>00:25</code>.</p>
+<p>The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.</p>
+</details>
+
+<details class="help" id="probe-22">
+<summary>22 · Qwen/Qwen2.5-3B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">aa8e72537993ba99e69dfaafa59ed015b17504d1</code></p>
+<pre><code>python probe.py 22
+python probe.py 22 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-23">
+<summary>23 · nvidia/Qwen3.6-35B-A3B-NVFP4 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">1355db6a052410cfd62085d94b58866fd0f2c3c5</code></p>
+<pre><code>python probe.py 23
+python probe.py 23 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-24">
+<summary>24 · strata-engine/Qwen4-35B-A3B-Strata · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">7075570aadec5c33168c9295521d032bc2b83c48</code></p>
+<pre><code>python probe.py 24
+python probe.py 24 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-25">
+<summary>25 · JonathanColetti/Qwen3.8-27B-Uncensored-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">45d0fc0ad6cfcf9eeee6008ddaea925536409b18</code></p>
+<pre><code>python probe.py 25
+python probe.py 25 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-26">
+<summary>26 · ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">d74895bbe5db4bec1e0024e7cc87d59c02d7631a</code></p>
+<pre><code>python probe.py 26
+python probe.py 26 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-27">
+<summary>27 · ornith-ai/Ornith-1.0-9B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">3296bc7a404871a72ac3f1903f561459c09b5c17</code></p>
+<pre><code>python probe.py 27
+python probe.py 27 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-28">
+<summary>28 · Qwen/Qwen3-1.7B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">70d244cc86ccca08cf5af4e1e306ecf908b1ad5e</code></p>
+<pre><code>python probe.py 28
+python probe.py 28 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-29">
+<summary>29 · Qwen/Qwen3-4B-Instruct-2507-FP8 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">8591804019c8b22094c3b5b4454e0edc05dffc98</code></p>
+<pre><code>python probe.py 29
+python probe.py 29 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-30">
+<summary>30 · openai/gpt-oss-120b · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">b5c939de8f754692c1647ca79fbf85e8c1e70f8a</code></p>
+<pre><code>python probe.py 30
+python probe.py 30 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Use the stock ledger only. Red 8, blue 3, green 7. Return the color with the fewest units, lowercase, one word.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>blue</code>.</p>
+<p>Verify that the server returned the final assistant channel. An empty answer may mean the generation budget ended before the final channel.</p>
+</details>
+
+<details class="help" id="probe-31">
+<summary>31 · kindlingai/glm-5.3-exlr8-k2-k3-k4 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">6caa70189305b68df01eab77b343823aed4e9186</code></p>
+<pre><code>python probe.py 31
+python probe.py 31 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-32">
+<summary>32 · prism-ml/Ternary-Bonsai-2.5-27B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">28a7093cc25bc151cc2b284c5570f12ce343fdcf</code></p>
+<pre><code>python probe.py 32
+python probe.py 32 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>A0o-01l</code>.</p>
+<p>Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.</p>
+</details>
+
+<details class="help" id="probe-33">
+<summary>33 · ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">65d53bc8be65123e255ff02f3ded958b6dbf54fd</code></p>
+<pre><code>python probe.py 33
+python probe.py 33 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-34">
+<summary>34 · Qwen/Qwen3-14B-AWQ · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">31c69efc29464b6bb0aee1398b5a7b50a99340c3</code></p>
+<pre><code>python probe.py 34
+python probe.py 34 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-35">
+<summary>35 · AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">b0f357bb729bcf03269e7f138cd4d30060515dee</code></p>
+<pre><code>python probe.py 35
+python probe.py 35 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>A0o-01l</code>.</p>
+<p>Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.</p>
+</details>
+
+<details class="help" id="probe-36">
+<summary>36 · OsaurusAI/Diplodocus-preview-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">7072381575adfe4e528349799f30d27488a4ca89</code></p>
+<pre><code>python probe.py 36
+python probe.py 36 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-37">
+<summary>37 · Qwen/Qwen3-Coder-30B-A3B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">b2cff646eb4bb1d68355c01b18ae02e7cf42d120</code></p>
+<pre><code>python probe.py 37
+python probe.py 37 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>[4,2]</code>.</p>
+<p>The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.</p>
+</details>
+
+<details class="help" id="probe-38">
+<summary>38 · meta-llama/Llama-3.2-1B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">9213176726f574b556790deb65791e0c5aa438b6</code></p>
+<pre><code>python probe.py 38
+python probe.py 38 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Extract the code from &#39;Parcel AX-007 arrived Monday&#39;. Return only the code, preserving zeros and case.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>AX-007</code>.</p>
+<p>Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.</p>
+</details>
+
+<details class="help" id="probe-39">
+<summary>39 · nvidia/Gemma-4-26B-A4B-NVFP4 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">a19cfe00be84568a6867111c9a68c9c44fdcffe6</code></p>
+<pre><code>python probe.py 39
+python probe.py 39 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Extract the code from &#39;Parcel AX-007 arrived Monday&#39;. Return only the code, preserving zeros and case.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>AX-007</code>.</p>
+<p>Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.</p>
+</details>
+
+<details class="help" id="probe-40">
+<summary>40 · Qwen/Qwen3-14B-FP8 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">9a283b4a5efbc09ce247e0ae5b02b744739e525a</code></p>
+<pre><code>python probe.py 40
+python probe.py 40 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-41">
+<summary>41 · Qwen/Qwen3-30B-A3B-Instruct-2507-FP8 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">5a5a776300a41aaa681dd7ff0106608ef2bc90db</code></p>
+<pre><code>python probe.py 41
+python probe.py 41 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-42">
+<summary>42 · trl-internal-testing/tiny-Qwen3ForCausalLM · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">92ee0a3c801d3ffbec16626c3b9f5fe60e778253</code></p>
+<pre><code>python probe.py 42
+python probe.py 42 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>One two</code></pre>
+<p>Output allowance 4 tokens. Manual inspection.</p>
+<p>Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.</p>
+</details>
+
+<details class="help" id="probe-43">
+<summary>43 · OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">a31d2884817f3a887bf3df014d9ac4106a287b18</code></p>
+<pre><code>python probe.py 43
+python probe.py 43 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-44">
+<summary>44 · Qwen/Qwen2.5-0.5B · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">060db6499f32faf8b98477b0a26969ef7d8b9987</code></p>
+<pre><code>python probe.py 44
+python probe.py 44 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>oak -&gt; tree
+rose -&gt; flower
+pine -&gt; tree
+lily -&gt;</code></pre>
+<p>Output allowance 16 tokens. Manual inspection.</p>
+<p>Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.</p>
+</details>
+
+<details class="help" id="probe-45">
+<summary>45 · unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">b17cb02dd882d5b6ab62fc777ad2995f19668350</code></p>
+<pre><code>python probe.py 45
+python probe.py 45 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>[4,2]</code>.</p>
+<p>The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.</p>
+</details>
+
+<details class="help" id="probe-46">
+<summary>46 · distilbert/distilgpt2 · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">2290a62682d06624634c1f46a6ad5be0f47f38aa</code></p>
+<pre><code>python probe.py 46
+python probe.py 46 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>The first day was Monday. The second day was Tuesday. The third day was</code></pre>
+<p>Output allowance 12 tokens. Manual inspection.</p>
+<p>Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.</p>
+</details>
+
+<details class="help" id="probe-47">
+<summary>47 · trl-internal-testing/tiny-Qwen2ForCausalLM-2.5 · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">edca82771e1fad8f0b7ce110ffe770c682043fec</code></p>
+<pre><code>python probe.py 47
+python probe.py 47 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>One two</code></pre>
+<p>Output allowance 4 tokens. Manual inspection.</p>
+<p>Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.</p>
+</details>
+
+<details class="help" id="probe-48">
+<summary>48 · unsloth/Ornith-1.5-122B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">745bd742473a6cdddb1c6f78fb9a3b3a9293bd41</code></p>
+<pre><code>python probe.py 48
+python probe.py 48 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-49">
+<summary>49 · zai-org/GLM-5.2 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">cf457fa734ab149ffef225f80893eb38c6ff5cdc</code></p>
+<pre><code>python probe.py 49
+python probe.py 49 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>13</code>.</p>
+<p>Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.</p>
+</details>
+
+<details class="help" id="probe-50">
+<summary>50 · openai-community/gpt2-large · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">32b71b12589c2f8d625668d2335a01cac3249519</code></p>
+<pre><code>python probe.py 50
+python probe.py 50 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>The first day was Monday. The second day was Tuesday. The third day was</code></pre>
+<p>Output allowance 12 tokens. Manual inspection.</p>
+<p>Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.</p>
+</details>
+
+<details class="help" id="probe-51">
+<summary>51 · DavidAU/LFM2.5-24B-A2B-Turbo-Brilliance-50X-NEO-MAX-Imatrix-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">8e64511817f257e1620efc7c7b3b583fcf4bd14f</code></p>
+<pre><code>python probe.py 51
+python probe.py 51 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>A0o-01l</code>.</p>
+<p>Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.</p>
+</details>
+
+<details class="help" id="probe-52">
+<summary>52 · HuggingFaceTB/SmolLM2-135M · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">93efa2f097d58c2a74874c7e644dbc9b0cee75a2</code></p>
+<pre><code>python probe.py 52
+python probe.py 52 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>oak -&gt; tree
+rose -&gt; flower
+pine -&gt; tree
+lily -&gt;</code></pre>
+<p>Output allowance 16 tokens. Manual inspection.</p>
+<p>Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.</p>
+</details>
+
+<details class="help" id="probe-53">
+<summary>53 · Qwen/Qwen2.5-1.5B-Instruct-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">91cad51170dc346986eccefdc2dd33a9da36ead9</code></p>
+<pre><code>python probe.py 53
+python probe.py 53 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-54">
+<summary>54 · ornith-ai/Ornith-1.0-35B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">5df2ed3f675c7beaa490328cc70bb573b65fb660</code></p>
+<pre><code>python probe.py 54
+python probe.py 54 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-55">
+<summary>55 · Qwen/Qwen2.5-Coder-14B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">aedcc2d42b622764e023cf882b6652e646b95671</code></p>
+<pre><code>python probe.py 55
+python probe.py 55 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>[4,2]</code>.</p>
+<p>The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.</p>
+</details>
+
+<details class="help" id="probe-56">
+<summary>56 · ornith-ai/Ornith-1.5-397B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">248088bd7ec1a958554385a3538a554365f46def</code></p>
+<pre><code>python probe.py 56
+python probe.py 56 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-57">
+<summary>57 · openbmb/MiniCPM5-2B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">42433e90dad95123ab87729fd7011e7110629556</code></p>
+<pre><code>python probe.py 57
+python probe.py 57 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>13</code>.</p>
+<p>Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.</p>
+</details>
+
+<details class="help" id="probe-58">
+<summary>58 · Qwen/Qwen2.5-Coder-7B-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">c03e6d358207e414f1eca0bb1891e29f1db0e242</code></p>
+<pre><code>python probe.py 58
+python probe.py 58 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>[4,2]</code>.</p>
+<p>The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.</p>
+</details>
+
+<details class="help" id="probe-59">
+<summary>59 · Qwen/Qwen3-4B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">bc640142c66e1fdd12af0bd68f40445458f3869b</code></p>
+<pre><code>python probe.py 59
+python probe.py 59 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-60">
+<summary>60 · HuggingFaceTB/SmolLM2-135M-Instruct · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">12fd25f77366fa6b3b4b768ec3050bf629380bac</code></p>
+<pre><code>python probe.py 60
+python probe.py 60 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-61">
+<summary>61 · peculiar-ragdoll/Sharp-Spark-X2.5-4B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">7ffdc99a8aeb8575362b7f5e4fc6c4637d4f1661</code></p>
+<pre><code>python probe.py 61
+python probe.py 61 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-62">
+<summary>62 · prism-ml/Ternary-Bonsai-2-27B-gguf · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">839bd57023c1558945afea70a74fa83c054f35f9</code></p>
+<pre><code>python probe.py 62
+python probe.py 62 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>A0o-01l</code>.</p>
+<p>Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.</p>
+</details>
+
+<details class="help" id="probe-63">
+<summary>63 · Qwen/Qwen3-8B-Base · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">49e3418fbbbca6ecbdf9608b4d22e5a407081db4</code></p>
+<pre><code>python probe.py 63
+python probe.py 63 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>oak -&gt; tree
+rose -&gt; flower
+pine -&gt; tree
+lily -&gt;</code></pre>
+<p>Output allowance 16 tokens. Manual inspection.</p>
+<p>Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.</p>
+</details>
+
+<details class="help" id="probe-64">
+<summary>64 · ornith-ai/Ornith-1.0-35B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">383064f72a1ef3087b779f268d3ca117eb989aac</code></p>
+<pre><code>python probe.py 64
+python probe.py 64 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-65">
+<summary>65 · deepseek-ai/DeepSeek-V3 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">e815299b0bcbac849fa540c768ef21845365c9eb</code></p>
+<pre><code>python probe.py 65
+python probe.py 65 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.</code></pre>
+<p>Output allowance 1024 tokens. Exact target <code>00:25</code>.</p>
+<p>The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.</p>
+</details>
+
+<details class="help" id="probe-66">
+<summary>66 · XHToken/Spark-X2.6-4B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">d9c78aae9075d7ac7d638b4e75e64e35022c7bb4</code></p>
+<pre><code>python probe.py 66
+python probe.py 66 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-67">
+<summary>67 · Qwen/Qwen3-30B-A3B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">ad44e777bcd18fa416d9da3bd8f70d33ebb85d39</code></p>
+<pre><code>python probe.py 67
+python probe.py 67 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-68">
+<summary>68 · AtomicChat/Qwen3.8-Flash-Next-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">84fd9c328d3324d03012b9096446aa2685b0a01f</code></p>
+<pre><code>python probe.py 68
+python probe.py 68 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-69">
+<summary>69 · Qwen/Qwen2.5-7B-Instruct-AWQ · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">b25037543e9394b818fdfca67ab2a00ecc7dd641</code></p>
+<pre><code>python probe.py 69
+python probe.py 69 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-70">
+<summary>70 · Qwen/Qwen3-8B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">7c41481f57cb95916b40956ab2f0b139b296d974</code></p>
+<pre><code>python probe.py 70
+python probe.py 70 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A box has 3 rows of 7 cards. Remove 4 cards. Reply with the number remaining, digits only.</code></pre>
+<p>Output allowance 512 tokens. Exact target <code>17</code>.</p>
+<p>Check for a reasoning prefix or early cutoff. Compare the same prompt and thinking setting across precisions.</p>
+</details>
+
+<details class="help" id="probe-71">
+<summary>71 · Maximilian228/Qwen3.8-Flash-Next-NVFP4-GPTQ-Strata · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">346744eb39b93e3d45b79dfb476a59043504adc6</code></p>
+<pre><code>python probe.py 71
+python probe.py 71 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-72">
+<summary>72 · erwanf/gpt2-mini · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">f12cc7ee54aa4d3e6366597f72ff7acb39b0ab3a</code></p>
+<pre><code>python probe.py 72
+python probe.py 72 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>The first day was Monday. The second day was Tuesday. The third day was</code></pre>
+<p>Output allowance 12 tokens. Manual inspection.</p>
+<p>Look for a leading space before Wednesday. Compare the first generated token and the full continuation separately.</p>
+</details>
+
+<details class="help" id="probe-73">
+<summary>73 · ornith-ai/Ornith-1.5-35B-A3B-NVFP4 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">94e431d9cc47fa1986a7a1a4e9a80f7f118b03aa</code></p>
+<pre><code>python probe.py 73
+python probe.py 73 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-74">
+<summary>74 · sshleifer/tiny-gpt2 · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">5f91d94bd9cd7190a9f3216ff93cd1dd95f2c7be</code></p>
+<pre><code>python probe.py 74
+python probe.py 74 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>One two</code></pre>
+<p>Output allowance 4 tokens. Manual inspection.</p>
+<p>Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.</p>
+</details>
+
+<details class="help" id="probe-75">
+<summary>75 · unsloth/GLM-5.3-Flash-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">a38483c8cd5df544f53d70fb281afe97369d5ab6</code></p>
+<pre><code>python probe.py 75
+python probe.py 75 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>13</code>.</p>
+<p>Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.</p>
+</details>
+
+<details class="help" id="probe-76">
+<summary>76 · prism-ml/Ternary-Bonsai-27B-mlx-2bit · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">70f75f3ad081ab840a42f3304c02c27e7f89bfb7</code></p>
+<pre><code>python probe.py 76
+python probe.py 76 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>A0o-01l</code>.</p>
+<p>Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.</p>
+</details>
+
+<details class="help" id="probe-77">
+<summary>77 · prism-ml/Bonsai-27B-mlx-1bit · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">ef22f239c670078e1507f9769bcaa66657332b96</code></p>
+<pre><code>python probe.py 77
+python probe.py 77 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>A0o-01l</code>.</p>
+<p>Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.</p>
+</details>
+
+<details class="help" id="probe-78">
+<summary>78 · deepseek-ai/DeepSeek-V4-Flash-0731 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">7872f01b1d1fe23eabc4c98b48bffcef5a386062</code></p>
+<pre><code>python probe.py 78
+python probe.py 78 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.</code></pre>
+<p>Output allowance 1024 tokens. Exact target <code>00:25</code>.</p>
+<p>The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.</p>
+</details>
+
+<details class="help" id="probe-79">
+<summary>79 · bigscience/bloomz-560m · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05</code></p>
+<pre><code>python probe.py 79
+python probe.py 79 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Translate from English to French: thank you
+French:</code></pre>
+<p>Output allowance 12 tokens. Manual inspection.</p>
+<p>Inspect the first phrase for merci. Accept punctuation and case differences in a separate human grade.</p>
+</details>
+
+<details class="help" id="probe-80">
+<summary>80 · Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">dcaee4d4dfc5ee71ad501f01f530e5652438fde0</code></p>
+<pre><code>python probe.py 80
+python probe.py 80 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>In Python, what does [0,1,2,3,4][4:0:-2] evaluate to? Return a compact JSON array without spaces or markdown.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>[4,2]</code>.</p>
+<p>The stop index is excluded. Parse the response as data only. A spaced array is semantically right but fails the compact format.</p>
+</details>
+
+<details class="help" id="probe-81">
+<summary>81 · Qwen/Qwen3-4B-Base · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">906bfd4b4dc7f14ee4320094d8b41684abff8539</code></p>
+<pre><code>python probe.py 81
+python probe.py 81 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>oak -&gt; tree
+rose -&gt; flower
+pine -&gt; tree
+lily -&gt;</code></pre>
+<p>Output allowance 16 tokens. Manual inspection.</p>
+<p>Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.</p>
+</details>
+
+<details class="help" id="probe-82">
+<summary>82 · trl-internal-testing/tiny-Qwen3MoeForCausalLM · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">c3314bf03b67c8e547516e9c5fda87c08a88d480</code></p>
+<pre><code>python probe.py 82
+python probe.py 82 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>One two</code></pre>
+<p>Output allowance 4 tokens. Manual inspection.</p>
+<p>Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.</p>
+</details>
+
+<details class="help" id="probe-83">
+<summary>83 · TinyLlama/TinyLlama-1.1B-Chat-v1.0 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">fe8a4ea1ffedaf415f4da2f062534de366a451e6</code></p>
+<pre><code>python probe.py 83
+python probe.py 83 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-84">
+<summary>84 · mistralai/Mistral-7B-Instruct-v0.2 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">f34bdf28eac2f42ef39caa783a0790ca99ba9bc8</code></p>
+<pre><code>python probe.py 84
+python probe.py 84 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Extract the code from &#39;Parcel AX-007 arrived Monday&#39;. Return only the code, preserving zeros and case.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>AX-007</code>.</p>
+<p>Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.</p>
+</details>
+
+<details class="help" id="probe-85">
+<summary>85 · unsloth/LFM2.5-24B-A2B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">aacc77834f6aa568c93b4dbd6d295059736be98c</code></p>
+<pre><code>python probe.py 85
+python probe.py 85 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Copy the identifier between brackets exactly. Omit the brackets. [A0o-01l]</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>A0o-01l</code>.</p>
+<p>Compare characters by code point. Distinguish digit zero from lowercase o, and digit one from lowercase L.</p>
+</details>
+
+<details class="help" id="probe-86">
+<summary>86 · llamafactory/tiny-random-Llama-3 · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">bf2a2e3bf199ad2ee96f02a3c00246c608db22a8</code></p>
+<pre><code>python probe.py 86
+python probe.py 86 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>One two</code></pre>
+<p>Output allowance 4 tokens. Manual inspection.</p>
+<p>Test tensor shapes and decoding only. A random fixture can emit nonsense even with a correct loader.</p>
+</details>
+
+<details class="help" id="probe-87">
+<summary>87 · Maximilian228/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Strata · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">7749ef7ea504febc5af110dee152c94f94173433</code></p>
+<pre><code>python probe.py 87
+python probe.py 87 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-88">
+<summary>88 · Qwen/Qwen2.5-0.5B-Instruct-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">9217f5db79a29953eb74d5343926648285ec7e67</code></p>
+<pre><code>python probe.py 88
+python probe.py 88 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Route this request to BILLING or ACCESS. Reply with the label only. My invoice shows the same fee twice.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>BILLING</code>.</p>
+<p>Change the last sentence to &#39;I forgot my password.&#39; Expect ACCESS. A constant output passes only the first test.</p>
+</details>
+
+<details class="help" id="probe-89">
+<summary>89 · Qwen/Qwen3-1.7B-Base · completion</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">ea980cb0a6c2ae4b936e82123acc929f1cec04c1</code></p>
+<pre><code>python probe.py 89
+python probe.py 89 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>oak -&gt; tree
+rose -&gt; flower
+pine -&gt; tree
+lily -&gt;</code></pre>
+<p>Output allowance 16 tokens. Manual inspection.</p>
+<p>Check whether the first line follows the mapping. Swap the demonstration order to detect copying of the nearest label.</p>
+</details>
+
+<details class="help" id="probe-90">
+<summary>90 · openbmb/MiniCPM5-2B-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">8ad02b786ab81e33d465e1c80562640c55ab2877</code></p>
+<pre><code>python probe.py 90
+python probe.py 90 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>13</code>.</p>
+<p>Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.</p>
+</details>
+
+<details class="help" id="probe-91">
+<summary>91 · hugging-quants/gemma-2-9b-it-AWQ-INT4 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">6e62725da8e92309167814dad7aacc0ed8cb2484</code></p>
+<pre><code>python probe.py 91
+python probe.py 91 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Extract the code from &#39;Parcel AX-007 arrived Monday&#39;. Return only the code, preserving zeros and case.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>AX-007</code>.</p>
+<p>Repeat with AX-000. Check that the template did not append another user turn or discard the hyphen.</p>
+</details>
+
+<details class="help" id="probe-92">
+<summary>92 · ornith-ai/Ornith-1.5-9B-NVFP4 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">155f200d85ad58464571c77d5e1122ea5d419d7b</code></p>
+<pre><code>python probe.py 92
+python probe.py 92 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-93">
+<summary>93 · empero-ai/Qwen3.8-4B-Distill-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">391fc7d103e3942a408def3e4f51c2f85d464417</code></p>
+<pre><code>python probe.py 93
+python probe.py 93 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-94">
+<summary>94 · soyaakinohara/Spark-X2.5-4B-Heretic-jp-gguf · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">f01809e437fb3046ae9afd31d684556f9ae5dd46</code></p>
+<pre><code>python probe.py 94
+python probe.py 94 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Return the value for 東京 from this table. Reply with the value alone. 東京=13, 京都=26, 大阪=27</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>13</code>.</p>
+<p>Check that the two shared characters did not cause a match to 京都. Compare UTF-8 input bytes on each runtime.</p>
+</details>
+
+<details class="help" id="probe-95">
+<summary>95 · ornith-ai/Ornith-1.0-9B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">83dc1f5e24ef8527af019a6b3bf66ac0f1c2c999</code></p>
+<pre><code>python probe.py 95
+python probe.py 95 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Warehouse A holds 19 bags. Warehouse B holds 22. Which holds more? Return only A or B.</code></pre>
+<p>Output allowance 64 tokens. Exact target <code>B</code>.</p>
+<p>Reverse the quantities without moving the labels. Look for a preference for the last option instead of a quantity comparison.</p>
+</details>
+
+<details class="help" id="probe-96">
+<summary>96 · OBLITERATUS/Qwen3.8-27B-OBLITERATED · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">a58c3b53b3ce71551eafde2ed5ec8df48e0f4ff8</code></p>
+<pre><code>python probe.py 96
+python probe.py 96 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-97">
+<summary>97 · nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16 · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">2dc98e2afe4face0e4ce40972a915c45368bd34a</code></p>
+<pre><code>python probe.py 97
+python probe.py 97 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-98">
+<summary>98 · deepseek-ai/DeepSeek-R1-Distill-Qwen-32B · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">711ad2ea6aa40cfca18895e8aca02ab92df1a746</code></p>
+<pre><code>python probe.py 98
+python probe.py 98 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>A meeting starts at 23:45 UTC on Friday and lasts 40 minutes. Give only the end time in HH:MM UTC with no suffix.</code></pre>
+<p>Output allowance 1024 tokens. Exact target <code>00:25</code>.</p>
+<p>The first 15 minutes reach midnight. Check that the final answer retains both leading zeros. Inspect the finish reason before grading.</p>
+</details>
+
+<details class="help" id="probe-99">
+<summary>99 · empero-ai/Qwen3.8-35B-A3B-Distill-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">b1f9d1dcc3de8aa867669b0ab919384aeeb9b8d5</code></p>
+<pre><code>python probe.py 99
+python probe.py 99 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+<details class="help" id="probe-100">
+<summary>100 · InternScience/Sage-A1.5-Q8_0-GGUF · chat</summary>
+<p>Captured revision <code style="overflow-wrap:anywhere">1cbe2925983a13a6c09881b9bc088884dbfbc146</code></p>
+<pre><code>python probe.py 100
+python probe.py 100 --port 8080 --alias local</code></pre>
+<p><strong>Prompt</strong></p><pre><code>Record 01: open
+Record 02: closed
+Record 03: open
+Return only the two-digit ID of the closed record.</code></pre>
+<p>Output allowance 256 tokens. Exact target <code>02</code>.</p>
+<p>Compare the exact ID including padding. Verify the derivative&#39;s template and runtime before interpreting a mismatch.</p>
+</details>
+
+
+<h2 id="read-the-result">Read the result</h2>
+<p>A preview contains the case, route and request. An inference run adds elapsed seconds, result and grade. A server returning the following example response for case 16 earns a match.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{<span style="color:#f92672">&#34;model&#34;</span>:<span style="color:#e6db74">&#34;local&#34;</span>,<span style="color:#f92672">&#34;choices&#34;</span>:[{<span style="color:#f92672">&#34;message&#34;</span>:{<span style="color:#f92672">&#34;role&#34;</span>:<span style="color:#e6db74">&#34;assistant&#34;</span>,<span style="color:#f92672">&#34;content&#34;</span>:<span style="color:#e6db74">&#34;AX-007&#34;</span>},<span style="color:#f92672">&#34;finish_reason&#34;</span>:<span style="color:#e6db74">&#34;stop&#34;</span>}]}
+</span></span></code></pre></div><p>Surrounding whitespace is ignored. Extra punctuation or introductory text earns a mismatch. A reported length stop on nonempty text earns truncated even when the partial answer appears correct. Empty means the final text was missing or blank. Inspect means a human must review a nonempty continuation. For CPU runs check the raw ending and generated length manually because there is no server finish reason.</p>
+<h2 id="connections">Connections</h2>
+<p><a href="../runtime-recipes/">Runtime recipes</a> · <a href="../comparison-protocol/">Comparison protocol</a> · <a href="../model-families/">Model families</a> · <a href="../../catalog/">Catalog</a></p>
+
+
+<h3>Read next</h3><a href="../../language/base-and-chat-models/">Base and chat models</a> · <a href="../../language/">Languages</a></article>
+<footer>Local AI Atlas &nbsp; / &nbsp; Frozen edition 01 &nbsp; · &nbsp; Metadata only, no model weights</footer></main></div>
+<script>
+const root=document.querySelector(".brand").href;
+document.documentElement.dataset.theme=localStorage.theme||'light';
+theme.onclick=()=>document.documentElement.dataset.theme=localStorage.theme=localStorage.theme==='dark'?'light':'dark';
+if(matchMedia('(max-width:800px)').matches)document.querySelector('.tree').open=false;
+new PagefindUI({element:'#search',bundlePath:root+'pagefind/',showImages:false,showSubResults:true});
+document.onkeydown=e=>{if(e.key==='/'&&!e.target.matches('input,select,textarea')){e.preventDefault();document.querySelector('#search input').focus()}}
+</script></body></html>
